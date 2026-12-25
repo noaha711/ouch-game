@@ -1,0 +1,50 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/marisol-vega-hero.glb",
+  "bytes": 1693928,
+  "vertices": 6809,
+  "triangles": 12692,
+  "opaqueTriangles": 12692,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR",
+    "shades",
+    "lock",
+    "wave1",
+    "wave2"
+  ],
+  "totalJoints": 29,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.28563186526298523,
+    -0.9588592648506165,
+    -0.11623401939868927
+  ],
+  "boundsMax": [
+    0.28563186526298523,
+    0.889389157295227,
+    0.19200000166893005
+  ],
+  "character": "marisol-vega",
+  "source": "OUCH Phase 04 Marisol Vega: original custom geometry on the OUCH 11-body rig plus helper bones (shades, lock, wave1, wave2, wrists, fingers, feet). Glossy cherry halter crop top with gold zip and cream racing stripes, high-rise racing shorts with a checker hip panel, bare inclined feet in red open-toe strappy heels with gold ankle clasps and slim heels, waist-length espresso waves; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 4,
+  "phase05ArtPass": true
+}

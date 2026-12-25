@@ -1,0 +1,49 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/midnight-mercy-hero.glb",
+  "bytes": 1624320,
+  "vertices": 8152,
+  "triangles": 13354,
+  "opaqueTriangles": 13354,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR",
+    "coatL",
+    "coatR",
+    "watch"
+  ],
+  "totalJoints": 28,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.2908606231212616,
+    -0.953000009059906,
+    -0.17102564871311188
+  ],
+  "boundsMax": [
+    0.2992643117904663,
+    0.8460000157356262,
+    0.1591244488954544
+  ],
+  "character": "midnight-mercy",
+  "source": "OUCH Phase 03 Midnight Mercy rebuild: custom Phase 03 tall anatomy, open ink coat with satin lapels and helper-driven tails, long dark hair and wristwatch on the OUCH 11-body rig plus helper bones; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 8,
+  "phase05ArtPass": true
+}

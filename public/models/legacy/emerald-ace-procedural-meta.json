@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/emerald-ace-hero.glb",
+  "bytes": 1549064,
+  "vertices": 7523,
+  "triangles": 14132,
+  "opaqueTriangles": 14132,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.3101988434791565,
+    -0.9490000009536743,
+    -0.2744215428829193
+  ],
+  "boundsMax": [
+    0.3101988434791565,
+    0.9175437688827515,
+    0.20499999821186066
+  ],
+  "id": "emerald-ace",
+  "height": 1.8665437698364258,
+  "width": 0.620397686958313,
+  "depth": 0.47942154109477997,
+  "baseColorPngBytes": 483814,
+  "normalPngBytes": 500839,
+  "buildSeconds": 6.3
+}

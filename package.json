@@ -1,0 +1,26 @@
+{
+  "name": "ouch-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Slingshot ragdoll greybox prototype",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sim": "node test/sim.mjs",
+    "test": "node test/run-all.mjs",
+    "test:unit": "node test/run-all.mjs --group unit",
+    "test:physics": "node test/run-all.mjs --group physics",
+    "test:stress": "node test/run-all.mjs --group stress",
+    "audit": "node test/world-audit.mjs && node test/prop-audit.mjs && node test/npc-audit.mjs && node test/perf-audit.mjs && node test/interaction-audit.mjs && node test/clipping-sweep.mjs",
+    "stress": "node test/stress-urban.mjs && node test/stress-splash.mjs && node test/stress-extreme.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.14.0",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "vite": "5.4.10"
+  }
+}

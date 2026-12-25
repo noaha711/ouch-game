@@ -1,0 +1,109 @@
+{
+  "baked": "2026-12-03T23:55:56.335Z",
+  "textures": [
+    {
+      "file": "res://textures/procedural/wood.png",
+      "name": "wood",
+      "source": "src/textures.js makeWoodTexture",
+      "width": 256,
+      "height": 256,
+      "bytes": 59563
+    },
+    {
+      "file": "res://textures/procedural/crate.png",
+      "name": "crate",
+      "source": "src/textures.js makeCrateTexture",
+      "width": 128,
+      "height": 128,
+      "bytes": 9865
+    },
+    {
+      "file": "res://textures/procedural/explosive-crate.png",
+      "name": "explosive-crate",
+      "source": "src/textures.js makeExplosiveCrateTexture",
+      "width": 128,
+      "height": 128,
+      "bytes": 5898
+    },
+    {
+      "file": "res://textures/procedural/propane.png",
+      "name": "propane",
+      "source": "src/textures.js makePropaneTexture",
+      "width": 256,
+      "height": 256,
+      "bytes": 3250
+    },
+    {
+      "file": "res://textures/procedural/paving.png",
+      "name": "paving",
+      "source": "src/textures.js makePavingTexture",
+      "width": 256,
+      "height": 256,
+      "bytes": 54489
+    },
+    {
+      "file": "res://textures/procedural/brick.png",
+      "name": "brick",
+      "source": "src/textures.js makeBrickTexture",
+      "width": 128,
+      "height": 128,
+      "bytes": 1600
+    },
+    {
+      "file": "res://textures/procedural/window.png",
+      "name": "window",
+      "source": "src/textures.js makeWindowTexture",
+      "width": 512,
+      "height": 288,
+      "bytes": 17350
+    },
+    {
+      "file": "res://textures/procedural/launcher-sign.png",
+      "name": "launcher-sign",
+      "source": "src/textures.js makeLauncherSign",
+      "width": 512,
+      "height": 288,
+      "bytes": 25602
+    },
+    {
+      "file": "res://textures/procedural/ground-street.png",
+      "name": "ground-street",
+      "source": "src/textures.js makeGroundTexture",
+      "width": 630,
+      "height": 396,
+      "bytes": 311917
+    },
+    {
+      "file": "res://textures/procedural/billboard-0.png",
+      "name": "billboard-0",
+      "source": "src/textures.js makeBillboardTexture(0)",
+      "width": 640,
+      "height": 280,
+      "bytes": 36031
+    },
+    {
+      "file": "res://textures/procedural/billboard-1.png",
+      "name": "billboard-1",
+      "source": "src/textures.js makeBillboardTexture(1)",
+      "width": 640,
+      "height": 280,
+      "bytes": 36753
+    },
+    {
+      "file": "res://textures/procedural/billboard-2.png",
+      "name": "billboard-2",
+      "source": "src/textures.js makeBillboardTexture(2)",
+      "width": 640,
+      "height": 280,
+      "bytes": 36031
+    },
+    {
+      "file": "res://textures/procedural/prop-billboard-0.png",
+      "name": "prop-billboard-0",
+      "source": "src/props.js billboardTexture(0)",
+      "width": 640,
+      "height": 280,
+      "bytes": 36031
+    }
+  ]
+}

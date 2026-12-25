@@ -1,0 +1,86 @@
+{
+ "uj_bell_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0899.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/bell-of-a-level-crossing-s0899.html",
+  "use": "the crossing bell"
+ },
+ "uj_birds_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/3575.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/birds-in-the-city-1-s3575.html",
+  "use": "birds on the wires"
+ },
+ "uj_bus_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0644.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/london-bus-s0644.html",
+  "use": "a bus going past"
+ },
+ "uj_car_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/2987.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/car-passing-50km-h-3-s2987.html",
+  "use": "a car going past"
+ },
+ "uj_crowd_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/2728.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/outdoor-market-1-s2728.html",
+  "use": "the crowd around the corner"
+ },
+ "uj_hum_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0032.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/ventilation-1-s0032.html",
+  "use": "plant hum off a roof"
+ },
+ "uj_jack_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/2634.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/electric-jackhammer-1-s2634.html",
+  "use": "a site working two blocks over"
+ },
+ "uj_rail_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/3341.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/freight-train-crossing-s3341.html",
+  "use": "rail behind the buildings"
+ },
+ "uj_siren_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/2030.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/2-tons-siren-passage-s2030.html",
+  "use": "an emergency vehicle going past"
+ },
+ "uj_train_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/3009.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/steam-locomotive-passage-s3009.html",
+  "use": "the train crossing"
+ },
+ "uj_warn_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1064.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/level-crossing-warning-s1064.html",
+  "use": "the train warning"
+ },
+ "uj_wind_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0904.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html",
+  "use": "air moving between the blocks"
+ }
+}

@@ -1,0 +1,41 @@
+OUCH!    /    FLYERS   02    /    GLB IMPORT KIT
+
+The three complete characters are in models/. Each GLB contains its own mesh, skeleton, skin, material, 2048 × 1024 base-colour atlas, Idle loop, Showtime gesture, Blink and BrowLift shapes. No external texture paths or compression decoders are required. The three small props in props/ are optional menu accessories. portraits/ contains transparent 512 × 512 WebP renders for selection tiles. manifest.json lists each path and exact model ID.
+
+To install through Freebuff, attach this archive and send Phase 1 from Freebuff.txt. Use Phases 2 and 3 to connect gameplay, the store and the release checks. Leave the project at a reviewable preview. This kit contains assets, an example adapter and a test. The editable game must still register, spawn and test the flyers.
+
+Integration notes for the developer
+
+These meshes target the December 20 Viper Vale candidate skeleton. Root nodes for the armature and skinned mesh are siblings. Clone the entire GLTF scene with SkeletonUtils.clone. A plain scene.clone or copying only the visible mesh can leave shared or missing bones. Always retain both skinned primitives on Inês. Her clear heels and toe bands use a second alpha-blended primitive.
+
+Use the main 11 body joints from the current OUCH driver, in its existing coordinate space. Y is up and the models face +Z. The pelvis is at the origin. The sole line is close to -0.96 game units. Compare the current Viper bind transform before scaling. Keep the game’s collision proxies, scoring, slingshot constraints and power curve.
+
+Optional adapter under support/
+
+Use Three.js from the app and preserve all four JS files together. The viewer was tested with Three.js 0.170.0. Prefer the current app's compatible version. Import the helpers only for these IDs. Resolve asset URLs from the existing deployment base. This example assumes a cached GLTFLoader result in hero and an optional prop GLTFLoader result in prop.
+
+  import { menuFlyer, flightFlyer } from './support/flyerKit.js'
+
+  const preview = menuFlyer(id, hero, prop)
+  galleryScene.add(preview.root)
+  preview.perform()                    // On tap or selection
+  preview.tick(dtSeconds)              // Once per existing preview frame
+  preview.root.rotation.y = yaw         // User-controlled turning
+  preview.dispose()                    // On exit
+
+  const game = flightFlyer(id, hero)
+  actorParent.add(game.root)
+  // Adapt game.drivers to the game's current joint table.
+  // Map the 11 resolved Three.js bones via the existing pose sync.
+  // Let the world matrices propagate to the 14 detail bones each frame.
+  game.dispose()                       // Only on disposal of that instance
+
+The names hero, prop, galleryScene, actorParent, yaw and dtSeconds are examples. The helper never creates a renderer, physics world or input listener. Never paste this sample sequentially into game code. Connect the separate lifecycle hooks. The cached asset manager owns geometry and textures. If a skin is tinted, clone the material before changing it.
+
+If the app already has a compatible model factory, keep it. Use bindFlightDetails once on the fresh gameplay or standalone replay instance before the first pose. The flightFlyer adapter already does this. The unmodified menu skeleton uses the embedded animation tracks and must stay flat. Never run these clips on a flight clone. Preview controls can be interrupted. No voice recordings are included.
+
+Test from the Three.js project root
+
+  node PATH_TO_KIT/test/rig.mjs PATH_TO_KIT/models
+
+This tests rest transforms, linkage and follower motion using synthetic poses. See Verification.txt for additional checks and limitations.

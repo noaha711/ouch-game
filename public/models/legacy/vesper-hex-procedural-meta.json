@@ -1,0 +1,50 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/vesper-hex-hero.glb",
+  "bytes": 1842152,
+  "vertices": 7784,
+  "triangles": 14432,
+  "opaqueTriangles": 14432,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR",
+    "card",
+    "drape",
+    "fringe",
+    "bob"
+  ],
+  "totalJoints": 29,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.29600000381469727,
+    -0.962409496307373,
+    -0.12800000607967377
+  ],
+  "boundsMax": [
+    0.28416797518730164,
+    0.8524557948112488,
+    0.21400000154972076
+  ],
+  "character": "vesper-hex",
+  "source": "OUCH Phase 05 Vesper Hex: original custom geometry on the OUCH 11-body rig plus helper bones (card, drape, fringe, bob, wrists, fingers, feet). Satin violet sweetheart corset crop top with silver piping, black high-waisted shorts, asymmetric purple hip drape, opaque painted sheer-look tights, tall glossy lace-up black platform boots with high block heels, chin-length lavender bob with black underside and asymmetric fringe, black choker with a narrow silver diamond, one violet stage card; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 5,
+  "phase05ArtPass": true
+}

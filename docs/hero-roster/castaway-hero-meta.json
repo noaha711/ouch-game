@@ -1,0 +1,46 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/castaway-hero.glb",
+  "bytes": 2034400,
+  "vertices": 13839,
+  "triangles": 13926,
+  "opaqueTriangles": 13926,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR"
+  ],
+  "totalJoints": 25,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.338056743144989,
+    -0.9560846090316772,
+    -0.16223475337028503
+  ],
+  "boundsMax": [
+    0.338056743144989,
+    0.8599584102630615,
+    0.18803946673870087
+  ],
+  "character": "castaway",
+  "source": "Quaternius Universal Base Characters (CC0 1.0) retargeted to OUCH 11-body rig, custom Phase 6 garments, hands and props; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 6,
+  "phase05ArtPass": true
+}

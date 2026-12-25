@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/bonehead-hero.glb",
+  "bytes": 1378368,
+  "vertices": 5262,
+  "triangles": 9362,
+  "opaqueTriangles": 9362,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.2680858373641968,
+    -0.9434477090835571,
+    -0.11734398454427719
+  ],
+  "boundsMax": [
+    0.2680858373641968,
+    0.7535312175750732,
+    0.1770000010728836
+  ],
+  "id": "bonehead",
+  "height": 1.6969789266586304,
+  "width": 0.5361716747283936,
+  "depth": 0.2943439856171608,
+  "baseColorPngBytes": 487931,
+  "normalPngBytes": 500839,
+  "buildSeconds": 3.4
+}

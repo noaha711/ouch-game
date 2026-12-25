@@ -1,0 +1,37 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/throttle-hero.glb",
+  "bytes": 1764676,
+  "vertices": 10009,
+  "triangles": 16710,
+  "opaqueTriangles": 16710,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "latch"
+  ],
+  "totalJoints": 16,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.32917559146881104,
+    -0.9599999785423279,
+    -0.1850000023841858
+  ],
+  "boundsMax": [
+    0.32917559146881104,
+    0.8500000238418579,
+    0.19800840318202972
+  ],
+  "character": "throttle",
+  "source": "Custom Phase 8 geometry on the OUCH 11-body rig; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 8,
+  "phase05ArtPass": true
+}

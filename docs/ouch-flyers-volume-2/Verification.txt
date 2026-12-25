@@ -1,0 +1,13 @@
+OUCH!    /    FLYERS 02    /    LOCAL CHECKS
+
+All six GLBs passed the Khronos glTF Validator with zero errors and zero warnings. The three character files also imported into Blender 4.3.2 with 25 bones, two animation actions and both expression keys. Joint definitions and inverse bind matrices matched the saved Viper Vale sample.
+
+The included rig test passed 120 ankle checks across the three models. A separate local Rapier 0.17.3 simulation drove eleven bodies through three launch speeds and floor or wall contact. For the three rigs, all 37,926 sampled secondary-bone positions followed their drivers within 0.0001 scene units. The same proxy shape and mass settings were used throughout. A CPU skinning pass over 76 sampled poses checked all meshes for non-finite results and excessive edge elongation. No sampled edge grew more than 0.10 scene units over its rest length in that pass.
+
+The separate HTML viewer loads the same six GLBs. Its Launch button plays a short recording of the local physics test using a new gameplay clone. It has no connection to a live server. It demonstrates deformation with representative poses, not gameplay balance or the actual OUCH physics settings.
+
+Limitations
+
+The art is a 3D interpretation of the Rev C sheets. Expressions are painted smiles with two small deformation controls. Hair, jewellery and fabric use skinned geometry and have no independent collision solver. Some texture seams, contact offsets or intersections may be visible in extreme poses. Check the hair, cuffs, dress hem, footwear, hand grips and skin in actual game lighting. The preview props are optional separate models. These files contain no recordings or sound effects.
+
+The current editable Freebuff game, device builds, in-app ownership, map collisions, replay behaviour and frame rate require in-project testing. No live project, account or purchase has been changed.

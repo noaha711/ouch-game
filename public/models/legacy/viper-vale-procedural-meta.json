@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/viper-vale-hero.glb",
+  "bytes": 1517028,
+  "vertices": 7220,
+  "triangles": 13654,
+  "opaqueTriangles": 13654,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.30996260046958923,
+    -0.9490000009536743,
+    -0.23551055788993835
+  ],
+  "boundsMax": [
+    0.30996260046958923,
+    0.7789629697799683,
+    0.20499999821186066
+  ],
+  "id": "viper-vale",
+  "height": 1.7279629707336426,
+  "width": 0.6199252009391785,
+  "depth": 0.440510556101799,
+  "baseColorPngBytes": 473267,
+  "normalPngBytes": 500839,
+  "buildSeconds": 6.53
+}

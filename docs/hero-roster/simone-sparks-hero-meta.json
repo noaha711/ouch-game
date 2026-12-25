@@ -1,0 +1,50 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/simone-sparks-hero.glb",
+  "bytes": 1646380,
+  "vertices": 8763,
+  "triangles": 15572,
+  "opaqueTriangles": 15572,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR",
+    "pomR",
+    "pomL",
+    "pony",
+    "ponyTip"
+  ],
+  "totalJoints": 29,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.39454302191734314,
+    -0.9607586860656738,
+    -0.2620917558670044
+  ],
+  "boundsMax": [
+    0.39080607891082764,
+    0.9349814057350159,
+    0.19502873718738556
+  ],
+  "character": "simone-sparks",
+  "source": "OUCH Phase 06 Simone Sparks: original custom geometry on the OUCH 11-body rig plus helper bones (pomR, pomL, pony, ponyTip, wrists, fingers, feet). Turquoise cropped performance shell with an ivory and tangerine V wrapping front and back, bare midriff, turquoise pleated skort over dark teal compression shorts, colour-block wrist cuffs, white high-top court sneakers with turquoise and orange accents, high springy ponytail of defined curls with an orange metallic cuff, orange right pom and teal left pom with modelled handles; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 6,
+  "phase05ArtPass": true
+}

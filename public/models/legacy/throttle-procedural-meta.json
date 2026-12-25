@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/throttle-hero.glb",
+  "bytes": 1395232,
+  "vertices": 6308,
+  "triangles": 11678,
+  "opaqueTriangles": 11678,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.31389862298965454,
+    -0.9490000009536743,
+    -0.13443200290203094
+  ],
+  "boundsMax": [
+    0.31389862298965454,
+    0.765198290348053,
+    0.20499999821186066
+  ],
+  "id": "throttle",
+  "height": 1.7141982913017273,
+  "width": 0.6277972459793091,
+  "depth": 0.3394320011138916,
+  "baseColorPngBytes": 422609,
+  "normalPngBytes": 500839,
+  "buildSeconds": 3.09
+}

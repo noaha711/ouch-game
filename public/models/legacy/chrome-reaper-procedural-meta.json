@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/chrome-reaper-hero.glb",
+  "bytes": 1583136,
+  "vertices": 7715,
+  "triangles": 14100,
+  "opaqueTriangles": 14100,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.31326302886009216,
+    -0.9490000009536743,
+    -0.20200000703334808
+  ],
+  "boundsMax": [
+    0.31326302886009216,
+    0.8487992286682129,
+    0.20499999821186066
+  ],
+  "id": "chrome-reaper",
+  "height": 1.7977992296218872,
+  "width": 0.6265260577201843,
+  "depth": 0.40700000524520874,
+  "baseColorPngBytes": 508283,
+  "normalPngBytes": 500839,
+  "buildSeconds": 5.12
+}

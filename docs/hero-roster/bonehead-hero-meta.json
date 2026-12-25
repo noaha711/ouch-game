@@ -1,0 +1,48 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/bonehead-hero.glb",
+  "bytes": 2491992,
+  "vertices": 20578,
+  "triangles": 35628,
+  "opaqueTriangles": 35628,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "jaw",
+    "bowtie"
+  ],
+  "totalJoints": 15,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.2787519097328186,
+    -0.949999988079071,
+    -0.12200000137090683
+  ],
+  "boundsMax": [
+    0.2787519097328186,
+    0.8385670185089111,
+    0.1379999965429306
+  ],
+  "character": "bonehead",
+  "phase": 2,
+  "phase05ArtPass": true,
+  "source": "Original Phase 2 skeleton geometry and atlas on the OUCH 11-body rig (no third-party art); Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "drawCalls": 1,
+  "primitives": 1,
+  "textureMemoryMiB": 10.667,
+  "textureMemoryNote": "two 1024x1024 RGBA textures with full mip chain, estimate only",
+  "license": "CC0 1.0 for Quaternius base parts; original OUCH Phase 2 geometry and textures",
+  "phase3Helpers": [
+    "footL",
+    "footR",
+    "jaw",
+    "bowtie"
+  ],
+  "driverBones": 11
+}

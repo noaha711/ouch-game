@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/nine-to-five-hero.glb",
+  "bytes": 1538700,
+  "vertices": 7523,
+  "triangles": 13934,
+  "opaqueTriangles": 13902,
+  "glassTriangles": 32,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.3297552764415741,
+    -0.9520000219345093,
+    -0.13443200290203094
+  ],
+  "boundsMax": [
+    0.3094676733016968,
+    0.7867953777313232,
+    0.20200000703334808
+  ],
+  "id": "nine-to-five",
+  "height": 1.7387953996658325,
+  "width": 0.6392229497432709,
+  "depth": 0.33643200993537903,
+  "baseColorPngBytes": 475588,
+  "normalPngBytes": 500839,
+  "buildSeconds": 3.81
+}

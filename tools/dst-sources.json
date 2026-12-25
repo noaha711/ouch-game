@@ -1,0 +1,116 @@
+{
+ "dst_bend_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0616.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/creaking-metallic-door-s0616.html"
+ },
+ "dst_bend_02": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/2358.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/grinding-metal-barrier-closure-1-s2358.html"
+ },
+ "dst_glass_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0771.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/broken-glass-s0771.html"
+ },
+ "dst_glass_02": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1205.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/3-glasses-on-table-s1205.html"
+ },
+ "dst_metal_fall_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1771.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html"
+ },
+ "dst_metal_fall_02": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0234.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/iron-bar-falling-1-s0234.html"
+ },
+ "dst_rattle_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0316.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/rapid-rattle-s0316.html"
+ },
+ "dst_rattle_02": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0318.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/rattle-slow-s0318.html"
+ },
+ "dst_rattle_03": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0923.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/rattle-s0923.html"
+ },
+ "dst_rubble_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1022.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/fall-of-stone-s1022.html"
+ },
+ "dst_splinter_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1299.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/broken-twigs-1-s1299.html"
+ },
+ "dst_splinter_02": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1300.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/broken-twigs-2-s1300.html"
+ },
+ "dst_wall_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0401.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/knock-knock-on-a-tiled-wall-s0401.html"
+ },
+ "nat_branch_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0995.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/wooden-stick-on-bars-s0995.html"
+ },
+ "nat_leaves_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0137.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/feet-in-leaves-s0137.html"
+ },
+ "nat_leaves_02": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/2889.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/feet-in-leaves-2-s2889.html"
+ },
+ "veh_engine_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0291.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/car-engine-2-s0291.html"
+ },
+ "veh_engine_02": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1442.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/truck-engine-1-s1442.html"
+ },
+ "veh_pass_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0906.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/2-motorcycle-passing-s0906.html"
+ }
+}

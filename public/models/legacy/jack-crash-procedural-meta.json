@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/jack-crash-hero.glb",
+  "bytes": 1564364,
+  "vertices": 7813,
+  "triangles": 14684,
+  "opaqueTriangles": 14684,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.3090881109237671,
+    -0.9490000009536743,
+    -0.13443200290203094
+  ],
+  "boundsMax": [
+    0.3090881109237671,
+    0.7926956415176392,
+    0.20499999821186066
+  ],
+  "id": "jack-crash",
+  "height": 1.7416956424713135,
+  "width": 0.6181762218475342,
+  "depth": 0.3394320011138916,
+  "baseColorPngBytes": 477412,
+  "normalPngBytes": 500839,
+  "buildSeconds": 6.1
+}

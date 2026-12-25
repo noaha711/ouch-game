@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/dusty-drifter-hero.glb",
+  "bytes": 1600024,
+  "vertices": 7657,
+  "triangles": 14216,
+  "opaqueTriangles": 14216,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.32093545794487,
+    -0.9490000009536743,
+    -0.23551055788993835
+  ],
+  "boundsMax": [
+    0.32093545794487,
+    0.7843276262283325,
+    0.20499999821186066
+  ],
+  "id": "dusty-drifter",
+  "height": 1.7333276271820068,
+  "width": 0.64187091588974,
+  "depth": 0.440510556101799,
+  "baseColorPngBytes": 526802,
+  "normalPngBytes": 500839,
+  "buildSeconds": 4.7
+}

@@ -1,0 +1,46 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/viper-vale-hero.glb",
+  "bytes": 1656156,
+  "vertices": 8558,
+  "triangles": 14658,
+  "opaqueTriangles": 14658,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR"
+  ],
+  "totalJoints": 25,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.2971544563770294,
+    -0.9603172540664673,
+    -0.2655542194843292
+  ],
+  "boundsMax": [
+    0.2971544563770294,
+    0.854736328125,
+    0.1660035401582718
+  ],
+  "character": "viper-vale",
+  "source": "OUCH Phase 02 Viper Vale rebuild: custom Phase 02 geometry and painted atlas on the OUCH 11-body rig plus 14 helper bones; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 7,
+  "phase05ArtPass": true
+}

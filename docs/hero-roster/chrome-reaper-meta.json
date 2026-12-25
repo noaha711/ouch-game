@@ -1,0 +1,43 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/chrome-reaper-hero.glb",
+  "bytes": 1929812,
+  "vertices": 11369,
+  "triangles": 17260,
+  "opaqueTriangles": 17260,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "pistonL",
+    "pistonR",
+    "eyeL",
+    "eyeR",
+    "centerEye",
+    "crate"
+  ],
+  "totalJoints": 21,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG",
+    "1024x1024 emissive glow PNG"
+  ],
+  "emissive": true,
+  "boundsMin": [
+    -0.3281184434890747,
+    -0.968999981880188,
+    -0.263597697019577
+  ],
+  "boundsMax": [
+    0.3281184434890747,
+    0.878000020980835,
+    0.628000020980835
+  ],
+  "character": "chrome-reaper",
+  "source": "Custom Phase 8 geometry on the OUCH 11-body rig; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 8,
+  "phase05ArtPass": true
+}

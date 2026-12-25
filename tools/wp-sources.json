@@ -1,0 +1,128 @@
+{
+ "wp_air_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1032.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/air-extractor-s1032.html",
+  "use": "Riptide air"
+ },
+ "wp_bubbles_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0150.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/water-bubbles-s0150.html",
+  "use": "underwater"
+ },
+ "wp_crash_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1519.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/splash-big-1-s1519.html",
+  "use": "wave crash"
+ },
+ "wp_crash_02": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1520.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/splash-big-2-s1520.html",
+  "use": "wave crash"
+ },
+ "wp_crowd_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0824.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/outdoor-pool-in-spain-s0824.html",
+  "use": "park crowd bed"
+ },
+ "wp_drip_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1384.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/drops-of-water-1-s1384.html",
+  "use": "dripping water"
+ },
+ "wp_drip_02": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1385.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/drops-of-water-2-s1385.html",
+  "use": "dripping water"
+ },
+ "wp_fry_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/2505.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/frying-bath-1-s2505.html",
+  "use": "concession griddle"
+ },
+ "wp_kid_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1148.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/kids-scream-1-s1148.html",
+  "use": "a child shouting"
+ },
+ "wp_kids_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1660.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/laughter-of-children-s1660.html",
+  "use": "children, distant"
+ },
+ "wp_pump_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0710.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/electric-pump-water-s0710.html",
+  "use": "pool plant"
+ },
+ "wp_register_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1417.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/beep-of-a-cash-register-s1417.html",
+  "use": "concession register"
+ },
+ "wp_river_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0204.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/water-flow-1-s0204.html",
+  "use": "lazy river current"
+ },
+ "wp_rush_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0996.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/mini-waterfall-s0996.html",
+  "use": "slide water"
+ },
+ "wp_rush_02": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0219.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/small-waterfall-2-s0219.html",
+  "use": "slide water"
+ },
+ "wp_suck_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0138.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/air-s0138.html",
+  "use": "Riptide suction / release"
+ },
+ "wp_waves_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/0266.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/sea-waves-s0266.html",
+  "use": "wave pool swell"
+ },
+ "wp_whistle_01": {
+  "creator": "Joseph SARDIN",
+  "direct": "https://bigsoundbank.com/UPLOAD/ogg/1017.ogg",
+  "pack": "BigSoundBank",
+  "page": "https://bigsoundbank.com/plastic-whistle-s1017.html",
+  "use": "lifeguard whistle"
+ }
+}

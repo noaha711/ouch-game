@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/midnight-mercy-hero.glb",
+  "bytes": 1549292,
+  "vertices": 7689,
+  "triangles": 14390,
+  "opaqueTriangles": 14390,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.30339306592941284,
+    -0.9490000009536743,
+    -0.16300000250339508
+  ],
+  "boundsMax": [
+    0.30339306592941284,
+    0.7929111123085022,
+    0.20499999821186066
+  ],
+  "id": "midnight-mercy",
+  "height": 1.7419111132621765,
+  "width": 0.6067861318588257,
+  "depth": 0.36800000071525574,
+  "baseColorPngBytes": 472309,
+  "normalPngBytes": 500839,
+  "buildSeconds": 4.03
+}

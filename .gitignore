@@ -1,0 +1,26 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-dev/
+dist-single/
+
+# Local runtime files and scratch
+*.log
+*.pid
+.solve.mjs
+.tee.mjs
+av-*.whl
+shot-van-break.png
+__pycache__/
+*.pyc
+
+# Local backups, exports and QA captures
+backups/
+downloads/
+files/
+frames/
+tmp/
+tools-bin/
+deploy/
+site.manifest.json
+site.dev.manifest.json

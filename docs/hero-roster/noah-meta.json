@@ -1,0 +1,68 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/noah-hero.glb",
+  "bytes": 2321000,
+  "vertices": 17141,
+  "triangles": 19932,
+  "opaqueTriangles": 19884,
+  "glassTriangles": 48,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR"
+  ],
+  "totalJoints": 25,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.314426988363266,
+    -0.9610000252723694,
+    -0.1690477579832077
+  ],
+  "boundsMax": [
+    0.314426988363266,
+    0.813457190990448,
+    0.2160000056028366
+  ],
+  "character": "noah",
+  "phase": 2,
+  "phase05ArtPass": true,
+  "source": "Quaternius Universal Base Characters Standard (CC0 1.0) head/eyes/brows retargeted to the OUCH 11-body rig; original Phase 2 hoodie, jeans, sneakers, hair, glasses, hands and atlas; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "drawCalls": 2,
+  "primitives": 2,
+  "textureMemoryMiB": 10.667,
+  "textureMemoryNote": "two 1024x1024 RGBA textures with full mip chain, estimate only",
+  "license": "CC0 1.0 for Quaternius base parts; original OUCH Phase 2 geometry and textures",
+  "phase3Helpers": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR"
+  ],
+  "driverBones": 11
+}

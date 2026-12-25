@@ -1,0 +1,47 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/nine-to-five-hero.glb",
+  "bytes": 2020540,
+  "vertices": 13758,
+  "triangles": 12222,
+  "opaqueTriangles": 12182,
+  "glassTriangles": 40,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR",
+    "tie"
+  ],
+  "totalJoints": 26,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.4830000102519989,
+    -0.9599999785423279,
+    -0.15724001824855804
+  ],
+  "boundsMax": [
+    0.30649998784065247,
+    0.8539894819259644,
+    0.1979999989271164
+  ],
+  "character": "nine-to-five",
+  "source": "Quaternius Universal Base Characters (CC0 1.0) retargeted to OUCH 11-body rig, custom Phase 6 garments, hands and props; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 6,
+  "phase05ArtPass": true
+}

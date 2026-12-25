@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/crash-nurse-hero.glb",
+  "bytes": 1498768,
+  "vertices": 7388,
+  "triangles": 13848,
+  "opaqueTriangles": 13848,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.30996260046958923,
+    -0.9570000171661377,
+    -0.1692485362291336
+  ],
+  "boundsMax": [
+    0.35447606444358826,
+    0.8023999929428101,
+    0.20200000703334808
+  ],
+  "id": "crash-nurse",
+  "height": 1.7594000101089478,
+  "width": 0.6644386649131775,
+  "depth": 0.3712485432624817,
+  "baseColorPngBytes": 443947,
+  "normalPngBytes": 500839,
+  "buildSeconds": 3.93
+}

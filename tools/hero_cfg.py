@@ -1,0 +1,626 @@
+"""Per-flyer configuration for the skinned hero pipeline.
+
+Every flyer shares one rig, one face structure and one atlas layout. This file
+lists what makes each of them different: colours, face shape, hair style (or
+hat), clothing cut, footwear and signature gear. The geometry and texture
+builders read the current flyer from CFG, so `set_flyer(id)` switches the
+whole pipeline to another member of the roster.
+"""
+
+DEFAULTS = {
+    'id': 'noah',
+    'female': False,
+    'skeleton': False,
+    'robot': False,
+
+    # ---------------------------------------------------------------- colours
+    'skin': (208, 158, 120),
+    'skin_light': (228, 188, 152),
+    'skin_shade': (158, 113, 86),
+    'lips': (174, 112, 100),
+    'iris': (104, 64, 38),
+    'sclera': (234, 222, 204),
+    'brow': (45, 31, 23),
+    'hair_dark': (40, 28, 22),
+    'hair_mid': (66, 47, 37),
+    'hair_light': (78, 56, 43),
+    'hair_grey': None,
+    'top': (48, 54, 65),
+    'top_dark': (31, 35, 43),
+    'top_light': (68, 76, 90),
+    'top_pattern': None,
+    'top_accent': (220, 210, 190),
+    'rib': (31, 35, 43),
+    'rib_light': (50, 55, 64),
+    'rib_pattern': None,
+    'tank': (225, 219, 205),
+    'tank_shade': (205, 198, 184),
+    'tank_pattern': None,
+    'tank_accent': (255, 255, 255),
+    'pants': (58, 82, 112),
+    'pants_light': (84, 110, 140),
+    'pants_dark': (36, 54, 76),
+    'pants_pattern': None,
+    'pants_accent': (140, 160, 180),
+    'shoe': (25, 28, 34),
+    'shoe_light': (45, 49, 56),
+    'sole': (214, 207, 191),
+    'metal': (74, 78, 82),
+    'metal_light': (150, 154, 158),
+    'dark': (22, 19, 18),
+    'nail': (232, 199, 170),
+    'glove': (30, 32, 38),
+    'bandage': (205, 214, 210),
+    'bandage_shade': (170, 180, 176),
+
+    # ------------------------------------------------------------ face / head
+    'head_scale': 1.07,
+    'head_tall': 1.0,      # vertical head / face length factor (Phase 3)
+    'head_seg': 26,
+    'head_lat': 16,
+    'jaw': 1.0,
+    'cheek': 1.0,
+    'cheek_h': 0.0,         # raises (+) or lowers (-) the cheekbone line
+    'chin': 1.0,
+    'forehead': 1.0,        # forehead width
+    'ear_size': 1.0,
+    'hairline': 0.0,        # + raises the hairline, - lowers it
+    'eye_size': 1.0,
+    'eye_h': 1.0,           # eye opening height (shape)
+    'eye_gap': 1.0,
+    'eye_tilt': 0.0,        # + raises the outer corner (cat eye), - droops it
+    'brow_y': 0.0,          # brow vertical offset
+    'freckles': 0.0,        # painted freckle strength 0..1
+    'blush': 0.30,          # painted cheek warmth 0..1
+    'age_lines': 0.0,       # forehead / crow's feet lines 0..1
+    'scar': None,           # 'brow' | 'cheek' | 'chin' | None
+    'eye_happy': 0.0,       # + lifts lower lid (smile) / - droops upper lid
+    'brow_thick': 1.0,
+    'brow_tilt': 0.0,       # + raises inner end (worried), - lowers it (stern)
+    'nose_w': 1.0,
+    'nose_len': 1.0,
+    'lip_w': 1.0,
+    'lip_full': 1.0,
+    'smile': 0.0032,        # left corner lift
+    'smirk': 0.0008,        # right corner dip
+    'mouth_open': 0.0,
+    'ears_pointed': False,
+    'beard': 'none',        # none | stubble | full | goatee
+    'beard_heavy': 0.0,     # 0..1 extra stubble darkness in the face map
+    'beard_grey': None,
+    'glasses': 'round',     # round | shades | eyepatch | none
+    'hair_style': 'sweep',  # sweep | sidepart | combed | quiff | wavy | long |
+                            # bun | ponytail | curly | mohawk | shag | buzz | bald
+    'hair_grey_tint': None,
+    'headgear': None,       # None | nurseCap | heroCap | pirateHat | helmet | headBandage
+    'headgear_color': None,
+    'eye_liner': 0.0,       # 0..1 smoky eye shadow painted into the face map
+
+    # -------------------------------------------------------------- body shape
+    'chest': 1.0,
+    'waist': 1.0,
+    'hip': 1.0,
+    'shoulder': 1.0,        # shoulder width factor
+    'belly': 1.0,           # lower-torso girth factor
+    'arm': 1.0,
+    'leg': 1.0,
+    'neck': 1.0,
+
+    # ----------------------------------------------------------------- clothes
+    'top_style': 'hoodie',  # hoodie | suit | shirt | tee | jacket | coat | vest |
+                            # tunic | dress | crop | robot | racing | cast
+    'sleeve': 'long',       # long | short | none | cast
+    'sleeve_region': 'hoodie',
+    'cuff_region': 'rib',
+    'gloves': False,
+    'bottom': 'pants',      # pants | shorts | skirt | leafskirt | cast | dress | racing
+    'legs': 'pants',        # pants | skin | leggings | cast
+    'skirt_region': None,
+    'skirt_len': -0.36,
+    'coat_tails': False,
+    'footwear': 'sneakers', # sneakers | boots | tallboots | dress | sandals | slippers | racing | office
+    'belt': 'plain',        # plain | work | gold | none
+    'tie': False,
+    'backpack': False,
+    'backpack_region': 'rib',
+    'chest_strap': False,
+    'thigh_strap': False,
+    'holster': False,
+    'necklace': False,
+    'arm_bands': False,
+    'shoulder_pads': False,
+    'chest_armor': False,
+    'choker': False,
+    'bow_tie': False,
+    'sword_shield': False,
+    'briefcase': False,
+    'camera': False,
+    'stethoscope': False,
+    'clipboard': False,
+    'watch': False,
+    'arm_cast': False,
+    'arm_sling': False,
+    'patches': False,
+    'piercings': False,
+    'chain': False,
+    'tape_wraps': False,
+    'tailored': None,
+    'shoulder_caps': False,
+}
+
+
+def rgb(hexv):
+    return ((hexv >> 16) & 255, (hexv >> 8) & 255, hexv & 255)
+
+
+def _c(base, **kw):
+    out = dict(DEFAULTS)
+    out.update(base)
+    out.update(kw)
+    out['id'] = kw.get('id', out['id'])
+    return out
+
+
+NOAH = _c({}, id='noah', head_seg=36, head_lat=22)
+
+# Palette source of truth matches src/characterCatalog.js; values are shifted a
+# little where a paint colour needs it to read under the game's bright key light.
+FLYERS = {
+    'noah': NOAH,
+    'chrome-reaper': _c(NOAH, id='chrome-reaper', robot=True,
+        skin=rgb(0x9aa5b0), skin_light=rgb(0xbac4cc), skin_shade=rgb(0x5e6a75),
+        iris=rgb(0x9df6ff), sclera=rgb(0x2a4a55), brow=rgb(0x5a6672),
+        hair_style='bald', glasses='none', beard='none',
+        top=rgb(0x5a6672), top_dark=rgb(0x39434d), top_light=rgb(0x8894a0),
+        rib=rgb(0x39434d), rib_light=rgb(0x5a6672),
+        tank=rgb(0x74818e), tank_shade=rgb(0x5c6874),
+        pants=rgb(0x505d6a), pants_light=rgb(0x6d7b88), pants_dark=rgb(0x37424d),
+        shoe=rgb(0x35404a), shoe_light=rgb(0x59646e), sole=rgb(0x232a31),
+        metal=rgb(0x7d8994), metal_light=rgb(0xc8d8e0), dark=rgb(0x1b2026),
+        nail=rgb(0x707c88), top_style='robot', sleeve='long', sleeve_region='hoodie',
+        cuff_region='rib', bottom='pants', legs='pants', footwear='boots',
+        chest=1.14, waist=1.06, hip=1.05, arm=1.14, leg=1.04, neck=1.08,
+        jaw=1.16, cheek=1.06, chin=1.10, brow_thick=1.25, eye_size=0.92,
+        nose_w=1.12, lip_w=0.94, smile=0.0, smirk=0.0, head_scale=1.03,
+        shoulder_pads=True, chest_armor=True, belt='plain'),
+
+    'dusty-drifter': _c(NOAH, id='dusty-drifter',
+        skin=rgb(0xb9805c), skin_light=rgb(0xd29c78), skin_shade=rgb(0x8c5c3f),
+        lips=rgb(0x9c6a5a), iris=rgb(0x4a3424), sclera=rgb(0xdfd2bc),
+        brow=rgb(0x352a22), hair_dark=rgb(0x46352a), hair_mid=rgb(0x5e4a3c),
+        hair_light=rgb(0x75604f), hair_grey=rgb(0xa8a29a),
+        top=rgb(0x4f6340), top_light=rgb(0x74885c), top_dark=rgb(0x34452a),
+        top_pattern='plaid', top_accent=rgb(0x9a8a58),
+        rib=rgb(0x3a4a30), rib_light=rgb(0x556646),
+        tank=rgb(0x6f8058), tank_shade=rgb(0x566644),
+        pants=rgb(0x28303c), pants_light=rgb(0x465060), pants_dark=rgb(0x1a2029),
+        shoe=rgb(0x3a2a1c), shoe_light=rgb(0x5c4532), sole=rgb(0x221913),
+        metal=rgb(0x9a8a5c), dark=rgb(0x1c1a18),
+        nail=rgb(0xcaa388), glove=rgb(0x5a4330),
+        jaw=1.08, cheek=1.02, chin=1.05, brow_thick=1.28, eye_size=0.94,
+        nose_w=1.10, lip_w=1.02, smile=0.0012, smirk=0.0, head_scale=1.06,
+        brow_tilt=0.0012,
+        hair_style='sidepart', beard='full', beard_heavy=0.9, beard_grey=rgb(0xa8a29a),
+        glasses='none', top_style='shirt', sleeve='short',
+        sleeve_region='hoodie', cuff_region='rib',
+        bottom='pants', legs='pants', footwear='boots', belt='work',
+        backpack=True, backpack_region='rib', patches=False,
+        head_seg=28, head_lat=16,
+        chest=1.10, waist=1.07, hip=1.04, arm=1.08, leg=1.0, neck=1.04),
+
+    'emerald-ace': _c(NOAH, id='emerald-ace',
+        skin=rgb(0xe0b48c), skin_light=rgb(0xf0cba6), skin_shade=rgb(0xb88862),
+        lips=rgb(0xc0806e), iris=rgb(0x3fa8e0), sclera=rgb(0xf0e9da),
+        brow=rgb(0xb89440), hair_dark=rgb(0xd8b75c), hair_mid=rgb(0xecd07e),
+        hair_light=rgb(0xf4e0a8),
+        top=rgb(0x2f7a3c), top_light=rgb(0x4c9a58), top_dark=rgb(0x1f5629),
+        rib=rgb(0x5a3a22), rib_light=rgb(0x7c5536),
+        tank=rgb(0xece6d6), tank_shade=rgb(0xcfc7b2),
+        pants=rgb(0xe9e2d2), pants_light=rgb(0xf6f1e4), pants_dark=rgb(0xc7bea8),
+        shoe=rgb(0x5a3a22), shoe_light=rgb(0x805a3a), sole=rgb(0x2f1e12),
+        metal=rgb(0xd9b75a), metal_light=rgb(0xf0d88a), dark=rgb(0x1c1712),
+        nail=rgb(0xf0c8a6),
+        jaw=1.02, cheek=0.98, chin=0.98, brow_thick=1.10, eye_size=1.02,
+        nose_w=0.96, lip_w=1.0, smile=0.0036, smirk=0.0004, head_scale=1.06,
+        hair_style='hero', ears_pointed=True, glasses='none',
+        headgear='heroCap', headgear_color=rgb(0x2f7a3c),
+        top_style='tunic', sleeve='long', sleeve_region='tank', cuff_region='rib',
+        bottom='pants', legs='pants', footwear='boots', belt='gold',
+        sword_shield=True, shoulder_caps=True,
+        chest=1.02, waist=0.96, hip=0.99, arm=1.03, leg=1.02, neck=1.0),
+
+    'viper-vale': _c(NOAH, id='viper-vale', female=True,
+        skin=rgb(0xc98a63), skin_light=rgb(0xe0aa84), skin_shade=rgb(0x996444),
+        lips=rgb(0xb06058), iris=rgb(0x3fb86a), sclera=rgb(0xefe4d0),
+        brow=rgb(0x1e1814), hair_dark=rgb(0x1a1512), hair_mid=rgb(0x2f2620),
+        hair_light=rgb(0x483a30),
+        top=rgb(0x1f8a8a), top_light=rgb(0x3db0ac), top_dark=rgb(0x12605f),
+        rib=rgb(0x143c40), rib_light=rgb(0x23585c),
+        tank=rgb(0x1f8a8a), tank_shade=rgb(0x146a6a),
+        pants=rgb(0x26333b), pants_light=rgb(0x40525c), pants_dark=rgb(0x182228),
+        shoe=rgb(0x2a2019), shoe_light=rgb(0x4b3a2c), sole=rgb(0x15100c),
+        metal=rgb(0xa8b0b2), metal_light=rgb(0xd6dedf), dark=rgb(0x191b1e),
+        glove=rgb(0x22282c), nail=rgb(0xe4b692),
+        jaw=0.82, cheek=1.05, chin=0.86, eye_size=1.14, eye_gap=0.97,
+        brow_thick=0.74, nose_w=0.88, lip_w=1.04, lip_full=1.16,
+        smile=0.0024, smirk=0.0016, brow_tilt=-0.0008, head_scale=1.04,
+        hair_style='ponytail', glasses='none', beard='none', eye_liner=0.35,
+        top_style='tee', sleeve='short', sleeve_region='hoodie', cuff_region='rib',
+        bottom='shorts', legs='skin', footwear='boots', gloves=True,
+        chest_strap=True, thigh_strap=True, backpack=True, backpack_region='rib',
+        chest=0.96, waist=0.82, hip=1.08, arm=0.88, leg=1.03, neck=0.86),
+
+    'jungle-jinx': _c(NOAH, id='jungle-jinx', female=True,
+        skin=rgb(0xa86a42), skin_light=rgb(0xc2885e), skin_shade=rgb(0x7a4a2c),
+        lips=rgb(0x9a5648), iris=rgb(0xe2a52c), sclera=rgb(0xf0e6cf),
+        brow=rgb(0x241810), hair_dark=rgb(0x1e1510), hair_mid=rgb(0x36261a),
+        hair_light=rgb(0x503a28),
+        top=rgb(0x3a7a44), top_light=rgb(0x5a9a5c), top_dark=rgb(0x25562f),
+        rib=rgb(0x2c5c34), rib_light=rgb(0x4a824e),
+        tank=rgb(0x4a8a3a), tank_shade=rgb(0x356628),
+        pants=rgb(0x4a8a3a), pants_light=rgb(0x72b05a), pants_dark=rgb(0x2f5c26),
+        pants_pattern='leaf',
+        shoe=rgb(0x4a3524), shoe_light=rgb(0x70543a), sole=rgb(0x2a1d13),
+        metal=rgb(0xe2b544), metal_light=rgb(0xf4d780), dark=rgb(0x1c140e),
+        nail=rgb(0xcf956c),
+        jaw=0.88, cheek=1.12, chin=0.90, eye_size=1.18, eye_gap=0.98,
+        brow_thick=0.82, nose_w=0.98, lip_w=1.08, lip_full=1.30,
+        smile=0.0048, smirk=0.0006, brow_tilt=0.0006, head_scale=1.05,
+        hair_style='curly', glasses='none', beard='none',
+        top_style='crop', sleeve='none', sleeve_region='hoodie', cuff_region='rib',
+        bottom='leafskirt', legs='skin', footwear='tallboots',
+        necklace=True, arm_bands=True, belt='none',
+        chest=1.0, waist=0.90, hip=1.10, arm=0.88, leg=1.04, neck=0.86),
+
+    'jack-crash': _c(NOAH, id='jack-crash',
+        skin=rgb(0xd9aa82), skin_light=rgb(0xedc49e), skin_shade=rgb(0xad7f5c),
+        lips=rgb(0xb67464), iris=rgb(0x5a9ee0), sclera=rgb(0xf0e7d6),
+        brow=rgb(0x6a5236), hair_dark=rgb(0x8f6c46), hair_mid=rgb(0xab855c),
+        hair_light=rgb(0xc4a074),
+        top=rgb(0xa87445), top_light=rgb(0xc89462), top_dark=rgb(0x7a502b),
+        rib=rgb(0xe4d4b4), rib_light=rgb(0xf4e8ce),
+        tank=rgb(0x242830), tank_shade=rgb(0x15181e),
+        pants=rgb(0x27354a), pants_light=rgb(0x3c4f6b), pants_dark=rgb(0x18222f),
+        shoe=rgb(0x181b20), shoe_light=rgb(0x343a44), sole=rgb(0x0f1114),
+        metal=rgb(0x9a9c98), metal_light=rgb(0xd0d2ce), dark=rgb(0x15171b),
+        nail=rgb(0xedc6a2),
+        jaw=1.02, cheek=1.0, chin=0.98, brow_thick=1.24, eye_size=1.0,
+        nose_w=0.98, lip_w=0.98, smile=0.0020, smirk=0.0012,
+        brow_tilt=-0.0016, head_scale=1.06,
+        hair_style='quiff', glasses='none', beard='none',
+        top_style='jacket', sleeve='long', sleeve_region='hoodie', cuff_region='rib',
+        bottom='pants', legs='pants', footwear='boots', belt='work', holster=True,
+        chest=1.02, waist=0.96, hip=0.99, arm=1.03, leg=1.02, neck=1.0),
+
+    'riot-rex': _c(NOAH, id='riot-rex',
+        skin=rgb(0xd8a27a), skin_light=rgb(0xecc09a), skin_shade=rgb(0xab7858),
+        lips=rgb(0xa86a5c), iris=rgb(0x9cc6de), sclera=rgb(0xeee5d4),
+        brow=rgb(0x4a2c22), hair_dark=rgb(0xc82a24), hair_mid=rgb(0xe03a30),
+        hair_light=rgb(0xf05242),
+        top=rgb(0x14181d), top_light=rgb(0x2c343e), top_dark=rgb(0x0a0d10),
+        rib=rgb(0x242b33), rib_light=rgb(0x3c4652),
+        tank=rgb(0x2a2f36), tank_shade=rgb(0x1a1e24),
+        pants=rgb(0x1b1f26), pants_light=rgb(0x343a46), pants_dark=rgb(0x0f1217),
+        shoe=rgb(0x15181d), shoe_light=rgb(0x353b44), sole=rgb(0x0b0d10),
+        metal=rgb(0xb0b6ba), metal_light=rgb(0xe0e4e6), dark=rgb(0x111316),
+        nail=rgb(0xe8ba96), top_pattern='patches',
+        jaw=1.04, cheek=0.98, chin=1.0, brow_thick=1.30, eye_size=0.96,
+        nose_w=0.94, lip_w=1.02, mouth_open=0.0024,
+        smile=-0.0006, smirk=-0.0004, brow_tilt=-0.0022, head_scale=1.05,
+        hair_style='mohawk', glasses='none', beard='none',
+        top_style='vest', sleeve='none', sleeve_region='hoodie', cuff_region='rib',
+        bottom='pants', legs='pants', footwear='boots', belt='work',
+        piercings=True, chain=True, patches=True, tape_wraps=True,
+        chest=0.94, waist=0.88, hip=0.95, arm=0.88, leg=0.93, neck=0.98),
+
+    'crash-nurse': _c(NOAH, id='crash-nurse', female=True,
+        skin=rgb(0xd8a27a), skin_light=rgb(0xecc09a), skin_shade=rgb(0xab7858),
+        lips=rgb(0xc25e62), iris=rgb(0x35b8be), sclera=rgb(0xf0e8d8),
+        brow=rgb(0x9a3e18), hair_dark=rgb(0xc84a1a), hair_mid=rgb(0xe2642c),
+        hair_light=rgb(0xf2844a),
+        top=rgb(0xf4f6f8), top_light=rgb(0xffffff), top_dark=rgb(0xd2d9de),
+        rib=rgb(0xd8402c), rib_light=rgb(0xf06850),
+        tank=rgb(0xf4f6f8), tank_shade=rgb(0xd6dce0),
+        pants=rgb(0xf4f6f8), pants_light=rgb(0xffffff), pants_dark=rgb(0xd6dce0),
+        shoe=rgb(0xf4f6f8), shoe_light=rgb(0xffffff), sole=rgb(0xd8d2c8),
+        metal=rgb(0xaab4ba), metal_light=rgb(0xe2e8ec), dark=rgb(0x2a2c30),
+        glove=rgb(0x9fd2e2), nail=rgb(0xedc6a2),
+        jaw=0.86, cheek=1.16, chin=0.90, eye_size=1.16, eye_gap=0.98,
+        brow_thick=0.76, nose_w=0.94, lip_w=1.06, lip_full=1.32,
+        smile=0.0052, smirk=0.0010, mouth_open=0.0020, brow_tilt=0.0008,
+        head_scale=1.05,
+        hair_style='bun', glasses='none', beard='none', eye_liner=0.20,
+        top_style='dress', sleeve='short', sleeve_region='hoodie', cuff_region='rib',
+        bottom='dress', legs='leggings', footwear='dress', gloves=True,
+        headgear='nurseCap', headgear_color=rgb(0xf4f6f8),
+        stethoscope=True, clipboard=True, watch=True, belt='none',
+        chest=1.0, waist=0.90, hip=1.08, arm=0.88, leg=1.04, neck=0.86),
+
+    'midnight-mercy': _c(NOAH, id='midnight-mercy', female=True,
+        skin=rgb(0xe0c0b0), skin_light=rgb(0xf2d8ca), skin_shade=rgb(0xb69284),
+        lips=rgb(0x5e2a3e), iris=rgb(0x4a2c3a), sclera=rgb(0xe6dbe0),
+        brow=rgb(0x181218), hair_dark=rgb(0x14101a), hair_mid=rgb(0x261e30),
+        hair_light=rgb(0x3a2c48),
+        top=rgb(0x15121c), top_light=rgb(0x2a2438), top_dark=rgb(0x09070d),
+        rib=rgb(0x0f0d14), rib_light=rgb(0x282230),
+        tank=rgb(0x0f0d14), tank_shade=rgb(0x08060b),
+        pants=rgb(0x0f0d14), pants_light=rgb(0x262030), pants_dark=rgb(0x07060a),
+        shoe=rgb(0x0a090e), shoe_light=rgb(0x24202c), sole=rgb(0x050407),
+        metal=rgb(0x9a9ca8), metal_light=rgb(0xd4d6e0), dark=rgb(0x0c0a10),
+        nail=rgb(0xe4c4b4),
+        jaw=0.90, cheek=0.98, chin=0.96, eye_size=1.08, eye_gap=0.97,
+        brow_thick=0.70, nose_w=0.90, lip_w=0.98, lip_full=1.16,
+        smile=0.0004, smirk=0.0000, brow_tilt=-0.0004, head_scale=1.04,
+        hair_style='long', glasses='none', beard='none', eye_liner=0.80,
+        top_style='coat', sleeve='long', sleeve_region='hoodie', cuff_region='rib',
+        bottom='pants', legs='leggings', footwear='boots', coat_tails=True,
+        choker=True, belt='plain',
+        chest=0.96, waist=0.82, hip=1.06, arm=0.88, leg=1.06, neck=0.88),
+
+    'bonehead': _c(NOAH, id='bonehead', skeleton=True,
+        skin=rgb(0xe8e2d2), skin_light=rgb(0xf6f1e2), skin_shade=rgb(0xb4ac96),
+        lips=rgb(0x2a241e), iris=rgb(0x0a0a0c), sclera=rgb(0x0a0a0c),
+        brow=rgb(0x2a241e), hair_style='bald', glasses='none', beard='none',
+        top=rgb(0xe8e2d2), top_light=rgb(0xf6f1e2), top_dark=rgb(0xb4ac96),
+        rib=rgb(0x2a2620), rib_light=rgb(0x4a443a),
+        tank=rgb(0xded7c5), tank_shade=rgb(0xbcb4a0),
+        pants=rgb(0xe8e2d2), pants_light=rgb(0xf6f1e2), pants_dark=rgb(0xb4ac96),
+        shoe=rgb(0xd8cbaa), shoe_light=rgb(0xece2c4), sole=rgb(0xb0a486),
+        metal=rgb(0xc9a84a), metal_light=rgb(0xf0d47a), dark=rgb(0x16130f),
+        nail=rgb(0xe8e2d2), top_style='skeleton', sleeve='none', bottom='pants',
+        legs='pants', footwear='dress', bow_tie=True, belt='none',
+        jaw=1.02, cheek=0.94, chin=1.05, eye_size=1.0, brow_thick=0.0,
+        nose_w=0.0, lip_w=0.0, smile=0.0, smirk=0.0, head_scale=1.04,
+        chest=0.96, waist=0.84, hip=0.92, arm=0.80, leg=0.86, neck=0.86),
+
+    'captain-catastrophe': _c(NOAH, id='captain-catastrophe',
+        skin=rgb(0xc98a63), skin_light=rgb(0xe0aa84), skin_shade=rgb(0x996444),
+        lips=rgb(0x9a5a4e), iris=rgb(0x5f8fc4), sclera=rgb(0xece2d0),
+        brow=rgb(0x201814), hair_dark=rgb(0x1c1512), hair_mid=rgb(0x32251d),
+        hair_light=rgb(0x4c3a2c),
+        top=rgb(0x1d3a5c), top_light=rgb(0x325884), top_dark=rgb(0x11243a),
+        rib=rgb(0xc9a24a), rib_light=rgb(0xe8c878),
+        tank=rgb(0xe8e2d2), tank_shade=rgb(0xc8c0aa),
+        pants=rgb(0x2a3138), pants_light=rgb(0x454e58), pants_dark=rgb(0x181d22),
+        shoe=rgb(0x2a1f16), shoe_light=rgb(0x4c3828), sole=rgb(0x16100a),
+        metal=rgb(0xc9a24a), metal_light=rgb(0xf0d47a), dark=rgb(0x16120e),
+        nail=rgb(0xe0aa84),
+        jaw=1.08, cheek=1.04, chin=1.06, brow_thick=1.30, eye_size=0.94,
+        nose_w=1.08, lip_w=1.0, smile=0.0016, smirk=0.0024,
+        brow_tilt=-0.0012, head_scale=1.06,
+        hair_style='wavy', beard='full', beard_heavy=0.9,
+        beard_grey=rgb(0x5c5a58), glasses='eyepatch',
+        top_style='coat', sleeve='long', sleeve_region='hoodie', cuff_region='rib',
+        bottom='pants', legs='pants', footwear='boots', belt='gold',
+        coat_tails=True, headgear='pirateHat', headgear_color=rgb(0x18161a),
+        head_seg=24, head_lat=14,
+        chest=1.10, waist=1.06, hip=1.04, arm=1.07, leg=1.0, neck=1.04),
+
+    'nine-to-five': _c(NOAH, id='nine-to-five',
+        skin=rgb(0xc98a63), skin_light=rgb(0xe0aa84), skin_shade=rgb(0x996444),
+        lips=rgb(0xa8665a), iris=rgb(0x5b3824), sclera=rgb(0xebe1cf),
+        brow=rgb(0x30241c), hair_dark=rgb(0x3a2a20), hair_mid=rgb(0x54402f),
+        hair_light=rgb(0x6c5440),
+        top=rgb(0x3d4450), top_light=rgb(0x566070), top_dark=rgb(0x272c35),
+        rib=rgb(0x8a2a34), rib_light=rgb(0xb04450),
+        tank=rgb(0xe8eef4), tank_shade=rgb(0xc4ced8),
+        pants=rgb(0x3d4450), pants_light=rgb(0x566070), pants_dark=rgb(0x272c35),
+        shoe=rgb(0x15181d), shoe_light=rgb(0x343a44), sole=rgb(0x0c0d10),
+        metal=rgb(0xa8acb0), metal_light=rgb(0xdce0e4), dark=rgb(0x15171b),
+        nail=rgb(0xe4b692),
+        jaw=1.04, cheek=1.08, chin=0.98, eye_size=0.92, brow_thick=1.14,
+        nose_w=1.02, lip_w=0.96, smile=0.0002, smirk=0.0,
+        brow_tilt=0.0012, head_scale=1.08,
+        hair_style='combed', beard='stubble', beard_heavy=0.5,
+        glasses='round', top_style='suit', sleeve='long',
+        sleeve_region='hoodie', cuff_region='rib',
+        bottom='pants', legs='pants', footwear='office', belt='work',
+        tie=True, briefcase=True, watch=True,
+        chest=1.06, waist=1.04, hip=1.03, arm=1.04, leg=0.98, neck=1.02),
+
+    'throttle': _c(NOAH, id='throttle',
+        skin=rgb(0xb97a52), skin_light=rgb(0xd29c74), skin_shade=rgb(0x8c5638),
+        lips=rgb(0x9a5c4e), iris=rgb(0x3a2a1c), sclera=rgb(0xe6dcc8),
+        brow=rgb(0x2a1e16), hair_dark=rgb(0x2a1e16), hair_mid=rgb(0x3e2c20),
+        hair_light=rgb(0x584030),
+        top=rgb(0xff7a1f), top_light=rgb(0xffa050), top_dark=rgb(0xc25008),
+        rib=rgb(0xf4f6f8), rib_light=rgb(0xffffff),
+        tank=rgb(0xf4f6f8), tank_shade=rgb(0xd4d8dc),
+        pants=rgb(0xff7a1f), pants_light=rgb(0xffa050), pants_dark=rgb(0xc25008),
+        shoe=rgb(0x1a1f24), shoe_light=rgb(0x363e46), sole=rgb(0x0c0e11),
+        metal=rgb(0x3a4046), metal_light=rgb(0x9aa2aa), dark=rgb(0x0d1013),
+        glove=rgb(0x1e2328), nail=rgb(0xd29c74), top_pattern='racing',
+        top_accent=rgb(0xf4f6f8), pants_pattern='racing', pants_accent=rgb(0xf4f6f8),
+        jaw=1.02, cheek=0.96, chin=0.98, brow_thick=1.16, eye_size=0.98,
+        nose_w=0.92, lip_w=0.96, smile=0.0010, smirk=0.0006,
+        head_scale=1.02,
+        hair_style='bald', glasses='none', beard='none',
+        headgear='helmet', headgear_color=rgb(0xff7a1f),
+        top_style='racing', sleeve='long', sleeve_region='hoodie', cuff_region='rib',
+        bottom='racing', legs='racing', footwear='racing', gloves=True,
+        belt='work', chest=0.94, waist=0.90, hip=0.96, arm=0.90, leg=0.94, neck=0.96),
+
+    'castaway': _c(NOAH, id='castaway',
+        skin=rgb(0xe0c0b0), skin_light=rgb(0xf2d8ca), skin_shade=rgb(0xb69284),
+        lips=rgb(0xb6786a), iris=rgb(0x4a6b4a), sclera=rgb(0xeee5d6),
+        brow=rgb(0x4a3d2a), hair_dark=rgb(0x6b5a3c), hair_mid=rgb(0x857250),
+        hair_light=rgb(0xa08b66),
+        top=rgb(0xd8e2e6), top_light=rgb(0xf0f4f4), top_dark=rgb(0xb0bcc2),
+        rib=rgb(0xbfc9cc), rib_light=rgb(0xd8e0e2),
+        tank=rgb(0xcfe0ea), tank_shade=rgb(0xaac0ce),
+        pants=rgb(0xdfe6e8), pants_light=rgb(0xf4f6f6), pants_dark=rgb(0xb6c0c2),
+        shoe=rgb(0xf4f0e4), shoe_light=rgb(0xffffff), sole=rgb(0xc8c0ae),
+        metal=rgb(0xa8b0b2), metal_light=rgb(0xd8e0e2), dark=rgb(0x9aa4a8),
+        nail=rgb(0xedc9b8), top_pattern='bandage', pants_pattern='bandage',
+        rib_pattern='bandage',
+        jaw=0.98, cheek=0.98, chin=1.03, eye_size=1.12, eye_gap=1.0,
+        brow_thick=0.95, brow_tilt=0.0022, nose_w=0.96, lip_w=0.98,
+        smile=0.0020, smirk=-0.0012, mouth_open=0.0012,
+        head_scale=1.06,
+        hair_style='shag', glasses='none', beard='stubble', beard_heavy=0.4,
+        top_style='cast', sleeve='cast', sleeve_region='hoodie', cuff_region='rib',
+        bottom='cast', legs='cast', footwear='slippers',
+        arm_cast=True, arm_sling=True, headgear='headBandage',
+        headgear_color=rgb(0xe4e8e4), belt='none',
+        chest=0.98, waist=0.98, hip=0.99, arm=0.96, leg=1.0, neck=1.0),
+
+    'vacation-disaster': _c(NOAH, id='vacation-disaster',
+        skin=rgb(0xe0a87a), skin_light=rgb(0xf2c49a), skin_shade=rgb(0xb47e56),
+        lips=rgb(0xb87060), iris=rgb(0x3a2a1e), sclera=rgb(0xeee5d4),
+        brow=rgb(0x2a2018), hair_dark=rgb(0x2a2018), hair_mid=rgb(0x423428),
+        hair_light=rgb(0x5c4a3a),
+        top=rgb(0x2f8f8a), top_light=rgb(0x56b4ac), top_dark=rgb(0x1c6460),
+        top_pattern='floral', top_accent=rgb(0xff7ab8),
+        rib=rgb(0x1c6460), rib_light=rgb(0x3a8882),
+        tank=rgb(0xff7ab8), tank_shade=rgb(0xd85a94),
+        pants=rgb(0xff7ab8), pants_light=rgb(0xffa2ce), pants_dark=rgb(0xd1508c),
+        shoe=rgb(0x8a6a35), shoe_light=rgb(0xb08a50), sole=rgb(0x5a431f),
+        metal=rgb(0x9aa0a4), metal_light=rgb(0xe0e4e6), dark=rgb(0x1c1a16),
+        nail=rgb(0xf0c49c),
+        jaw=1.02, cheek=1.12, chin=0.96, eye_size=1.04, brow_thick=1.04,
+        nose_w=1.04, lip_w=1.06, smile=0.0050, smirk=0.0012, mouth_open=0.0050,
+        head_scale=1.06,
+        hair_style='buzz', glasses='shades', beard='stubble', beard_heavy=0.45,
+        top_style='tee', sleeve='short', sleeve_region='hoodie', cuff_region='rib',
+        bottom='shorts', legs='skin', footwear='sandals',
+        camera=True, belt='none',
+        chest=1.06, waist=1.03, hip=1.02, arm=1.04, leg=0.98, neck=1.02),
+}
+
+# catalog ids in the order the game defines them; kept explicit so a typo in a
+# new entry fails the build instead of silently reusing Noah's model.
+# Phase 3 roster pass: facial individuality, body silhouette variety and
+# garment surface language. Values keep every flyer inside the same art style
+# while giving each one its own skull, build and silhouette.
+PHASE3 = {
+    'noah': dict(
+        freckles=0.30, blush=0.32),
+    'chrome-reaper': dict(
+        head_tall=1.02, jaw=1.20, cheek=1.02, cheek_h=0.004, chin=1.10,
+        forehead=1.06, ear_size=0.70, eye_h=0.86, brow_y=-0.003,
+        eye_size=0.92, brow_thick=1.28, shoulder=1.10, belly=0.97, neck=1.14,
+        chest=1.14, waist=1.06, hip=1.05, arm=1.14, leg=1.04,
+        head_seg=26, head_lat=16),
+    'dusty-drifter': dict(
+        head_tall=1.0, jaw=1.16, cheek=1.0, cheek_h=0.004, chin=1.10,
+        forehead=1.05, ear_size=1.08, hairline=-0.006, eye_h=0.90,
+        brow_y=-0.002, eye_size=0.94, brow_thick=1.30, age_lines=0.75,
+        scar='brow', shoulder=1.08, belly=1.10, neck=1.08,
+        chest=1.10, waist=1.06, hip=1.04, arm=1.08, leg=1.0,
+        freckles=0.20, blush=0.28,
+        top_pattern='plaid', pants_pattern='cargo', rib_pattern='knit'),
+    'emerald-ace': dict(
+        head_tall=1.03, jaw=0.94, cheek=1.04, cheek_h=0.008, chin=1.0,
+        forehead=1.02, ear_size=1.08, hairline=0.003, eye_h=1.06,
+        eye_tilt=0.40, brow_y=0.002, eye_size=1.02, brow_thick=1.10,
+        shoulder=1.0, belly=0.96, neck=0.98,
+        chest=1.02, waist=0.96, hip=0.99, arm=1.03, leg=1.02,
+        blush=0.42, top_pattern='tunic', tank_pattern='linen',
+        pants_pattern='linen', rib_pattern='leather', head_seg=22, head_lat=13),
+    'viper-vale': dict(
+        head_tall=1.0, jaw=0.80, cheek=1.08, cheek_h=0.008, chin=0.90,
+        forehead=1.0, ear_size=0.90, eye_h=1.0, eye_tilt=0.90,
+        brow_y=0.003, eye_size=1.14, eye_gap=0.97, brow_thick=0.74,
+        shoulder=0.94, belly=0.95, neck=0.84,
+        chest=0.96, waist=0.82, hip=1.08, arm=0.88, leg=1.03,
+        top_pattern='jersey', pants_pattern='cargo', rib_pattern='knit'),
+    'jungle-jinx': dict(
+        head_tall=0.97, jaw=0.88, cheek=1.16, cheek_h=0.012, chin=0.90,
+        forehead=1.02, ear_size=1.16, hairline=-0.004, eye_h=1.06,
+        eye_tilt=0.50, brow_y=0.003, eye_size=1.18, brow_thick=0.82,
+        shoulder=0.94, belly=0.98, neck=0.84,
+        chest=1.0, waist=0.90, hip=1.10, arm=0.88, leg=1.04,
+        freckles=0.55, blush=0.45, top_pattern='woven', rib_pattern='leather',
+        head_seg=24, head_lat=15),
+    'jack-crash': dict(
+        head_tall=1.02, jaw=1.06, cheek=1.0, cheek_h=0.006, chin=1.02,
+        forehead=1.03, ear_size=1.04, eye_h=0.92, eye_tilt=-0.15,
+        brow_y=-0.002, eye_size=1.0, brow_thick=1.24, age_lines=0.25,
+        scar='cheek', shoulder=1.04, belly=0.97, neck=1.04,
+        chest=1.02, waist=0.96, hip=0.99, arm=1.03, leg=1.02,
+        top_pattern='leather', tank_pattern='twill', pants_pattern='cargo',
+        rib_pattern='fleece'),
+    'riot-rex': dict(
+        head_tall=1.04, jaw=1.0, cheek=0.94, cheek_h=0.014, chin=1.02,
+        forehead=0.97, ear_size=0.86, eye_h=0.86, eye_tilt=-0.80,
+        brow_y=-0.004, eye_size=0.96, brow_thick=1.30, scar='brow',
+        shoulder=0.98, belly=0.93, neck=1.0,
+        chest=0.94, waist=0.88, hip=0.95, arm=0.88, leg=0.93,
+        top_pattern='studded', pants_pattern='ripped', rib_pattern='knit',
+        head_seg=20, head_lat=12),
+    'crash-nurse': dict(
+        head_tall=0.96, jaw=0.84, cheek=1.18, cheek_h=0.010, chin=0.90,
+        forehead=1.02, ear_size=0.90, hairline=-0.002, eye_h=1.06,
+        eye_tilt=0.30, brow_y=0.004, eye_size=1.16, brow_thick=0.76,
+        shoulder=0.94, belly=0.96, neck=0.84,
+        chest=1.0, waist=0.90, hip=1.08, arm=0.88, leg=1.04,
+        freckles=0.70, blush=0.55, top_pattern='nurse', tank_pattern='nurse',
+        rib_pattern='knit', footwear='nurse'),
+    'midnight-mercy': dict(
+        head_tall=1.05, jaw=0.88, cheek=0.96, cheek_h=0.012, chin=1.0,
+        forehead=1.0, ear_size=0.90, eye_h=0.94, eye_tilt=0.60,
+        brow_y=-0.001, eye_size=1.08, eye_gap=0.97, brow_thick=0.70,
+        shoulder=0.94, belly=0.94, neck=0.88,
+        chest=0.96, waist=0.82, hip=1.06, arm=0.88, leg=1.06,
+        top_pattern='wool', tank_pattern='wool', rib_pattern='leather'),
+    'bonehead': dict(
+        head_tall=1.02, jaw=1.12, cheek=0.92, cheek_h=0.008, chin=1.10,
+        forehead=1.04, shoulder=1.0, belly=0.95, neck=0.92,
+        chest=0.96, waist=0.84, hip=0.92, arm=0.80, leg=0.86,
+        head_seg=34, head_lat=20),
+    'captain-catastrophe': dict(
+        head_tall=1.0, jaw=1.16, cheek=1.06, cheek_h=0.004, chin=1.12,
+        forehead=1.06, ear_size=1.06, eye_h=0.90, eye_tilt=-0.40,
+        brow_y=-0.004, eye_size=0.94, brow_thick=1.32, age_lines=0.65,
+        scar='cheek', shoulder=1.12, belly=1.12, neck=1.10,
+        chest=1.10, waist=1.06, hip=1.04, arm=1.07, leg=1.0,
+        top_pattern='brocade', tank_pattern='linen', pants_pattern='wool',
+        rib_pattern='gold', head_seg=18, head_lat=11),
+    'nine-to-five': dict(
+        head_tall=0.99, jaw=1.02, cheek=1.12, cheek_h=0.006, chin=0.96,
+        forehead=1.04, ear_size=1.14, hairline=0.002, eye_h=0.86,
+        eye_tilt=-0.30, brow_y=0.003, eye_size=0.92, brow_thick=1.14,
+        age_lines=0.30, shoulder=1.04, belly=1.08, neck=1.05,
+        chest=1.06, waist=1.04, hip=1.03, arm=1.04, leg=0.98,
+        top_pattern='suit', tank_pattern='shirt', rib_pattern='tie',
+        pants_pattern='suit', head_seg=24, head_lat=15),
+    'throttle': dict(
+        head_tall=1.0, shoulder=0.98, belly=0.93, neck=0.98,
+        chest=0.94, waist=0.90, hip=0.96, arm=0.94, leg=0.96,
+        top_pattern='racing', pants_pattern='racing', rib_pattern='knit'),
+    'castaway': dict(
+        head_tall=1.03, jaw=0.98, cheek=1.0, cheek_h=0.0, chin=1.06,
+        forehead=1.0, ear_size=1.0, eye_h=0.96, eye_tilt=0.25,
+        brow_y=0.002, eye_size=1.12, brow_thick=0.95,
+        shoulder=0.98, belly=1.02, neck=1.0,
+        chest=0.98, waist=0.98, hip=0.99, arm=0.96, leg=1.0,
+        freckles=0.60, blush=0.45,         top_pattern='bandage', pants_pattern='bandage',
+        rib_pattern='bandage', head_seg=22, head_lat=13),
+    'vacation-disaster': dict(
+        head_tall=0.97, jaw=1.06, cheek=1.14, cheek_h=0.008, chin=0.94,
+        forehead=1.03, ear_size=1.14, hairline=0.002, eye_h=0.92,
+        eye_tilt=0.20, brow_y=0.001, eye_size=1.04, brow_thick=1.04,
+        shoulder=1.06, belly=1.08, neck=1.02,
+        chest=1.06, waist=1.03, hip=1.02, arm=1.04, leg=0.98,
+        freckles=0.40, blush=0.50, top_pattern='floral'),
+}
+for _fid, _tw in PHASE3.items():
+    FLYERS[_fid].update(_tw)
+
+FLYER_IDS = [
+    'noah', 'chrome-reaper', 'dusty-drifter', 'emerald-ace', 'viper-vale',
+    'jungle-jinx', 'jack-crash', 'riot-rex', 'crash-nurse', 'midnight-mercy',
+    'bonehead', 'captain-catastrophe', 'nine-to-five', 'throttle', 'castaway',
+    'vacation-disaster',
+]
+
+# Mutable current-flyer record, imported by the geometry and texture builders.
+CFG = dict(DEFAULTS)
+
+
+def set_flyer(flyer_id):
+    if flyer_id not in FLYERS:
+        raise KeyError(f'unknown flyer: {flyer_id}')
+    CFG.clear()
+    CFG.update(FLYERS[flyer_id])
+    return CFG

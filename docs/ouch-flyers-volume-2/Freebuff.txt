@@ -1,0 +1,29 @@
+OUCH!   /   VOLUME 2   /   FREEBUFF IMPLEMENTATION
+
+PHASE 1   •   Load and display the supplied GLBs
+
+Work in a development preview of my current OUCH project. Read START-HERE.txt and manifest.json in this archive. Inspect the live character registry, Viper Vale loader, animation controller, unlock records and Three.js version. Import the actual supplied GLBs without redrawing, regenerating, auto-rigging or flattening them. Keep all other flyers, existing ownership, prices and save IDs intact. Never replace package.json or publish to production.
+
+Use the stable IDs zina-torque for Zina Torque, ines-mare for Inês Maré and ruby-encore for Ruby Encore. If an equivalent character already exists, map its existing ID and save key to the supplied file. Add only missing roster entries. Put the model and prop files in a versioned asset folder. Preserve the current base URL, asset cache and fallback handling. Do not preload the whole roster. Check case-sensitive paths, model MIME types and missing assets.
+
+Start with Zina in the Gallery and Choose Your Flyer. Compare her rig to the current working human flyer, including axes, bone names, order, inverse binds, clone method, model scale and feet. Load the whole GLTF scene. Use a fresh skeleton-safe clone. Once Zina works, repeat for Inês and Ruby. Preserve both skinned primitives on Inês so her clear shoe material remains visible. Use the supplied WebP portraits as fallbacks while loading.
+
+Use support/flyerKit.js as an adapter or match its behaviour in the current code. Play Idle facing forward. On tap or selection, play Showtime once, then return to Idle. Support manual 360-degree drag and arrow-based character changes. Keep the current backdrop, share and hide-controls features. Use the corresponding prop only in the menu. For the optional wrist attachment, duck toss and mic movement, pass the matching prop GLTF result to menuFlyer. Call tick once per frame in seconds. Avoid duplicate mixers and expression drivers. Do not block navigation while an animation runs.
+
+Deliver actual in-engine front, side and rear captures and one action frame per flyer. Fix any issues you find before proceeding. If a project-specific difference requires an adapter, adapt the loader while preserving the original GLBs. Report failures honestly.
+
+PHASE 2   •   Make all three playable
+
+Use the models already installed in Phase 1. Connect all three to the same playable actor factory and Rapier controller as the current working human flyers. Check the project's actual transforms. Spawn a new clean clone for Play. Keep all 11 primary bones connected to the current ragdoll. On the supplied flat rig, attach both feet to the matching shins and wrists and fingers to the matching forearms with the supplied bindFlightDetails helper exactly once before the first pose. If using flightFlyer this is already handled. Do the same on a separate playback clone. Never reparent the cached template or the menu animation rig. Preserve both skin primitives, all primary joint indices, replay IDs and the existing body masses and hitboxes.
+
+Stop menu mixers before spawning and remove all menu props. Test that the legs, shoes, hands, hair and accessories leave the sling immediately with the rest of the model. Exercise slingshot windup, low and full power releases, steering, OUCH bounce, landing, restart, level switching, pause replay and results replay. Compare against the current human baseline. Verify the resulting skin in motion rather than checking bone names alone. Inspect stretches and intersections at the hips, shoulders, hair and dress when the ragdoll tumbles.
+
+Check Urban Jungle impacts, Splash World buoyancy and slide exits, and Theme Park ride entry and ejection with each woman. Check camera framing, head clearance, shoe contact and shadows. Preserve existing game balance, store data and gameplay controls. Implement the fixes and report actual in-game results for all nine flyer and map combinations.
+
+PHASE 3   •   Store, saves and mobile QA
+
+Register the same roster entries in Store, Gallery, Play, supported challenge modes and replay. Use one ownership record per character. Preserve existing prices. For new IDs use development-only test access and configurable prices pending approval. Keep purchases and production entitlements unchanged. Exercise previews, insufficient funds, cancel, double taps, purchase with a test wallet, equip, save and reload. No live purchases.
+
+Run the included rig test in the project with its installed Three.js. Validate switching among all three flyers and existing characters repeatedly. Check the narrow and expanded layouts, safe areas, memory after repeated scene changes, rendering cost, lost contexts, transparent shoe sorting and offline caching. Keep model and texture loads on demand. Confirm no stale mixer, prop, animation frame, asset or physics body survives disposal.
+
+Return the staged build link, changed files, representative mobile captures, actual test evidence and remaining issues. Distinguish browser simulations from physical-device checks. Do not deploy to production.

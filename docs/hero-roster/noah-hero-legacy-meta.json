@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/noah-hero.glb",
+  "bytes": 1551492,
+  "vertices": 7873,
+  "triangles": 14728,
+  "opaqueTriangles": 14696,
+  "glassTriangles": 32,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.28600001335144043,
+    -0.9490000009536743,
+    -0.14900000393390656
+  ],
+  "boundsMax": [
+    0.28600001335144043,
+    0.7870100140571594,
+    0.20499999821186066
+  ],
+  "id": "noah",
+  "height": 1.7360100150108337,
+  "width": 0.5720000267028809,
+  "depth": 0.3540000021457672,
+  "baseColorPngBytes": 460652,
+  "normalPngBytes": 500839,
+  "buildSeconds": 4.53
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ouch-tools",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Read-only bake tools: turn the web game's procedural art and audio into files the Godot project can import.",
+  "scripts": {
+    "fixtures": "node gen_aim_fixtures.mjs",
+    "textures": "node bake_textures.mjs",
+    "models": "node bake_models.mjs",
+    "audio": "node bake_audio.mjs",
+    "all": "node gen_aim_fixtures.mjs && node bake_textures.mjs && node bake_models.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65"
+  }
+}

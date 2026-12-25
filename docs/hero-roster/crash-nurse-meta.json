@@ -1,0 +1,48 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/crash-nurse-hero.glb",
+  "bytes": 1818660,
+  "vertices": 7844,
+  "triangles": 13782,
+  "opaqueTriangles": 13782,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR",
+    "mark1L",
+    "mark2L"
+  ],
+  "totalJoints": 27,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.28961822390556335,
+    -0.9559999704360962,
+    -0.11500296741724014
+  ],
+  "boundsMax": [
+    0.3449999988079071,
+    0.9100000262260437,
+    0.17600445449352264
+  ],
+  "character": "crash-nurse",
+  "source": "OUCH Phase 03 Crash Nurse rebuild: custom Phase 03 anatomy, fitted ivory wrap tunic with coral piping and pulse badge, gloves, rounded shoes, clipboard and pen on the OUCH 11-body rig plus helper bones; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 6,
+  "phase05ArtPass": true
+}

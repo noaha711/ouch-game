@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/captain-catastrophe-hero.glb",
+  "bytes": 1614256,
+  "vertices": 8107,
+  "triangles": 14982,
+  "opaqueTriangles": 14982,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.3228846788406372,
+    -0.9490000009536743,
+    -0.1770922839641571
+  ],
+  "boundsMax": [
+    0.3228846788406372,
+    0.8486935496330261,
+    0.20499999821186066
+  ],
+  "id": "captain-catastrophe",
+  "height": 1.7976935505867004,
+  "width": 0.6457693576812744,
+  "depth": 0.38209228217601776,
+  "baseColorPngBytes": 508440,
+  "normalPngBytes": 500839,
+  "buildSeconds": 5.38
+}

@@ -1,0 +1,68 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/captain-catastrophe-hero.glb",
+  "bytes": 2415076,
+  "vertices": 20875,
+  "triangles": 26756,
+  "opaqueTriangles": 26756,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR"
+  ],
+  "totalJoints": 25,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.3338661193847656,
+    -0.9610000252723694,
+    -0.16663481295108795
+  ],
+  "boundsMax": [
+    0.3185657560825348,
+    0.8998427391052246,
+    0.21601907908916473
+  ],
+  "character": "captain-catastrophe",
+  "phase": 2,
+  "phase05ArtPass": true,
+  "source": "Quaternius Universal Base Characters Standard (CC0 1.0) head/eyes/brows retargeted to the OUCH 11-body rig; original Phase 2 coat, breeches, boots, tricorn, beard, rapier, hands and atlas; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "drawCalls": 1,
+  "primitives": 1,
+  "textureMemoryMiB": 10.667,
+  "textureMemoryNote": "two 1024x1024 RGBA textures with full mip chain, estimate only",
+  "license": "CC0 1.0 for Quaternius base parts; original OUCH Phase 2 geometry and textures",
+  "phase3Helpers": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR"
+  ],
+  "driverBones": 11
+}

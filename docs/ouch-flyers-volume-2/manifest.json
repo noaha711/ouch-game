@@ -1,0 +1,96 @@
+{
+  "label": "OUCH Flyers • Volume 2 • Rev C interpretation",
+  "version": 1,
+  "roster": [
+    {
+      "id": "zina-torque",
+      "name": "Zina Torque",
+      "role": "Stunt mechanic",
+      "country": "Nigeria",
+      "age": 31,
+      "model": "models/zina-torque-hero.glb",
+      "portrait": "portraits/zina-torque.webp",
+      "previewAccessory": {
+        "name": "Wrench",
+        "asset": "props/zina-torque-prop.glb"
+      },
+      "clips": {
+        "Idle": 4.0,
+        "Showtime": 3.25
+      },
+      "morphs": [
+        "Blink",
+        "BrowLift"
+      ],
+      "bones": 25,
+      "triangles": 27712,
+      "primitives": 1,
+      "textureSize": [
+        2048,
+        1024
+      ],
+      "bytes": 2148832,
+      "sha256": "2f5268aaae9207be1fd663765ece6645f38d95f07ec3caef379fa26280371572"
+    },
+    {
+      "id": "ines-mare",
+      "name": "Inês Maré",
+      "role": "Cliff diver",
+      "country": "Portugal",
+      "age": 29,
+      "model": "models/ines-mare-hero.glb",
+      "portrait": "portraits/ines-mare.webp",
+      "previewAccessory": {
+        "name": "Rubber duck",
+        "asset": "props/ines-mare-prop.glb"
+      },
+      "clips": {
+        "Idle": 4.0,
+        "Showtime": 3.25
+      },
+      "morphs": [
+        "Blink",
+        "BrowLift"
+      ],
+      "bones": 25,
+      "triangles": 29900,
+      "primitives": 2,
+      "textureSize": [
+        2048,
+        1024
+      ],
+      "bytes": 2261004,
+      "sha256": "16387575fcddbf92c2b2d3fe01fa7ac1cac8f15dee6047f5619881d3602a2af8"
+    },
+    {
+      "id": "ruby-encore",
+      "name": "Ruby Encore",
+      "role": "Stunt singer",
+      "country": "Ireland",
+      "age": 33,
+      "model": "models/ruby-encore-hero.glb",
+      "portrait": "portraits/ruby-encore.webp",
+      "previewAccessory": {
+        "name": "Microphone",
+        "asset": "props/ruby-encore-prop.glb"
+      },
+      "clips": {
+        "Idle": 4.0,
+        "Showtime": 3.25
+      },
+      "morphs": [
+        "Blink",
+        "BrowLift"
+      ],
+      "bones": 25,
+      "triangles": 28984,
+      "primitives": 1,
+      "textureSize": [
+        2048,
+        1024
+      ],
+      "bytes": 2294936,
+      "sha256": "20521c845475e990f3aeff39c311abc0ca8eb5e94beea9d9a23a1bb77b9b0e8b"
+    }
+  ]
+}

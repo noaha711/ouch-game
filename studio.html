@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OUCH character studio</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #1b1f24; overflow: hidden; }
+      canvas { display: block; width: 100vw; height: 100vh; }
+      #tag {
+        position: fixed; left: 14px; bottom: 12px;
+        font: 600 12px/1.4 ui-monospace, monospace; letter-spacing: 0.12em;
+        color: #9fb2c4; text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div id="tag"></div>
+    <script type="module" src="/src/studio.js"></script>
+  </body>
+</html>

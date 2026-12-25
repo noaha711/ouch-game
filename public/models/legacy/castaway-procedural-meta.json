@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/castaway-hero.glb",
+  "bytes": 1515696,
+  "vertices": 6977,
+  "triangles": 13180,
+  "opaqueTriangles": 13180,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.3163517415523529,
+    -0.9520000219345093,
+    -0.1450009047985077
+  ],
+  "boundsMax": [
+    0.327942430973053,
+    0.7928574681282043,
+    0.20200000703334808
+  ],
+  "id": "castaway",
+  "height": 1.7448574900627136,
+  "width": 0.6442941725254059,
+  "depth": 0.3470009118318558,
+  "baseColorPngBytes": 490262,
+  "normalPngBytes": 500839,
+  "buildSeconds": 3.8
+}

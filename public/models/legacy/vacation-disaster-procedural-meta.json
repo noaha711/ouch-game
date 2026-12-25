@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/vacation-disaster-hero.glb",
+  "bytes": 1452076,
+  "vertices": 6619,
+  "triangles": 12358,
+  "opaqueTriangles": 12358,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.3187395930290222,
+    -0.9520000219345093,
+    -0.1224089041352272
+  ],
+  "boundsMax": [
+    0.3187395930290222,
+    0.7631916403770447,
+    0.20600000023841858
+  ],
+  "id": "vacation-disaster",
+  "height": 1.715191662311554,
+  "width": 0.6374791860580444,
+  "depth": 0.3284089043736458,
+  "baseColorPngBytes": 455121,
+  "normalPngBytes": 500839,
+  "buildSeconds": 3.03
+}

@@ -1,0 +1,31 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/jungle-jinx-hero.glb",
+  "bytes": 1569860,
+  "vertices": 7499,
+  "triangles": 13874,
+  "opaqueTriangles": 13874,
+  "glassTriangles": 0,
+  "bones": 11,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "boundsMin": [
+    -0.3047250509262085,
+    -0.9490000009536743,
+    -0.1443319469690323
+  ],
+  "boundsMax": [
+    0.3047250509262085,
+    0.8294643759727478,
+    0.20499999821186066
+  ],
+  "id": "jungle-jinx",
+  "height": 1.7784643769264221,
+  "width": 0.609450101852417,
+  "depth": 0.34933194518089294,
+  "baseColorPngBytes": 508956,
+  "normalPngBytes": 500839,
+  "buildSeconds": 4.85
+}

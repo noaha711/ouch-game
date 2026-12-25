@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#06080a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- iOS reserves the strip the clock and signal live in and frosts it with a
+         blur of the page: a grey band over the game. black-translucent keeps that
+         band and stops the strip taking our colour, so the style is left at the
+         system default and the two edge fills below give WebKit a colour to draw
+         the strip in. See style.css: the iOS system strip. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Ouch" />
+    <meta name="application-name" content="Ouch" />
+    <title>OUCH</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      // Resolve this page's destination before the first paint. A cold start
+      // shows the Almeida Productions card in the HTML. An in-app continuation
+      // (a map switch, a challenge or Daily Launch entry, or a Try Again
+      // recovery request) hides it and shows the neutral loading view instead.
+      // Keep the keys and the record shape in step with src/route.js:
+      // test/route.mjs checks them.
+      (function () {
+        var RECOVERY_KEY = 'ouch.route.recovery.v1';
+        var TRANSITION_KEY = 'ouch.route.transition.v1';
+        var LABELS = { downtown: 'URBAN JUNGLE', waterpark: 'SPLASH WORLD', themepark: 'THEME PARK', daily: 'OUCH! DAILY LAUNCH' };
+        var out = { resume: false, source: 'cold', destination: null, menu: null, nav: false, token: null, label: '' };
+        function read(key) {
+          try {
+            var raw = sessionStorage.getItem(key);
+            if (!raw) return null;
+            var v = JSON.parse(raw);
+            return v && typeof v === 'object' ? v : null;
+          } catch (e) { return null; }
+        }
+        function mark(key, record) {
+          try {
+            record.used = true;
+            record.usedAt = Date.now();
+            sessionStorage.setItem(key, JSON.stringify(record));
+          } catch (e) { /* private mode: the request is still in memory */ }
+        }
+        function fresh(record, maxTtl) {
+          if (!record || record.v !== 1 || record.used === true) return false;
+          if (typeof record.at !== 'number' || !isFinite(record.at)) return false;
+          var age = Date.now() - record.at;
+          if (age < 0) return false;
+          var ttl = Math.min(Number(record.ttl) || maxTtl, maxTtl);
+          return age <= ttl;
+        }
+        function destOf(v) {
+          var d = v && typeof v === 'object' ? v : {};
+          var level = ['downtown', 'waterpark', 'themepark', 'daily'].indexOf(d.level) >= 0 ? d.level : 'downtown';
+          var challenge = typeof d.challenge === 'string' && d.challenge ? d.challenge : null;
+          var flyer = typeof d.flyer === 'string' && d.flyer ? d.flyer : null;
+          return { level: level, challenge: challenge, flyer: flyer };
+        }
+        var params = new URLSearchParams(location.search);
+        var level = params.get('level');
+        var challenge = params.get('challenge');
+        if (params.get('play') === '1' || challenge) {
+          out.resume = true;
+          out.source = 'url';
+          out.destination = destOf({ level: level, challenge: challenge });
+        } else {
+          var rec = read(RECOVERY_KEY);
+          if (fresh(rec, 60000) && rec.destination) {
+            mark(RECOVERY_KEY, rec);
+            out.resume = true;
+            out.source = 'recovery';
+            out.nav = true;
+            out.token = rec.token || null;
+            out.destination = destOf(rec.destination);
+          } else {
+            if (rec) { try { sessionStorage.removeItem(RECOVERY_KEY); } catch (e) { /* ignore */ } }
+            var tr = read(TRANSITION_KEY);
+            if (fresh(tr, 15000)) {
+              mark(TRANSITION_KEY, tr);
+              out.nav = true;
+              out.token = tr.token || null;
+              if (tr.kind === 'play' && tr.destination) {
+                out.source = 'transition';
+                out.resume = true;
+                out.destination = destOf(tr.destination);
+              } else {
+                out.source = 'transition';
+                out.menu = typeof tr.menu === 'string' ? tr.menu : 'title';
+              }
+            } else if (tr) { try { sessionStorage.removeItem(TRANSITION_KEY); } catch (e) { /* ignore */ } }
+          }
+        }
+        if (out.resume && out.destination) {
+          out.label = out.destination.challenge ? 'CHALLENGE ARENA' : (LABELS[out.destination.level] || 'LOADING');
+        }
+        window.__OUCH_ROUTE__ = out;
+        if (out.resume || out.nav) document.documentElement.classList.add('route-resume');
+      })();
+    </script>
+  </head>
+  <body class="booting">
+    <!-- Fixed, full-width, small elements at each edge that declare the game's
+         near-black without painting anything. iOS reads their colour for its own
+         status-bar strip, so the clock and signal sit on the game's dark frame
+         instead of a frosted grey band. Kept out of the layout entirely. -->
+    <div class="edge-fill top" aria-hidden="true"></div>
+    <div class="edge-fill bottom" aria-hidden="true"></div>
+
+    <!-- The company mark is painted by the HTML itself, so it is on screen
+         before the bundle has even loaded: the game's UI must never flash ahead
+         of it. menu.js hands over to the real production splash and drops this
+         card once that one is running. -->
+    <div id="boot-splash" class="screen splash active revealed" aria-hidden="true">
+      <div class="splash-inner">
+        <div class="prod-top">ALMEIDA</div>
+        <div class="prod-rule"></div>
+        <div class="prod-bottom">PRODUCTIONS</div>
+      </div>
+    </div>
+
+    <!-- one bandaid, split down the middle so the HUD can tear it in half -->
+    <svg id="bandage-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+      <defs>
+        <clipPath id="ba-clip-l"><rect x="0" y="0" width="22" height="20" /></clipPath>
+        <clipPath id="ba-clip-r"><rect x="22" y="0" width="22" height="20" /></clipPath>
+        <g id="ba-art">
+          <rect x="1.4" y="2.4" width="41.2" height="15.2" rx="7.6" fill="#f3c496" />
+          <rect x="1.4" y="2.4" width="41.2" height="15.2" rx="7.6" fill="none" stroke="#b97d47" stroke-width="1" opacity="0.85" />
+          <rect x="14.4" y="1.1" width="15.2" height="17.8" rx="4.7" fill="#fff0e2" />
+          <circle cx="18.3" cy="7" r="0.85" fill="#e8bd93" />
+          <circle cx="22" cy="7" r="0.85" fill="#e8bd93" />
+          <circle cx="25.7" cy="7" r="0.85" fill="#e8bd93" />
+          <circle cx="18.3" cy="13" r="0.85" fill="#e8bd93" />
+          <circle cx="22" cy="13" r="0.85" fill="#e8bd93" />
+          <circle cx="25.7" cy="13" r="0.85" fill="#e8bd93" />
+        </g>
+      </defs>
+    </svg>
+
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <!-- impact feedback: a warm edge flare and faint wind streaks, both CSS only -->
+      <div id="fx-layer" aria-hidden="true">
+        <div class="fx-speed"></div>
+        <div class="fx-hit"></div>
+      </div>
+      <div id="floaters"></div>
+
+      <div class="hud">
+        <div class="top-left">
+          <div class="hud-buttons">
+          <button id="pause" class="retry pause-btn" type="button" aria-label="Pause game">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor" />
+              <rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor" />
+            </svg>
+            PAUSE
+            <svg class="retry-bandaid" viewBox="0 0 44 20" aria-hidden="true"><use href="#ba-art" /></svg>
+          </button>
+          <button id="retry" class="retry" type="button" aria-label="Retry: send the flyer back to the sling and keep the level as it is">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M20.5 3.6V9.4H14.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            RETRY
+            <svg class="retry-bandaid" viewBox="0 0 44 20" aria-hidden="true"><use href="#ba-art" /></svg>
+          </button>
+          </div>
+          <div class="label">POINTS</div>
+          <div class="score-wrap">
+            <div id="score-total" class="score">0</div>
+            <svg class="score-outline" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="score-rainbow" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ff2d78" />
+                  <stop offset="0.2" stop-color="#ff8a3d" />
+                  <stop offset="0.4" stop-color="#ffd166" />
+                  <stop offset="0.6" stop-color="#7df0c6" />
+                  <stop offset="0.8" stop-color="#22d3ee" />
+                  <stop offset="1" stop-color="#7a8cff" />
+                </linearGradient>
+              </defs>
+              <text class="score-ink score-ink-back" x="0" y="0">0</text>
+              <text class="score-ink score-ink-front" x="0" y="0">0</text>
+            </svg>
+          </div>
+          <div id="score-launch" class="sub">BEST 0</div>
+          <div id="combo-block" class="combo hidden">
+            <div class="combo-row">
+              <b id="combo-mult" class="combo-mult">x1</b>
+              <span id="combo-count" class="combo-count">1 HIT</span>
+            </div>
+            <div class="combo-bar"><i id="combo-fill"></i></div>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <div id="ouch-block" class="ouch">
+            <div class="ouch-caption">OUCH</div>
+            <div id="ouch-icons" class="ouch-icons"></div>
+          </div>
+
+          <div id="timer-block" class="timer hidden">
+            <div id="timer-label" class="label">TURN ENDS</div>
+            <div id="timer-value" class="timer-value">14.0</div>
+            <div class="bar"><i id="timer-fill"></i></div>
+          </div>
+        </div>
+
+        <!-- CHALLENGE ARENA: the objective banner shown before every throw -->
+        <div id="chal-banner" class="chal-banner hidden" aria-live="polite">
+          <span class="cb-kicker" id="cb-kicker">OBJECTIVE</span>
+          <b class="cb-goal" id="cb-goal">SCORE 20 PTS</b>
+          <span class="cb-rule" id="cb-rule"></span>
+          <span class="cb-meta" id="cb-meta">BALL 1 OF 6 · CLOCK STARTS ON YOUR FIRST LAUNCH</span>
+        </div>
+
+        <!-- CHALLENGE ARENA: the run in progress, its target and its clock -->
+        <div id="chal-hud" class="chal-hud hidden" aria-live="polite">
+          <div class="chal-hud-head">
+            <span id="chal-cup" class="chal-cup">STREET MAYHEM</span>
+            <span id="chal-throws" class="chal-throws">ONE THROW</span>
+          </div>
+          <div id="chal-name" class="chal-name">HUMAN BOWLING</div>
+          <div id="chal-goal" class="chal-goal">SCORE 20 PTS</div>
+          <div id="chal-extra" class="chal-extra"></div>
+          <div id="chal-pts" class="chal-pts hidden"></div>
+          <div class="chal-hud-foot">
+            <span id="chal-progress" class="chal-progress">0 / 6 PINS</span>
+            <span id="chal-time" class="chal-time">30.0</span>
+          </div>
+          <div class="chal-bar"><i id="chal-fill"></i></div>
+        </div>
+
+        <div id="hint" class="hint">PULL BACK ANYWHERE — RELEASE TO FLING</div>
+
+        <!-- OUCH! DAILY LAUNCH: the how-to lives on the menu card, so the venue
+             itself carries the wheel and the flight and nothing else -->
+
+        <div id="score-notice" class="score-notice hidden" aria-live="polite"></div>
+
+        <div id="end-panel" class="end hidden">
+          <div class="end-card">
+            <div id="end-kicker" class="end-kicker">LAUNCH 1</div>
+            <div id="end-reason" class="end-reason">TIME UP</div>
+            <div class="end-row hidden"><span>LAUNCH</span><b id="end-launch">0</b></div>
+            <div class="end-row total"><span>SCORE</span><b id="end-total">0</b></div>
+            <button id="again" class="again" type="button">LAUNCH AGAIN</button>
+          </div>
+        </div>
+
+        <div id="results" class="results hidden">
+          <div class="results-card">
+            <header class="results-head">
+              <div id="results-kicker" class="results-kicker">LAUNCH 1 · OUT OF OUCH</div>
+              <div class="results-title">RESULTS</div>
+            </header>
+
+            <div class="results-score">
+              <div class="results-score-label">SCORE</div>
+              <b id="results-score" class="results-score-value">0</b>
+              <div id="results-flag" class="results-flag hidden">NEW HIGH SCORE</div>
+              <div id="results-best" class="results-best">BEST 0</div>
+            </div>
+
+            <div class="results-stats">
+              <div class="results-stat"><span>DISTANCE</span><b id="results-distance">0 m</b></div>
+              <div class="results-stat"><span>IMPACTS</span><b id="results-impacts">0</b></div>
+              <div class="results-stat"><span>DESTROYED</span><b id="results-destroyed">0</b></div>
+              <div class="results-stat"><span>COMBO</span><b id="results-combo">x1</b></div>
+              <div class="results-stat"><span>BUCKS EARNED</span><b id="results-bucks" class="bucks">0</b></div>
+              <div class="results-stat"><span>BEST</span><b id="results-best-stat">0</b></div>
+              <div class="results-stat"><span>BEST IMPACT</span><b id="results-impact">0</b></div>
+              <div class="results-stat"><span>FRACTURES</span><b id="results-fractures">0</b></div>
+            </div>
+
+            <!-- Phase 4: the run's Ouch Bucks worked out line by line -->
+            <div id="results-bucks-math" class="results-bucks-math" aria-label="Ouch Bucks breakdown"></div>
+
+            <div class="results-main">
+              <div class="skel-wrap">
+                <svg class="skel" viewBox="0 0 200 440" aria-label="Skeleton">
+                  <!-- skull: cranium, orbits, nasal aperture, zygomatic arch, maxilla, teeth, mandible -->
+                  <g class="bone" data-bone="skull">
+                    <path class="bn" d="M100 8c-14 0-24 3-30 10-5 6-7 13-7 21 0 8 2 15 7 20 2 2 3 5 3 8v9c0 3 2 6 5 6h44c3 0 5-3 5-6v-9c0-3 1-6 3-8 5-5 7-12 7-20 0-8-2-15-7-21-6-7-16-10-30-10z" />
+                    <ellipse class="dark" cx="87" cy="45" rx="8.5" ry="7.5" />
+                    <ellipse class="dark" cx="113" cy="45" rx="8.5" ry="7.5" />
+                    <path class="dark" d="M100 51l4.5 11h-9z" />
+                    <path class="bn line w2" d="M76 42c-5 1-7 5-6 9 1 4 4 6 8 6" />
+                    <path class="bn line w2" d="M124 42c5 1 7 5 6 9-1 4-4 6-8 6" />
+                    <path class="bn line w3" d="M86 64c4 5 9 7 14 7s10-2 14-7" />
+                    <rect class="bn toot" x="88" y="64" width="4.5" height="8" rx="1" />
+                    <rect class="bn toot" x="94.5" y="64" width="4.5" height="8" rx="1" />
+                    <rect class="bn toot" x="101" y="64" width="4.5" height="8" rx="1" />
+                    <rect class="bn toot" x="107.5" y="64" width="4.5" height="8" rx="1" />
+                    <path class="bn line w3" d="M84 76c5 7 10 10 16 10s11-3 16-10" />
+                    <path class="crack" d="M95 20l6 9-7 6 8 8-6 7" />
+                  </g>
+
+                  <!-- cervical spine, clavicles, scapulae, sternum, ribcage, lumbar spine -->
+                  <g class="bone" data-bone="ribs">
+                    <rect class="bn" x="96" y="80" width="8" height="7" rx="3" />
+                    <rect class="bn" x="96.5" y="89" width="7" height="6" rx="3" />
+                    <path class="bn line w10" d="M100 98v66" />
+                    <rect class="bn" x="94" y="102" width="12" height="7" rx="3" />
+                    <rect class="bn" x="94" y="113" width="12" height="7" rx="3" />
+                    <rect class="bn" x="94" y="124" width="12" height="7" rx="3" />
+                    <rect class="bn" x="94" y="135" width="12" height="7" rx="3" />
+                    <rect class="bn" x="95" y="146" width="10" height="6" rx="3" />
+                    <path class="bn line w5" d="M100 98c-9-4-19-2-26 4" />
+                    <path class="bn line w5" d="M100 98c9-4 19-2 26 4" />
+                    <path class="bn line w2 soft" d="M74 100c-9 5-13 15-12 25 1 9 6 15 13 17" />
+                    <path class="bn line w2 soft" d="M126 100c9 5 13 15 12 25-1 9-6 15-13 17" />
+                    <path class="bn line w4" d="M98 104v52" />
+                    <path class="bn line w3" d="M100 105c-13 0-22 5-24 13-1 8 7 14 17 15" />
+                    <path class="bn line w3" d="M100 105c13 0 22 5 24 13 1 8-7 14-17 15" />
+                    <path class="bn line w3" d="M100 116c-14 0-23 5-25 13-2 8 7 14 17 15" />
+                    <path class="bn line w3" d="M100 116c14 0 23 5 25 13 2 8-7 14-17 15" />
+                    <path class="bn line w3" d="M100 127c-13 0-22 5-24 13-1 8 7 14 17 15" />
+                    <path class="bn line w3" d="M100 127c13 0 22 5 24 13 1 8-7 14-17 15" />
+                    <path class="bn line w3" d="M100 138c-12 1-20 5-22 12-2 8 6 13 15 14" />
+                    <path class="bn line w3" d="M100 138c12 1 20 5 22 12 2 8-6 13-15 14" />
+                    <path class="bn line w3" d="M100 149c-10 1-17 5-19 11-1 7 5 11 13 12" />
+                    <path class="bn line w3" d="M100 149c10 1 17 5 19 11 1 7-5 11-13 12" />
+                    <path class="crack" d="M100 100l-7 8 6 7-8 8 6 9" />
+                  </g>
+
+                  <!-- pelvis: iliac crests and wings, sacrum, pubic arch, ischial tuberosities -->
+                  <g class="bone" data-bone="pelvis">
+                    <path class="bn" d="M97 168c-11 0-20 5-23 13-3 9 2 17 11 20 5 1 9-1 10-5 1-4 1-9 1-13 0-5 0-10 1-15z" />
+                    <path class="bn" d="M103 168c11 0 20 5 23 13 3 9-2 17-11 20-5 1-9-1-10-5-1-4-1-9-1-13 0-5 0-10-1-15z" />
+                    <path class="bn" d="M95 170h10l2 20-7 5-7-5z" />
+                    <ellipse class="dark" cx="87" cy="203" rx="5" ry="6" />
+                    <ellipse class="dark" cx="113" cy="203" rx="5" ry="6" />
+                    <path class="bn line w5" d="M80 214c4 6 11 9 20 9s16-3 20-9" />
+                    <path class="bn line w4" d="M78 190c-2 8 1 14 6 17" />
+                    <path class="bn line w4" d="M122 190c2 8-1 14-6 17" />
+                    <path class="crack" d="M66 184l11 10-8 8 12 9" />
+                  </g>
+
+                  <!-- arms: humerus (head, shaft, condyles), radius + ulna, carpals and fingers -->
+                  <g class="bone" data-bone="humerusL">
+                    <circle class="bn" cx="70" cy="98" r="8" />
+                    <path class="bn line w10" d="M69 104c-4 20-7 40-8 58" />
+                    <ellipse class="bn" cx="60" cy="168" rx="8" ry="6" />
+                    <path class="crack" d="M68 122l-7 9 6 6-8 10" />
+                  </g>
+                  <g class="bone" data-bone="forearmL">
+                    <path class="bn line w6" d="M58 172c-3 22-6 42-7 58" />
+                    <path class="bn line w4" d="M65 172c-1 22-3 42-5 58" />
+                    <ellipse class="bn" cx="54" cy="236" rx="6" ry="5" />
+                    <path class="bn line w2.5" d="M51 240l-6 12M54 242l-2 13M57 242l1 13M60 241l4 12M62 240l6 10" />
+                    <path class="crack" d="M57 186l-6 8 6 7-7 8" />
+                  </g>
+                  <g class="bone" data-bone="humerusR">
+                    <circle class="bn" cx="130" cy="98" r="8" />
+                    <path class="bn line w10" d="M131 104c4 20 7 40 8 58" />
+                    <ellipse class="bn" cx="140" cy="168" rx="8" ry="6" />
+                    <path class="crack" d="M132 122l7 9-6 6 8 10" />
+                  </g>
+                  <g class="bone" data-bone="forearmR">
+                    <path class="bn line w6" d="M142 172c3 22 6 42 7 58" />
+                    <path class="bn line w4" d="M135 172c1 22 3 42 5 58" />
+                    <ellipse class="bn" cx="146" cy="236" rx="6" ry="5" />
+                    <path class="bn line w2.5" d="M149 240l6 12M146 242l2 13M143 242l-1 13M140 241l-4 12M138 240l-6 10" />
+                    <path class="crack" d="M143 186l6 8-6 7 7 8" />
+                  </g>
+
+                  <!-- legs: femur (head, neck, shaft, condyles), patella, tibia + fibula, foot -->
+                  <g class="bone" data-bone="femurL">
+                    <circle class="bn" cx="87" cy="212" r="9" />
+                    <path class="bn line w12" d="M85 220c-3 26-5 54-6 82" />
+                    <ellipse class="bn" cx="79" cy="312" rx="10" ry="7" />
+                    <path class="crack" d="M84 244l-8 10 8 8-9 10" />
+                  </g>
+                  <g class="bone" data-bone="tibiaL">
+                    <ellipse class="bn" cx="79" cy="317" rx="6.5" ry="4.5" />
+                    <path class="bn line w9" d="M77 322c-2 28-3 52-4 74" />
+                    <path class="bn line w4" d="M85 324c-1 26-2 50-3 70" />
+                    <path class="bn line w6" d="M73 400c-9 2-14 6-14 11h22" />
+                    <path class="crack" d="M74 352l-6 9 6 7-7 9" />
+                  </g>
+                  <g class="bone" data-bone="femurR">
+                    <circle class="bn" cx="113" cy="212" r="9" />
+                    <path class="bn line w12" d="M115 220c3 26 5 54 6 82" />
+                    <ellipse class="bn" cx="121" cy="312" rx="10" ry="7" />
+                    <path class="crack" d="M116 244l8 10-8 8 9 10" />
+                  </g>
+                  <g class="bone" data-bone="tibiaR">
+                    <ellipse class="bn" cx="121" cy="317" rx="6.5" ry="4.5" />
+                    <path class="bn line w9" d="M123 322c2 28 3 52 4 74" />
+                    <path class="bn line w4" d="M115 324c1 26 2 50 3 70" />
+                    <path class="bn line w6" d="M127 400c9 2 14 6 14 11h-22" />
+                    <path class="crack" d="M126 352l6 9-6 7 7 9" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="injury-col">
+                <div class="injury-head">FRACTURES</div>
+                <ul id="injury-rows" class="injury-rows"></ul>
+                <div id="injury-none" class="injury-none">NOT A SCRATCH</div>
+              </div>
+            </div>
+
+            <div class="results-bill">
+              <span>HOSPITAL BILL</span>
+              <b id="results-bill">$0</b>
+            </div>
+            <div class="results-bill-math" id="results-bill-math"></div>
+
+            <!-- the launch this summary describes, playable back from any angle -->
+            <button id="results-replay" class="results-replay" type="button" hidden>
+              <span class="results-replay-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="results-replay-text">
+                <b>WATCH REPLAY</b>
+                <span id="results-replay-meta" class="results-replay-meta"></span>
+              </span>
+            </button>
+            <!-- said instead of the button when the run could not be recorded -->
+            <p id="results-replay-note" class="results-replay-note" hidden></p>
+
+            <p class="results-action-note">RETRY KEEPS WHAT YOU HIT · RESTART STARTS AT LAUNCH 1</p>
+            <div class="results-actions">
+              <button id="results-retry" class="results-btn primary" type="button" aria-label="Retry: send the flyer back to the sling and keep the level as it is">RETRY</button>
+              <button id="results-restart" class="results-btn ghost" type="button" aria-label="Restart: reset to launch 1, rebuild street, props, people and vehicles">RESTART</button>
+              <button id="results-share" class="results-btn ghost" type="button" aria-label="Share this run">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+                SHARE RUN
+              </button>
+              <button id="results-quit" class="results-btn ghost" type="button" aria-label="Back to the main menu">MAIN MENU</button>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+
+      <div id="boot" class="boot">LOADING…</div>
+      <div id="error" class="error hidden"></div>
+    </div>
+
+    <!-- Phase 4: the branded recovery card. It lives outside #app so the
+         menu-open rule that hides the canvas and HUD cannot hide it too. It
+         replaces the old raw error line whenever the 3D view cannot start or
+         the WebGL context is lost. -->
+    <div id="recovery" class="recovery hidden" role="alertdialog" aria-modal="true" aria-labelledby="recovery-title" aria-describedby="recovery-text">
+      <div class="recovery-card">
+        <div class="recovery-logo" aria-hidden="true"><span class="n n1">O</span><span class="n n2">U</span><span class="n n3">C</span><span class="n n4">H</span></div>
+        <div class="recovery-kicker" id="recovery-kicker">3D VIEW UNAVAILABLE</div>
+        <h1 class="recovery-title" id="recovery-title">COULD NOT START THE GAME</h1>
+        <p class="recovery-text" id="recovery-text">This browser or device could not open the 3D graphics view (WebGL). Turn on hardware acceleration or use a newer browser, close other tabs and apps, then tap TRY AGAIN.</p>
+        <div class="recovery-actions">
+          <button id="recovery-retry" class="recovery-retry" type="button">TRY AGAIN</button>
+          <button id="recovery-back" class="recovery-back" type="button">BACK</button>
+        </div>
+        <p class="recovery-detail" id="recovery-detail"></p>
+      </div>
+    </div>
+
+    <!-- The neutral loading view for an in-app reload (map switch, recovery,
+         or a return to a menu): no studio card, no title screen, no old map.
+         It sits above the game and the menus and below the recovery card. -->
+    <div id="route-loading" class="route-loading" aria-hidden="true">
+      <div class="route-loading-card">
+        <span class="route-loading-kicker">ENTERING</span>
+        <b id="route-loading-name" class="route-loading-name">LOADING</b>
+        <span class="route-loading-bar"><i></i></span>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var r = window.__OUCH_ROUTE__;
+        var n = document.getElementById('route-loading-name');
+        if (!r || !n) return;
+        if (r.label) n.textContent = r.label;
+        else if (r.menu) n.textContent = 'LOADING';
+      })();
+    </script>
+    <script>
+      // If the game module itself cannot be fetched (offline, interrupted
+      // download) or startup stalls, boot() never finishes. Catch both here and
+      // show the branded recovery card with a working retry, so an interrupted
+      // launch is never a stuck studio card.
+      (function () {
+        var WATCHDOG_MS = 25000;
+        var watchdog = 0;
+
+        function showBootFail(kind) {
+          if (window.__ouch) return;
+          var card = document.getElementById('recovery');
+          if (!card) return;
+          // never replace a more specific card that is already on screen
+          if (kind === 'timeout' && !card.classList.contains('hidden')) return;
+          if (kind !== 'timeout' && card.dataset.bootFail === 'timeout' && !card.classList.contains('hidden')) return;
+          var splash = document.getElementById('boot-splash');
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+          var boot = document.getElementById('boot');
+          if (boot) boot.classList.add('hidden');
+          document.body.classList.remove('booting');
+          var k = document.getElementById('recovery-kicker');
+          var t = document.getElementById('recovery-title');
+          var p = document.getElementById('recovery-text');
+          var d = document.getElementById('recovery-detail');
+          if (kind === 'timeout') {
+            if (k) k.textContent = 'STARTUP TIMED OUT';
+            if (t) t.textContent = 'COULD NOT START THE GAME';
+            if (p) p.textContent = 'The game is taking too long to start. Check your connection, then tap TRY AGAIN.';
+            if (d) d.textContent = 'Startup did not finish within ' + (WATCHDOG_MS / 1000) + ' seconds.';
+          } else {
+            if (k) k.textContent = 'GAME FILES NOT LOADED';
+            if (t) t.textContent = 'COULD NOT START THE GAME';
+            if (p) p.textContent = 'The game files did not finish loading. Check your connection, then tap TRY AGAIN.';
+            if (d) d.textContent = 'The game script failed to load.';
+          }
+          card.dataset.bootFail = kind;
+          var retry = document.getElementById('recovery-retry');
+          var back = document.getElementById('recovery-back');
+          if (retry && !retry.dataset.bootFailBound) {
+            retry.dataset.bootFailBound = '1';
+            retry.addEventListener('click', function () {
+              // main.js owns the buttons once it has bound its own recovery card
+              if (retry.dataset.bootFail !== '1' || retry.dataset.bound) return;
+              if (retry.disabled) return;
+              retry.disabled = true;
+              window.location.reload();
+            });
+          }
+          if (back && !back.dataset.bootFailBound) {
+            back.dataset.bootFailBound = '1';
+            back.addEventListener('click', function () {
+              if (back.dataset.bootFail !== '1' || back.dataset.bound) return;
+              if (back.disabled) return;
+              back.disabled = true;
+              window.location.href = window.location.pathname;
+            });
+          }
+          if (retry) retry.dataset.bootFail = '1';
+          if (back) back.dataset.bootFail = '1';
+          card.classList.remove('hidden');
+          document.body.classList.add('recovery-open');
+          if (retry) { try { retry.focus({ preventScroll: true }); } catch (e) { retry.focus(); } }
+        }
+
+        // A slow script that arrives after the timeout still gets a clean start:
+        // boot() calls this when the game is actually ready.
+        window.__ouchBootReady = function () {
+          if (watchdog) { clearTimeout(watchdog); watchdog = 0; }
+          var card = document.getElementById('recovery');
+          if (!card || !card.dataset.bootFail) return;
+          card.classList.add('hidden');
+          delete card.dataset.bootFail;
+          document.body.classList.remove('recovery-open');
+          var retry = document.getElementById('recovery-retry');
+          var back = document.getElementById('recovery-back');
+          if (retry) delete retry.dataset.bootFail;
+          if (back) delete back.dataset.bootFail;
+        };
+
+        window.addEventListener('error', function (e) {
+          var target = e && e.target;
+          if (!target || target.tagName !== 'SCRIPT') return;
+          if (target.type !== 'module' && !/\/assets\/index-|src\/main\.js/.test(target.src || '')) return;
+          showBootFail('script');
+        }, true);
+        watchdog = window.setTimeout(function () { showBootFail('timeout'); }, WATCHDOG_MS);
+      })();
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "file": "/workspace/chats/6ce93ebecd049005b533663f/public/models/jungle-jinx-hero.glb",
+  "bytes": 1923884,
+  "vertices": 9703,
+  "triangles": 17521,
+  "opaqueTriangles": 17521,
+  "glassTriangles": 0,
+  "bones": 11,
+  "helperBones": [
+    "footL",
+    "footR",
+    "wristL",
+    "wristR",
+    "indexL",
+    "middleL",
+    "ringL",
+    "littleL",
+    "thumbL",
+    "indexR",
+    "middleR",
+    "ringR",
+    "littleR",
+    "thumbR",
+    "map",
+    "mapFoldL",
+    "mapFoldR",
+    "beads"
+  ],
+  "totalJoints": 29,
+  "materials": 2,
+  "textures": [
+    "1024x1024 base color PNG",
+    "1024x1024 normal PNG"
+  ],
+  "emissive": false,
+  "boundsMin": [
+    -0.29475539922714233,
+    -0.953000009059906,
+    -0.18964175879955292
+  ],
+  "boundsMax": [
+    0.29475539922714233,
+    0.8913359642028809,
+    0.31024113297462463
+  ],
+  "character": "jungle-jinx",
+  "source": "OUCH Phase 03 Jungle Jinx rebuild: custom Phase 03 anatomy, layered leaf skirt, woven belt and fold map on the OUCH 11-body rig plus helper bones; Phase 05 PS2 art pass (matte material, continuous hands, fitted hair/face paint, silhouette profile, gear clearances)",
+  "phase": 7,
+  "phase05ArtPass": true
+}

@@ -1,0 +1,407 @@
+{
+  "variants": {
+    "portrait": {
+      "width": 720,
+      "height": 1280
+    },
+    "square": {
+      "width": 1080,
+      "height": 1080
+    },
+    "wide": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "shots": {
+    "urban-launch": {
+      "variants": {
+        "portrait": {
+          "src": "/reel/urban-launch-portrait.mp4",
+          "poster": "/reel/urban-launch-portrait.jpg",
+          "bytes": 596893,
+          "posterBytes": 140200,
+          "duration": 3.0,
+          "frames": 72,
+          "posterFrame": 56,
+          "crop": "crop=720:1280:0:0"
+        },
+        "square": {
+          "src": "/reel/urban-launch-square.mp4",
+          "poster": "/reel/urban-launch-square.jpg",
+          "bytes": 926084,
+          "posterBytes": 167398,
+          "duration": 3.0,
+          "frames": 72,
+          "posterFrame": 56,
+          "crop": "scale=1080:1080:flags=lanczos"
+        },
+        "wide": {
+          "src": "/reel/urban-launch-wide.mp4",
+          "poster": "/reel/urban-launch-wide.jpg",
+          "bytes": 608812,
+          "posterBytes": 159085,
+          "duration": 3.0,
+          "frames": 72,
+          "posterFrame": 56,
+          "crop": "crop=1280:720:0:80"
+        }
+      },
+      "posterFrame": 56,
+      "masterFrames": 72
+    },
+    "urban-crash": {
+      "variants": {
+        "portrait": {
+          "src": "/reel/urban-crash-portrait.mp4",
+          "poster": "/reel/urban-crash-portrait.jpg",
+          "bytes": 550119,
+          "posterBytes": 146381,
+          "duration": 2.71,
+          "frames": 65,
+          "posterFrame": 42,
+          "crop": "crop=720:1280:0:0"
+        },
+        "square": {
+          "src": "/reel/urban-crash-square.mp4",
+          "poster": "/reel/urban-crash-square.jpg",
+          "bytes": 833174,
+          "posterBytes": 170480,
+          "duration": 2.71,
+          "frames": 65,
+          "posterFrame": 42,
+          "crop": "scale=1080:1080:flags=lanczos"
+        },
+        "wide": {
+          "src": "/reel/urban-crash-wide.mp4",
+          "poster": "/reel/urban-crash-wide.jpg",
+          "bytes": 551022,
+          "posterBytes": 132864,
+          "duration": 2.71,
+          "frames": 65,
+          "posterFrame": 42,
+          "crop": "crop=1280:720:0:80"
+        }
+      },
+      "posterFrame": 42,
+      "masterFrames": 65
+    },
+    "urban-blast": {
+      "variants": {
+        "portrait": {
+          "src": "/reel/urban-blast-portrait.mp4",
+          "poster": "/reel/urban-blast-portrait.jpg",
+          "bytes": 586561,
+          "posterBytes": 127857,
+          "duration": 3.0,
+          "frames": 72,
+          "posterFrame": 48,
+          "crop": "crop=720:1280:0:0"
+        },
+        "square": {
+          "src": "/reel/urban-blast-square.mp4",
+          "poster": "/reel/urban-blast-square.jpg",
+          "bytes": 926454,
+          "posterBytes": 144788,
+          "duration": 3.0,
+          "frames": 72,
+          "posterFrame": 48,
+          "crop": "scale=1080:1080:flags=lanczos"
+        },
+        "wide": {
+          "src": "/reel/urban-blast-wide.mp4",
+          "poster": "/reel/urban-blast-wide.jpg",
+          "bytes": 603386,
+          "posterBytes": 135745,
+          "duration": 3.0,
+          "frames": 72,
+          "posterFrame": 48,
+          "crop": "crop=1280:720:0:80"
+        }
+      },
+      "posterFrame": 48,
+      "masterFrames": 72
+    },
+    "urban-rampage": {
+      "variants": {
+        "portrait": {
+          "src": "/reel/urban-rampage-portrait.mp4",
+          "poster": "/reel/urban-rampage-portrait.jpg",
+          "bytes": 583242,
+          "posterBytes": 158763,
+          "duration": 3.0,
+          "frames": 72,
+          "posterFrame": 44,
+          "crop": "crop=720:1280:0:0"
+        },
+        "square": {
+          "src": "/reel/urban-rampage-square.mp4",
+          "poster": "/reel/urban-rampage-square.jpg",
+          "bytes": 897556,
+          "posterBytes": 228087,
+          "duration": 3.0,
+          "frames": 72,
+          "posterFrame": 44,
+          "crop": "scale=1080:1080:flags=lanczos"
+        },
+        "wide": {
+          "src": "/reel/urban-rampage-wide.mp4",
+          "poster": "/reel/urban-rampage-wide.jpg",
+          "bytes": 600306,
+          "posterBytes": 157330,
+          "duration": 3.0,
+          "frames": 72,
+          "posterFrame": 44,
+          "crop": "crop=1280:720:0:80"
+        }
+      },
+      "posterFrame": 44,
+      "masterFrames": 72
+    },
+    "splash-dunk": {
+      "variants": {
+        "portrait": {
+          "src": "/reel/splash-dunk-portrait.mp4",
+          "poster": "/reel/splash-dunk-portrait.jpg",
+          "bytes": 466787,
+          "posterBytes": 119170,
+          "duration": 2.5,
+          "frames": 60,
+          "posterFrame": 46,
+          "crop": "crop=720:1280:0:0"
+        },
+        "square": {
+          "src": "/reel/splash-dunk-square.mp4",
+          "poster": "/reel/splash-dunk-square.jpg",
+          "bytes": 716611,
+          "posterBytes": 157103,
+          "duration": 2.5,
+          "frames": 60,
+          "posterFrame": 46,
+          "crop": "scale=1080:1080:flags=lanczos"
+        },
+        "wide": {
+          "src": "/reel/splash-dunk-wide.mp4",
+          "poster": "/reel/splash-dunk-wide.jpg",
+          "bytes": 505241,
+          "posterBytes": 180400,
+          "duration": 2.5,
+          "frames": 60,
+          "posterFrame": 46,
+          "crop": "crop=1280:720:0:80"
+        }
+      },
+      "posterFrame": 46,
+      "masterFrames": 60
+    },
+    "splash-cannon": {
+      "variants": {
+        "portrait": {
+          "src": "/reel/splash-cannon-portrait.mp4",
+          "poster": "/reel/splash-cannon-portrait.jpg",
+          "bytes": 515941,
+          "posterBytes": 117261,
+          "duration": 2.75,
+          "frames": 66,
+          "posterFrame": 54,
+          "crop": "crop=720:1280:0:0"
+        },
+        "square": {
+          "src": "/reel/splash-cannon-square.mp4",
+          "poster": "/reel/splash-cannon-square.jpg",
+          "bytes": 761495,
+          "posterBytes": 163174,
+          "duration": 2.75,
+          "frames": 66,
+          "posterFrame": 54,
+          "crop": "scale=1080:1080:flags=lanczos"
+        },
+        "wide": {
+          "src": "/reel/splash-cannon-wide.mp4",
+          "poster": "/reel/splash-cannon-wide.jpg",
+          "bytes": 553855,
+          "posterBytes": 183521,
+          "duration": 2.75,
+          "frames": 66,
+          "posterFrame": 54,
+          "crop": "crop=1280:720:0:80"
+        }
+      },
+      "posterFrame": 54,
+      "masterFrames": 66
+    },
+    "park-water": {
+      "variants": {
+        "portrait": {
+          "src": "/reel/park-water-portrait.mp4",
+          "poster": "/reel/park-water-portrait.jpg",
+          "bytes": 549870,
+          "posterBytes": 139669,
+          "duration": 2.88,
+          "frames": 69,
+          "posterFrame": 58,
+          "crop": "crop=720:1280:0:0"
+        },
+        "square": {
+          "src": "/reel/park-water-square.mp4",
+          "poster": "/reel/park-water-square.jpg",
+          "bytes": 857632,
+          "posterBytes": 178807,
+          "duration": 2.88,
+          "frames": 69,
+          "posterFrame": 58,
+          "crop": "scale=1080:1080:flags=lanczos"
+        },
+        "wide": {
+          "src": "/reel/park-water-wide.mp4",
+          "poster": "/reel/park-water-wide.jpg",
+          "bytes": 576995,
+          "posterBytes": 181303,
+          "duration": 2.88,
+          "frames": 69,
+          "posterFrame": 58,
+          "crop": "crop=1280:720:0:80"
+        }
+      },
+      "posterFrame": 58,
+      "masterFrames": 69
+    },
+    "theme-rides": {
+      "variants": {
+        "portrait": {
+          "src": "/reel/theme-rides-portrait.mp4",
+          "poster": "/reel/theme-rides-portrait.jpg",
+          "bytes": 514730,
+          "posterBytes": 165878,
+          "duration": 2.46,
+          "frames": 59,
+          "posterFrame": 25,
+          "crop": "crop=720:1280:120:0"
+        },
+        "square": {
+          "src": "/reel/theme-rides-square.mp4",
+          "poster": "/reel/theme-rides-square.jpg",
+          "bytes": 770113,
+          "posterBytes": 195309,
+          "duration": 2.46,
+          "frames": 59,
+          "posterFrame": 25,
+          "crop": "scale=1080:1080:flags=lanczos"
+        },
+        "wide": {
+          "src": "/reel/theme-rides-wide.mp4",
+          "poster": "/reel/theme-rides-wide.jpg",
+          "bytes": 502216,
+          "posterBytes": 152235,
+          "duration": 2.46,
+          "frames": 59,
+          "posterFrame": 25,
+          "crop": "crop=1280:720:0:70"
+        }
+      },
+      "posterFrame": 25,
+      "masterFrames": 59
+    },
+    "theme-coaster": {
+      "variants": {
+        "portrait": {
+          "src": "/reel/theme-coaster-portrait.mp4",
+          "poster": "/reel/theme-coaster-portrait.jpg",
+          "bytes": 329219,
+          "posterBytes": 146470,
+          "duration": 2.5,
+          "frames": 60,
+          "posterFrame": 30,
+          "crop": "crop=720:1280:20:0"
+        },
+        "square": {
+          "src": "/reel/theme-coaster-square.mp4",
+          "poster": "/reel/theme-coaster-square.jpg",
+          "bytes": 375224,
+          "posterBytes": 183862,
+          "duration": 2.5,
+          "frames": 60,
+          "posterFrame": 30,
+          "crop": "scale=1080:1080:flags=lanczos"
+        },
+        "wide": {
+          "src": "/reel/theme-coaster-wide.mp4",
+          "poster": "/reel/theme-coaster-wide.jpg",
+          "bytes": 378463,
+          "posterBytes": 168236,
+          "duration": 2.5,
+          "frames": 60,
+          "posterFrame": 30,
+          "crop": "crop=1280:720:0:100"
+        }
+      },
+      "posterFrame": 30,
+      "masterFrames": 60
+    },
+    "theme-dragon": {
+      "variants": {
+        "portrait": {
+          "src": "/reel/theme-dragon-portrait.mp4",
+          "poster": "/reel/theme-dragon-portrait.jpg",
+          "bytes": 571272,
+          "posterBytes": 119287,
+          "duration": 2.75,
+          "frames": 66,
+          "posterFrame": 38,
+          "crop": "crop=720:1280:0:0"
+        },
+        "square": {
+          "src": "/reel/theme-dragon-square.mp4",
+          "poster": "/reel/theme-dragon-square.jpg",
+          "bytes": 872190,
+          "posterBytes": 164532,
+          "duration": 2.75,
+          "frames": 66,
+          "posterFrame": 38,
+          "crop": "scale=1080:1080:flags=lanczos"
+        },
+        "wide": {
+          "src": "/reel/theme-dragon-wide.mp4",
+          "poster": "/reel/theme-dragon-wide.jpg",
+          "bytes": 549542,
+          "posterBytes": 50040,
+          "duration": 2.75,
+          "frames": 66,
+          "posterFrame": 38,
+          "crop": "crop=1280:720:0:80"
+        }
+      },
+      "posterFrame": 38,
+      "masterFrames": 66
+    }
+  },
+  "order": [
+    "urban-launch",
+    "splash-cannon",
+    "theme-coaster",
+    "urban-crash",
+    "splash-dunk",
+    "theme-rides",
+    "urban-blast",
+    "park-water",
+    "urban-rampage",
+    "theme-dragon"
+  ],
+  "nominal": {
+    "portrait": {
+      "width": 720,
+      "height": 1280,
+      "bytes": 526463
+    },
+    "square": {
+      "width": 1080,
+      "height": 1080,
+      "bytes": 793653
+    },
+    "wide": {
+      "width": 1280,
+      "height": 720,
+      "bytes": 542984
+    }
+  }
+}
