@@ -1,0 +1,36 @@
+name: Import game files
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: ${{ !contains(github.event.head_commit.message, 'Import complete') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download source and assets
+        env:
+          FEED: https://ouch-src-q7v2m9.beacon.host
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-all-errors -o /tmp/manifest.json "$FEED/manifest.json"
+          echo "files: $(jq length /tmp/manifest.json)"
+          jq -r '.[]' /tmp/manifest.json | xargs -d '\n' -P 12 -I{} bash -c '
+            mkdir -p "$(dirname "$1")"
+            curl -fsSL --retry 6 --retry-delay 2 --retry-all-errors -o "$1" "$FEED/$1"
+          ' _ {}
+          echo "downloaded: $(jq -r '.[]' /tmp/manifest.json | wc -l) files listed"
+      - name: Commit files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch .github/workflows/import.yml
+          git add -A
+          git commit -m "Import complete: full OUCH web game (source, assets, models, audio, tests, docs)"
+          git push origin HEAD:main
