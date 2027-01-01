@@ -1,0 +1,136 @@
+{
+ "list": [
+  {
+   "id": "street",
+   "name": "URBAN JUNGLE",
+   "blurb": "Rain on the crosswalk, neon on the bricks, the street the flyers came from.",
+   "price": 0,
+   "accent": 16731533,
+   "image": "urban-jungle",
+   "cropY": 62.0,
+   "horizon": 0.6,
+   "foot": 0.86
+  },
+  {
+   "id": "splash",
+   "name": "SPLASH WORLD",
+   "blurb": "Chlorine blue, two slides and a queue nobody is standing in.",
+   "price": 4200,
+   "accent": 2418687,
+   "image": "splash-world",
+   "cropY": 58.0,
+   "horizon": 0.85,
+   "foot": 0.86
+  },
+  {
+   "id": "bigtop",
+   "name": "THEME PARK",
+   "blurb": "Candy stripes, sawdust and one very loud ringmaster.",
+   "price": 3000,
+   "accent": 16765286,
+   "image": "theme-park",
+   "cropY": 62.0,
+   "horizon": 0.69,
+   "foot": 0.86
+  },
+  {
+   "id": "desert",
+   "name": "DESERT",
+   "blurb": "One sun, no shade, and a dune that goes on until it stops being funny.",
+   "price": 7200,
+   "accent": 16756782,
+   "image": "desert",
+   "cropY": 58.0,
+   "horizon": 0.57,
+   "foot": 0.86
+  },
+  {
+   "id": "volcano",
+   "name": "VOLCANO",
+   "blurb": "The floor is warm. The floor is, in fact, lava.",
+   "price": 9600,
+   "accent": 16739125,
+   "image": "volcano",
+   "cropY": 66.0,
+   "horizon": 0.72,
+   "foot": 0.87
+  },
+  {
+   "id": "canada",
+   "name": "CANADA",
+   "blurb": "A dock, a lake, the northern lights and a moose with an opinion.",
+   "price": 10800,
+   "accent": 8253638,
+   "image": "canada",
+   "cropY": 58.0,
+   "horizon": 0.68,
+   "foot": 0.86
+  },
+  {
+   "id": "america",
+   "name": "AMERICA",
+   "blurb": "A barn, a water tower, a road that goes all the way to the horizon.",
+   "price": 11400,
+   "accent": 16747100,
+   "image": "america",
+   "cropY": 60.0,
+   "horizon": 0.55,
+   "foot": 0.86
+  },
+  {
+   "id": "rome",
+   "name": "ANCIENT ROME",
+   "blurb": "Marble, columns and a forum that is suspiciously well swept.",
+   "price": 12000,
+   "accent": 15254666,
+   "image": "rome",
+   "cropY": 60.0,
+   "horizon": 0.57,
+   "foot": 0.86
+  },
+  {
+   "id": "pyramids",
+   "name": "THE PYRAMIDS",
+   "blurb": "Three of them, one obelisk, and sand in absolutely everything.",
+   "price": 14400,
+   "accent": 14721610,
+   "image": "pyramids",
+   "cropY": 58.0,
+   "horizon": 0.56,
+   "foot": 0.86
+  },
+  {
+   "id": "endworld",
+   "name": "END OF THE WORLD",
+   "blurb": "A meteor with a face, a hill, and absolutely no plan for tomorrow.",
+   "price": 21600,
+   "accent": 16731533,
+   "image": "end-of-world",
+   "cropY": 62.0,
+   "horizon": 0.84,
+   "foot": 0.86
+  },
+  {
+   "id": "doomsday",
+   "name": "DOOMSDAY",
+   "blurb": "The mushroom cloud is the guest of honour. The plaza is empty.",
+   "price": 26400,
+   "accent": 16734780,
+   "image": "doomsday",
+   "cropY": 62.0,
+   "horizon": 0.68,
+   "foot": 0.86
+  },
+  {
+   "id": "apocalypse",
+   "name": "APOCALYPSE",
+   "blurb": "The plants took it back. The flyers are still throwing things.",
+   "price": 31200,
+   "accent": 11977850,
+   "image": "apocalypse",
+   "cropY": 60.0,
+   "horizon": 0.62,
+   "foot": 0.86
+  }
+ ]
+}

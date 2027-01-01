@@ -1,0 +1,64 @@
+// Editor helpers: a check on first open so the project runs without any setting up,
+// and a menu that makes the Xcode project for an iPhone or iPad.
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Ouch.EditorTools
+{
+    [InitializeOnLoad]
+    public static class OuchSetup
+    {
+        const string Scene = "Assets/Ouch/Ouch.unity", Phone = "Assets/Ouch/Settings/Ouch Phone.asset", Computer = "Assets/Ouch/Settings/Ouch Computer.asset", Greeted = "ouch.greeted";
+        static OuchSetup() { EditorApplication.delayCall += FirstLook; }
+
+        static void FirstLook()
+        {
+            if (Application.isPlaying || BuildPipeline.isBuildingPlayer) return; Repair(false); if (SessionState.GetBool(Greeted, false)) return; SessionState.SetBool(Greeted, true);
+            var now = EditorSceneManager.GetActiveScene(); if (File.Exists(Scene) && (string.IsNullOrEmpty(now.path) && !now.isDirty)) EditorSceneManager.OpenScene(Scene);
+        }
+
+        [MenuItem("Ouch/Open the game", priority = 1)]
+        public static void Open() { if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) EditorSceneManager.OpenScene(Scene); }
+
+        [MenuItem("Ouch/Check the project", priority = 2)]
+        public static void Check() { int n = Repair(true); EditorUtility.DisplayDialog("OUCH!", n == 0 ? "Everything is set up. Open the game and press Play." : n + " setting" + (n == 1 ? " was" : "s were") + " put right. Open the game and press Play.", "OK"); }
+
+        /// <summary>Puts back the few project settings the game depends on. Returns how many were off.</summary>
+        static int Repair(bool textures)
+        {
+            int n = 0; if (PlayerSettings.colorSpace != ColorSpace.Linear) { PlayerSettings.colorSpace = ColorSpace.Linear; n++; }
+            var phone = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(Phone); var computer = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(Computer); if (GraphicsSettings.defaultRenderPipeline == null && computer != null) { GraphicsSettings.defaultRenderPipeline = computer; n++; }
+            if (phone == null || computer == null) Debug.LogWarning("[OUCH] The files in Assets/Ouch/Settings are missing. Unzip the project again, or make a URP asset and pick it in Project Settings > Graphics.");
+            bool listed = false; foreach (var s in EditorBuildSettings.scenes) if (s.path == Scene) listed = true; if (!listed && File.Exists(Scene)) { EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Scene, true) }; n++; }
+            if (textures) foreach (var id in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Ouch/Resources/Ouch" }))
+            {
+                string p = AssetDatabase.GUIDToAssetPath(id); bool data = p.EndsWith("_n.png") || p.EndsWith("Fx/detail.png") || p.EndsWith("Fx/ripple.png") || p.EndsWith("Fx/clouds.png"); var t = AssetImporter.GetAtPath(p) as TextureImporter; if (t != null && t.sRGBTexture == data) { t.sRGBTexture = !data; t.SaveAndReimport(); n++; }
+            }
+            if (n > 0) AssetDatabase.SaveAssets(); return n;
+        }
+
+        // ------------------------------------------------------------------ iPhone and iPad
+        [MenuItem("Ouch/Make the iPhone and iPad app (Xcode project)", priority = 20)]
+        public static void BuildPhone()
+        {
+            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.iOS, BuildTarget.iOS)) { EditorUtility.DisplayDialog("iOS support is missing", "In Unity Hub open Installs, press the gear next to this Unity version, choose Add modules and tick iOS Build Support. Then try again.", "OK"); return; }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return; Repair(false); PhoneSettings(); string to = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Builds", "iPhone"); Directory.CreateDirectory(to);
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS && !EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.iOS, BuildTarget.iOS)) { EditorUtility.DisplayDialog("OUCH!", "Unity could not switch to iOS. Close other Unity windows and try again.", "OK"); return; }
+            var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { Scene }, locationPathName = to, target = BuildTarget.iOS, targetGroup = BuildTargetGroup.iOS, options = BuildOptions.None });
+            if (r.summary.result == BuildResult.Succeeded) { EditorUtility.RevealInFinder(Path.Combine(to, "Unity-iPhone.xcodeproj")); EditorUtility.DisplayDialog("Xcode project ready", "It is in Builds/iPhone. On a Mac, open Unity-iPhone.xcodeproj, pick your team under Signing & Capabilities, plug in the phone and press Run.", "OK"); }
+            else EditorUtility.DisplayDialog("The build stopped", "The reason is in the Console window (red lines).", "OK");
+        }
+
+        static void PhoneSettings()
+        {
+            var ios = NamedBuildTarget.iOS; string id = PlayerSettings.GetApplicationIdentifier(ios); if (string.IsNullOrEmpty(id) || id.Contains("DefaultCompany") || id.Contains("Company.")) PlayerSettings.SetApplicationIdentifier(ios, "com.almeidaproductions.ouch");
+            PlayerSettings.SetScriptingBackend(ios, ScriptingImplementation.IL2CPP); PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad; PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK; PlayerSettings.iOS.hideHomeButton = false; PlayerSettings.iOS.deferSystemGesturesMode = UnityEngine.iOS.SystemGestureDeferMode.All;
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation; PlayerSettings.allowedAutorotateToPortrait = true; PlayerSettings.allowedAutorotateToPortraitUpsideDown = false; PlayerSettings.allowedAutorotateToLandscapeLeft = true; PlayerSettings.allowedAutorotateToLandscapeRight = true; PlayerSettings.statusBarHidden = true;
+        }
+    }
+}

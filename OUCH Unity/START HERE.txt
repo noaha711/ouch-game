@@ -1,0 +1,83 @@
+OUCH! - the Unity version
+=========================
+
+WHAT YOU NEED
+- Unity 2022.3 LTS or any newer version (Unity 6 is fine).
+- For an iPhone or iPad: the "iOS Build Support" module of that Unity version, and a Mac with Xcode.
+
+
+OPEN AND PLAY IT ON THE COMPUTER
+1. Unzip the folder somewhere with 3 GB of free space.
+2. Unity Hub > Projects > Add > Add project from disk > pick the unzipped "OUCH Unity" folder.
+3. The Hub may say that version 2022.3.62f1 is not installed. Click the version, pick the one you have,
+   and accept the upgrade.
+4. The first opening takes 5 to 20 minutes, because Unity prepares every picture, sound and model.
+   After that it opens quickly.
+5. The game scene opens by itself. Press Play at the top.
+   If you see an empty scene instead: menu Ouch > Open the game.
+   If something is pink or grey: menu Ouch > Check the project.
+
+To see it the way a phone shows it, open the size list at the top left of the Game window and pick
+an iPhone, or switch the Game window to "Simulator".
+
+Mouse and keys on the computer:
+  hold the left mouse button, drag down, let go ... launch
+  mouse drag or W A S D in the air ................ steer
+  Space ............................................ OUCH (a kick in the direction you steer)
+  E ................................................ pose
+  G or Shift, held ................................. grab
+  R ................................................ try again
+  Esc .............................................. pause
+On the phone everything is done with your fingers and the buttons on the screen.
+
+
+PUT IT ON AN IPHONE OR IPAD
+1. In Unity Hub > Installs > the gear next to your Unity version > Add modules > tick "iOS Build Support".
+2. In Unity: menu Ouch > Make the iPhone and iPad app (Xcode project).
+   The first time takes a while. The result is in the folder Builds/iPhone.
+3. On a Mac, open Builds/iPhone/Unity-iPhone.xcodeproj.
+   Click "Unity-iPhone" at the top left, then "Signing & Capabilities", and choose your Apple ID as the team.
+4. Plug in the phone, choose it at the top of Xcode, press Run.
+   A free Apple ID works for your own phone; the App Store needs the paid developer account.
+The project can be made on a Windows computer too. Then copy the folder Builds/iPhone to a Mac for steps 3 and 4.
+
+
+NEW IN THIS VERSION: FACES THAT ACT, FIGURES THAT SHOW
+- 24 expressions (grin, laugh, wink, kiss, smirk, eye roll, evil grin, shock, scared, crazy and more).
+  Every flyer has favourites that fit the character, and uses them on the title screen, in the
+  gallery, in the air and after the crash.
+- FACE CAM: a small window shows the flyer's face live while you aim and fly. It grins, screams,
+  flinches when something hits, and turns red on a knock. Options > FACE CAM switches it off.
+- The results page shows the face too: out cold first, then awake again with bruises and all.
+- Gallery: the FACE button brings the camera right in front of the face. Tap the flyer for the next
+  expression. BODY goes back to the whole figure.
+- Every flyer has a stance of their own: hands on the hips, a salute, a wave, a hand in the hair.
+- New figures. The women have clear curves: bust, waist, hips and legs, each with her own build.
+  The men have the shoulders, chest, arms or belly that fit them.
+- Faces up close: finer lashes, softer brows, real teeth, better make-up and combed hair.
+- Clothes and skin were cleaned of stray marks.
+- If you replace an older OUCH Unity folder: delete the old folder first, do not mix the two.
+
+To change it yourself, open Assets/Ouch/Resources/Ouch/Data/stances.json in a text editor:
+  "faces" are the flyer's favourite expressions (the first one is used most), "air" the ones in flight.
+  Words you can use: grin smile laugh cheer wink kiss smolder smirk brow skeptic cold roll evil snarl
+  tongue shock scared nervous gulp crazy side pout proud flirt.
+
+
+FROM THE VERSIONS BEFORE
+- 20 flyers were built from the pictures you sent. Noah, Ruby Encore, Zina Torque and Ines Mare had no
+  picture of their own, so they were drawn in the same style.
+- Mouths follow the real recording of every shout and scream (Data/lips.txt).
+- Faces get black eyes and scrapes during a run.
+- "nerve" in flyers.json (0 to 1) is how brave the face stays in the air. 0 screams at once, 1 enjoys it.
+
+
+GOOD TO KNOW
+- Every level, flyer and challenge is open, like the test setting in your web version.
+  Options > TEST ACCESS turns the locks and prices back on.
+- Options > BATTERY SAVER helps older phones: a smaller crowd and fewer bits flying around.
+- Names, prices, stats and voices of the flyers: Assets/Ouch/Resources/Ouch/Data/flyers.json
+  Missions, challenges, hints and trophies are in the same folder. They are plain text.
+- How hard the sling throws, gravity, grab time and so on: Assets/Ouch/Scripts/Core/Tuning.cs
+- The songs need their credits kept in the game (Creative Commons Attribution 4.0).
+  They are on the Credits page, and in Assets/Ouch/Resources/Ouch/Data/credits.txt.

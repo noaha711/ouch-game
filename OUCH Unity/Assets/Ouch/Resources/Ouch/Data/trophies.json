@@ -1,0 +1,454 @@
+{
+ "list": [
+  {
+   "id": "first-blood",
+   "cat": "MINI-GAMES",
+   "title": "FIRST BLOOD",
+   "brief": "Earn your first medal.",
+   "stat": "medals",
+   "goal": 1,
+   "reward": 180,
+   "inverse": 0
+  },
+  {
+   "id": "hat-trick",
+   "cat": "MINI-GAMES",
+   "title": "HAT TRICK",
+   "brief": "Hold medals in three games.",
+   "stat": "games",
+   "goal": 3,
+   "reward": 270,
+   "inverse": 0
+  },
+  {
+   "id": "cup-runner",
+   "cat": "MINI-GAMES",
+   "title": "CUP RUNNER",
+   "brief": "Clear a whole cup.",
+   "stat": "cups",
+   "goal": 1,
+   "reward": 540,
+   "inverse": 0
+  },
+  {
+   "id": "gold-standard",
+   "cat": "MINI-GAMES",
+   "title": "GOLD STANDARD",
+   "brief": "Earn five gold medals.",
+   "stat": "golds",
+   "goal": 5,
+   "reward": 720,
+   "inverse": 0
+  },
+  {
+   "id": "ten-runs",
+   "cat": "MINI-GAMES",
+   "title": "TEN ROUNDS",
+   "brief": "Finish ten challenge runs.",
+   "stat": "all.arenaRuns",
+   "goal": 10,
+   "reward": 360,
+   "inverse": 0
+  },
+  {
+   "id": "half-shelf",
+   "cat": "MINI-GAMES",
+   "title": "HALF THE SHELF",
+   "brief": "Hold half the medals on the shelf.",
+   "stat": "medals",
+   "goal": 23,
+   "reward": 810,
+   "inverse": 0
+  },
+  {
+   "id": "all-gold",
+   "cat": "MINI-GAMES",
+   "title": "ALL THAT GLITTERS",
+   "brief": "Earn nine gold medals.",
+   "stat": "golds",
+   "goal": 9,
+   "reward": 1350,
+   "inverse": 0
+  },
+  {
+   "id": "grand-slam",
+   "cat": "MINI-GAMES",
+   "title": "GRAND SLAM",
+   "brief": "Hold every medal on the shelf.",
+   "stat": "medals",
+   "goal": 45,
+   "reward": 2700,
+   "inverse": 0
+  },
+  {
+   "id": "fifty-runs",
+   "cat": "MINI-GAMES",
+   "title": "ARCADE REGULAR",
+   "brief": "Finish fifty challenge runs.",
+   "stat": "all.arenaRuns",
+   "goal": 50,
+   "reward": 810,
+   "inverse": 0
+  },
+  {
+   "id": "golds-twelve",
+   "cat": "MINI-GAMES",
+   "title": "GOLDEN TOUCH",
+   "brief": "Earn every gold medal.",
+   "stat": "golds",
+   "goal": 15,
+   "reward": 1260,
+   "inverse": 0
+  },
+  {
+   "id": "cups-three",
+   "cat": "MINI-GAMES",
+   "title": "CUPBOARD FULL",
+   "brief": "Clear every cup.",
+   "stat": "cups",
+   "goal": 4,
+   "reward": 1980,
+   "inverse": 0
+  },
+  {
+   "id": "dead-centre",
+   "cat": "MINI-GAMES",
+   "title": "DEAD CENTRE",
+   "brief": "Drop inside 1 m of the bullseye.",
+   "stat": "arena.splash-bullseye",
+   "goal": 1,
+   "reward": 810,
+   "inverse": 1
+  },
+  {
+   "id": "nailed-it",
+   "cat": "MINI-GAMES",
+   "title": "NAILED IT",
+   "brief": "Drop inside 0.6 m of the bullseye.",
+   "stat": "arena.splash-bullseye",
+   "goal": 0.6,
+   "reward": 1620,
+   "inverse": 1
+  },
+  {
+   "id": "first-launch",
+   "cat": "FLIGHT",
+   "title": "FIRST FLIGHT",
+   "brief": "Take your first launch.",
+   "stat": "runs",
+   "goal": 1,
+   "reward": 225,
+   "inverse": 0
+  },
+  {
+   "id": "ten-launches",
+   "cat": "FLIGHT",
+   "title": "WARMING UP",
+   "brief": "Take ten launches.",
+   "stat": "runs",
+   "goal": 10,
+   "reward": 360,
+   "inverse": 0
+  },
+  {
+   "id": "fifty-launches",
+   "cat": "FLIGHT",
+   "title": "REGULAR",
+   "brief": "Take fifty launches.",
+   "stat": "runs",
+   "goal": 50,
+   "reward": 720,
+   "inverse": 0
+  },
+  {
+   "id": "five-hundred",
+   "cat": "FLIGHT",
+   "title": "COMMUTER",
+   "brief": "Take five hundred launches.",
+   "stat": "runs",
+   "goal": 500,
+   "reward": 2340,
+   "inverse": 0
+  },
+  {
+   "id": "long-haul",
+   "cat": "FLIGHT",
+   "title": "LONG HAUL",
+   "brief": "Fly 250 m in one launch.",
+   "stat": "top.distance",
+   "goal": 250,
+   "reward": 630,
+   "inverse": 0
+  },
+  {
+   "id": "sky-high",
+   "cat": "FLIGHT",
+   "title": "SKY HIGH",
+   "brief": "Reach 30 m in one launch.",
+   "stat": "top.height",
+   "goal": 30,
+   "reward": 810,
+   "inverse": 0
+  },
+  {
+   "id": "breakneck",
+   "cat": "FLIGHT",
+   "title": "BREAKNECK",
+   "brief": "Reach 30 m/s in one launch.",
+   "stat": "top.topSpeed",
+   "goal": 30,
+   "reward": 900,
+   "inverse": 0
+  },
+  {
+   "id": "hang-six",
+   "cat": "FLIGHT",
+   "title": "HANG TIME",
+   "brief": "Stay airborne for 6 s.",
+   "stat": "top.airTime",
+   "goal": 6,
+   "reward": 675,
+   "inverse": 0
+  },
+  {
+   "id": "spin-twenty",
+   "cat": "FLIGHT",
+   "title": "HUMAN BLENDER",
+   "brief": "Turn 20 times in one flight.",
+   "stat": "top.spins",
+   "goal": 20,
+   "reward": 810,
+   "inverse": 0
+  },
+  {
+   "id": "ten-grand",
+   "cat": "SCORE",
+   "title": "TEN GRAND",
+   "brief": "Score 10,000 in one launch.",
+   "stat": "score",
+   "goal": 10000,
+   "reward": 450,
+   "inverse": 0
+  },
+  {
+   "id": "six-figures-award",
+   "cat": "SCORE",
+   "title": "SIX FIGURES",
+   "brief": "Score 100,000 in one launch.",
+   "stat": "score",
+   "goal": 100000,
+   "reward": 1440,
+   "inverse": 0
+  },
+  {
+   "id": "ouch-millionaire",
+   "cat": "SCORE",
+   "title": "OUCH MILLIONAIRE",
+   "brief": "Score 1,000,000 in one launch.",
+   "stat": "score",
+   "goal": 1000000,
+   "reward": 4500,
+   "inverse": 0
+  },
+  {
+   "id": "combo-cooking",
+   "cat": "SCORE",
+   "title": "COMBO COOKING",
+   "brief": "Hold a x5 combo.",
+   "stat": "top.bestCombo",
+   "goal": 5,
+   "reward": 360,
+   "inverse": 0
+  },
+  {
+   "id": "combo-king",
+   "cat": "SCORE",
+   "title": "COMBO KING",
+   "brief": "Hold a x10 combo.",
+   "stat": "top.bestCombo",
+   "goal": 10,
+   "reward": 855,
+   "inverse": 0
+  },
+  {
+   "id": "medical-bill",
+   "cat": "SCORE",
+   "title": "MEDICAL BILL",
+   "brief": "Break $100,000 in injuries.",
+   "stat": "top.bill",
+   "goal": 100000,
+   "reward": 1080,
+   "inverse": 0
+  },
+  {
+   "id": "demo-crew",
+   "cat": "CHAOS",
+   "title": "DEMOLITION CREW",
+   "brief": "Wreck 100 things in total.",
+   "stat": "all.destroyed",
+   "goal": 100,
+   "reward": 360,
+   "inverse": 0
+  },
+  {
+   "id": "wrecking-ball",
+   "cat": "CHAOS",
+   "title": "WRECKING BALL",
+   "brief": "Wreck 1,000 things in total.",
+   "stat": "all.destroyed",
+   "goal": 1000,
+   "reward": 1170,
+   "inverse": 0
+  },
+  {
+   "id": "riot-run",
+   "cat": "CHAOS",
+   "title": "RIOT RUN",
+   "brief": "Wreck 25 things in one launch.",
+   "stat": "top.wreckRun",
+   "goal": 25,
+   "reward": 630,
+   "inverse": 0
+  },
+  {
+   "id": "chain-gang",
+   "cat": "CHAOS",
+   "title": "CHAIN GANG",
+   "brief": "Change target 10 times in one launch.",
+   "stat": "top.chainKinds",
+   "goal": 10,
+   "reward": 990,
+   "inverse": 0
+  },
+  {
+   "id": "everything-at-once",
+   "cat": "CHAOS",
+   "title": "EVERYTHING AT ONCE",
+   "brief": "Hit 5 kinds of thing in one launch.",
+   "stat": "top.mix",
+   "goal": 5,
+   "reward": 1530,
+   "inverse": 0
+  },
+  {
+   "id": "crowd-surfing",
+   "cat": "CROWD",
+   "title": "CROWD SURFING",
+   "brief": "Knock over 10 bystanders.",
+   "stat": "all.npc",
+   "goal": 10,
+   "reward": 405,
+   "inverse": 0
+  },
+  {
+   "id": "people-person",
+   "cat": "CROWD",
+   "title": "PEOPLE PERSON",
+   "brief": "Knock over 100 bystanders.",
+   "stat": "all.npc",
+   "goal": 100,
+   "reward": 1350,
+   "inverse": 0
+  },
+  {
+   "id": "skyfall",
+   "cat": "CROWD",
+   "title": "SKYFALL",
+   "brief": "Bring the helicopter down once.",
+   "stat": "all.helicopter",
+   "goal": 1,
+   "reward": 720,
+   "inverse": 0
+  },
+  {
+   "id": "air-traffic",
+   "cat": "CROWD",
+   "title": "AIR TRAFFIC CONTROL",
+   "brief": "Bring down 10 helicopters.",
+   "stat": "all.helicopter",
+   "goal": 10,
+   "reward": 2340,
+   "inverse": 0
+  },
+  {
+   "id": "collateral",
+   "cat": "CROWD",
+   "title": "COLLATERAL",
+   "brief": "Take a bystander, then the helicopter.",
+   "stat": "all.seqSky",
+   "goal": 1,
+   "reward": 2700,
+   "inverse": 0
+  },
+  {
+   "id": "ad-blocker",
+   "cat": "CROWD",
+   "title": "AD BLOCKER",
+   "brief": "Take down 25 billboards.",
+   "stat": "all.billboard",
+   "goal": 25,
+   "reward": 540,
+   "inverse": 0
+  },
+  {
+   "id": "traffic-jam",
+   "cat": "CROWD",
+   "title": "TRAFFIC JAM",
+   "brief": "Hit 25 vehicles.",
+   "stat": "all.vehicles",
+   "goal": 25,
+   "reward": 540,
+   "inverse": 0
+  },
+  {
+   "id": "pool-hopper",
+   "cat": "PARK",
+   "title": "POOL HOPPER",
+   "brief": "Enter 20 pools.",
+   "stat": "all.pool",
+   "goal": 20,
+   "reward": 450,
+   "inverse": 0
+  },
+  {
+   "id": "slide-rider",
+   "cat": "PARK",
+   "title": "SLIDE RIDER",
+   "brief": "Ride 10 slides.",
+   "stat": "all.slide",
+   "goal": 10,
+   "reward": 450,
+   "inverse": 0
+  },
+  {
+   "id": "wind-rider",
+   "cat": "PARK",
+   "title": "WIND RIDER",
+   "brief": "Get thrown by 15 air vents.",
+   "stat": "all.vent",
+   "goal": 15,
+   "reward": 540,
+   "inverse": 0
+  },
+  {
+   "id": "river-rat",
+   "cat": "PARK",
+   "title": "RIVER RAT",
+   "brief": "Take 15 river rides.",
+   "stat": "all.river",
+   "goal": 15,
+   "reward": 540,
+   "inverse": 0
+  },
+  {
+   "id": "world-tour",
+   "cat": "PARK",
+   "title": "WORLD TOUR",
+   "brief": "Launch from all three maps.",
+   "stat": "maps",
+   "goal": 3,
+   "reward": 900,
+   "inverse": 0
+  }
+ ]
+}

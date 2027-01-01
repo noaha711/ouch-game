@@ -1,0 +1,31 @@
+# OUCH!
+Created and developed by Noah Almeida
+Almeida Productions
+
+# MUSIC
+All music is licensed under Creative Commons Attribution 4.0 International, creativecommons.org/licenses/by/4.0
+
+"Profiteers (Instrumental)" by Lemon Knife. Free Music Archive.
+"Ship of Theseus" by Lemon Knife. Free Music Archive.
+"Two Atomic Heroes (Instrumental)" by Lemon Knife. Free Music Archive.
+"Punk Rock Holiday" by Mr Smith. Free Music Archive.
+"California Sunny Commercial Punk 'Beachside Rebels'" by Vlad Annenkov. Free Music Archive.
+"Insatiable Human (Ser Humano es Insaciable)" by David J. Barrios. Free Music Archive.
+"Johnny Silverhand (Instrumental)" by Franzi Kruth. Free Music Archive.
+"Elizabeth (Instrumental)" by Franzi Kruth. Free Music Archive.
+"Nerve Damage" by Punk Rock Opera. Free Music Archive.
+"Clowning Around" by Shane Ivers. Silverman Sound, silvermansound.com.
+
+# SOUND
+Every sound effect is CC0, free of any rights. Thank you all the same:
+Kenney, rubberduck, Joseph Sardin (BigSoundBank), IgnasD, qubodup, Nocturnal_Vanguard, WuxiaScrub, HaelDB and annandistance.
+
+# FLYERS
+The bodies under the clothes start from the MakeHuman base mesh and shapes, CC0, by the MakeHuman community.
+
+# LETTERING
+Archivo Black by Omnibus-Type and Barlow by Jeremy Tribby, both under the SIL Open Font License 1.1.
+
+# THANKS FOR PLAYING
+Thank you for playing my game. Please enjoy it.
+Sincerely, Noah Almeida

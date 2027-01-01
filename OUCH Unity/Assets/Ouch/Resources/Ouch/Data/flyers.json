@@ -1,0 +1,982 @@
+{
+ "flyers": [
+  {
+   "id": "noah",
+   "name": "NOAH",
+   "tagline": "THE ORIGINAL",
+   "quote": "Jacket on. Plan: none. Vibes: immaculate.",
+   "rarity": "common",
+   "personality": "UNBOTHERED",
+   "description": "Jacket on, glasses on, no plan whatsoever. The original flyer, and still the benchmark for a bad idea.",
+   "gender": "male",
+   "gesture": "wave",
+   "voice": "casual",
+   "model": "",
+   "price": 0,
+   "pitch": 1.0,
+   "flight": {
+    "spread": 1,
+    "lift": 0,
+    "knee": 0,
+    "flutter": 1,
+    "legSpread": 1
+   },
+   "impact": {
+    "curl": 1,
+    "twist": 1,
+    "tumble": 1
+   },
+   "landing": {
+    "flop": 0.5,
+    "kick": 0.5,
+    "roll": 0.1
+   },
+   "face": "sig:1",
+   "nerve": 0.6
+  },
+  {
+   "id": "nine-to-five",
+   "name": "THE 9-TO-5ER",
+   "tagline": "LUNCH IS AT NOON",
+   "quote": "I have a meeting at four. This is not it.",
+   "rarity": "common",
+   "personality": "RUNNING ON COFFEE",
+   "description": "A commuter who took the wrong turn and found the slingshot. Shirt, tie, briefcase, meeting at four. Checks his watch, sighs, does it anyway.",
+   "gender": "male",
+   "gesture": "panic",
+   "voice": "office",
+   "model": "",
+   "price": 4000,
+   "pitch": 1.0,
+   "flight": {
+    "spread": 0.95,
+    "lift": -0.02,
+    "knee": 0.42,
+    "armSwing": 0.24,
+    "legKick": 0.26,
+    "flutter": 0.85,
+    "legSpread": 0.88,
+    "headUp": -0.18
+   },
+   "impact": {
+    "curl": 1.15,
+    "arm": 0.85,
+    "leg": 1.05,
+    "head": 1.1,
+    "twist": 0.9,
+    "tumble": 0.9,
+    "bias": 0.25
+   },
+   "landing": {
+    "flop": 0.55,
+    "kick": 0.45,
+    "roll": 0.2
+   },
+   "face": "sig:1",
+   "nerve": 0.08
+  },
+  {
+   "id": "vacation-disaster",
+   "name": "VACATION DISASTER",
+   "tagline": "BROCHURE SAID \"RELAX\"",
+   "quote": "The brochure said relax. This is close enough.",
+   "rarity": "common",
+   "personality": "HERE FOR A GOOD TIME",
+   "description": "Booked a beach holiday, arrived at a crosswalk. Loud shirt, pink board shorts, sandals, sunglasses and a camera full of photos of the thing about to hit them.",
+   "gender": "male",
+   "gesture": "cheer",
+   "voice": "tourist",
+   "model": "",
+   "price": 7200,
+   "pitch": 1.1,
+   "flight": {
+    "spread": 0.9,
+    "lift": 0.08,
+    "knee": 0.34,
+    "armSwing": 0.16,
+    "flutter": 0.7,
+    "sweep": -0.05,
+    "asymL": -0.1,
+    "asymR": 0.34,
+    "legSpread": 0.82
+   },
+   "impact": {
+    "curl": 0.9,
+    "arm": 1.05,
+    "leg": 0.85,
+    "head": 1.15,
+    "twist": 1.05,
+    "tumble": 0.85,
+    "bias": 0.3
+   },
+   "landing": {
+    "flop": 0.45,
+    "kick": 0.4,
+    "roll": 0.2
+   },
+   "face": "sig:1",
+   "nerve": 0.8
+  },
+  {
+   "id": "castaway",
+   "name": "CASTAWAY",
+   "tagline": "DAY 412 AT SEA",
+   "quote": "Day four hundred and twelve. Still smiling. Ow.",
+   "rarity": "common",
+   "personality": "DELIGHTED TO SEE YOU",
+   "description": "Discharged early and straight into the slingshot. A full plaster body cast from neck to toes, both arms wrapped to the wrists, one arm in a sling and a bandage round his head. Still gives a thumbs-up.",
+   "gender": "male",
+   "gesture": "panic",
+   "voice": "cast",
+   "model": "",
+   "price": 10800,
+   "pitch": 1.0,
+   "flight": {
+    "spread": 1.16,
+    "lift": 0.12,
+    "knee": 0.48,
+    "armSwing": 0.48,
+    "legKick": 0.5,
+    "flutter": 1.28,
+    "spin": 1.38,
+    "asymL": 0.1,
+    "asymR": -0.08,
+    "legSpread": 1.05
+   },
+   "impact": {
+    "curl": 1.3,
+    "arm": 1.4,
+    "leg": 1.25,
+    "head": 1.2,
+    "twist": 1.35,
+    "tumble": 1.2,
+    "bias": 0.6
+   },
+   "landing": {
+    "flop": 1.15,
+    "kick": 1.05,
+    "roll": 0.35,
+    "rattle": true
+   },
+   "face": "sig:1",
+   "nerve": 0.12
+  },
+  {
+   "id": "crash-nurse",
+   "name": "CRASH NURSE",
+   "tagline": "THIS WON'T HURT. PROBABLY.",
+   "quote": "This will not hurt. Probably. Sign here.",
+   "rarity": "uncommon",
+   "personality": "CHEERFUL, ALARMING",
+   "description": "A retro ward nurse with orange hair and a clipboard of things that are about to go wrong. Cheerful. Efficient. Deeply concerning.",
+   "gender": "female",
+   "gesture": "wave",
+   "voice": "nurse",
+   "model": "",
+   "price": 14400,
+   "pitch": 1.1,
+   "flight": {
+    "spread": 0.72,
+    "lift": 0.05,
+    "elbowBend": -0.1,
+    "knee": 0.38,
+    "flutter": 0.55,
+    "legSpread": 0.62,
+    "headUp": 0.22
+   },
+   "impact": {
+    "curl": 0.85,
+    "arm": 0.9,
+    "leg": 0.85,
+    "head": 1.45,
+    "twist": 0.75,
+    "tumble": 0.8
+   },
+   "landing": {
+    "flop": 0.3,
+    "kick": 0.35,
+    "roll": 0
+   },
+   "face": "sig:1",
+   "nerve": 0.75
+  },
+  {
+   "id": "dusty-drifter",
+   "name": "DUSTY DRIFTER",
+   "tagline": "THE LONG WAY DOWN",
+   "quote": "Seen this before. It ended badly. We keep moving.",
+   "rarity": "rare",
+   "personality": "BEEN HERE. SURVIVED IT.",
+   "description": "A hardened survivor who has crossed the country with a green plaid shirt, a worn backpack and one last job. He has seen what happens when the walls come down.",
+   "gender": "male",
+   "gesture": "hips",
+   "voice": "drifter",
+   "model": "",
+   "price": 21600,
+   "pitch": 1.0,
+   "flight": {
+    "spread": 1.14,
+    "lift": 0.08,
+    "knee": 0.18,
+    "armSwing": 0.12,
+    "flutter": 0.85,
+    "sweep": 0.18,
+    "legSpread": 1.12
+   },
+   "impact": {
+    "curl": 0.9,
+    "arm": 0.85,
+    "leg": 0.8,
+    "twist": 1.25,
+    "tumble": 0.95,
+    "bias": 0.45
+   },
+   "landing": {
+    "flop": 0.7,
+    "kick": 0.55,
+    "roll": 0.5
+   },
+   "face": "sig:1",
+   "nerve": 0.7
+  },
+  {
+   "id": "jack-crash",
+   "name": "JACK CRASH",
+   "tagline": "HAS DONE THIS BEFORE",
+   "quote": "Prepared for everything. Packed nothing.",
+   "rarity": "rare",
+   "personality": "GRITTY, SOMEHOW UNHURT",
+   "description": "A rookie cop with a very bad first day. Tan sheepskin bomber jacket with a cream fleece collar, dark tactical shirt, navy cargo pants and a thigh holster. He is not leaving without the girl.",
+   "gender": "male",
+   "gesture": "flex",
+   "voice": "gritty",
+   "model": "",
+   "price": 21600,
+   "pitch": 1.0,
+   "flight": {
+    "spread": 0.98,
+    "lift": 0.06,
+    "knee": 0.2,
+    "armSwing": 0.1,
+    "flutter": 0.8,
+    "sweep": 0.15,
+    "asymL": 0.22,
+    "asymR": -0.18,
+    "legSpread": 1.22
+   },
+   "impact": {
+    "curl": 0.95,
+    "arm": 1,
+    "leg": 0.95,
+    "twist": 1.1,
+    "tumble": 1.05,
+    "bias": 0.5
+   },
+   "landing": {
+    "flop": 0.6,
+    "kick": 0.6,
+    "roll": 0.65
+   },
+   "face": "sig:1",
+   "nerve": 0.85
+  },
+  {
+   "id": "simone-sparks",
+   "name": "SIMONE SPARKS",
+   "tagline": "FIVE, SIX, SEVEN, EIGHT",
+   "quote": "I finish every eight-count.",
+   "rarity": "rare",
+   "personality": "COMPETITIVE. SPOTLESS. LOUD.",
+   "description": "Professional arena cheer captain at 26 with a powerful athletic build, deep brown skin and a competitive grin. Turquoise cropped performance shell with an ivory and tangerine V wrapping onto the back, bare midriff, pleated turquoise skort over performance shorts, colour-block cuffs, white high-top court sneakers, a high springy ponytail of defined curls with an orange metallic cuff, and an orange right pom and teal left pom. Store line: \"I finish every eight-count.\"",
+   "gender": "female",
+   "gesture": "cheer",
+   "voice": "spark",
+   "model": "",
+   "price": 21600,
+   "pitch": 1.06,
+   "flight": {
+    "spread": 0.84,
+    "lift": 0.07,
+    "knee": 0.22,
+    "armSwing": 0.18,
+    "flutter": 0.44,
+    "sweep": 0.05,
+    "spin": 1,
+    "legSpread": 0.8
+   },
+   "impact": {
+    "curl": 0.88,
+    "arm": 0.88,
+    "leg": 0.84,
+    "head": 0.96,
+    "twist": 0.96,
+    "tumble": 0.9,
+    "bias": 0.15
+   },
+   "landing": {
+    "flop": 0.42,
+    "kick": 0.5,
+    "roll": 0.45
+   },
+   "face": "sig:1",
+   "nerve": 0.85
+  },
+  {
+   "id": "buffalo-belle",
+   "name": "BUFFALO BELLE",
+   "tagline": "ORDER UP. BODIES DOWN.",
+   "quote": "Table nine wanted it extra crispy.",
+   "rarity": "rare",
+   "personality": "TIPS WELL, LANDS BADLY",
+   "description": "Fastest tray in the city. She has never dropped an order, only herself.",
+   "gender": "female",
+   "gesture": "hips",
+   "voice": "spark",
+   "model": "",
+   "price": 22800,
+   "pitch": 1.02,
+   "flight": {
+    "spread": 0.84,
+    "lift": 0.07,
+    "knee": 0.22,
+    "armSwing": 0.18,
+    "flutter": 0.44,
+    "sweep": 0.05,
+    "spin": 1,
+    "legSpread": 0.8
+   },
+   "impact": {
+    "curl": 0.88,
+    "arm": 0.88,
+    "leg": 0.84,
+    "head": 0.96,
+    "twist": 0.96,
+    "tumble": 0.9,
+    "bias": 0.15
+   },
+   "landing": {
+    "flop": 0.42,
+    "kick": 0.5,
+    "roll": 0.45
+   },
+   "face": "sig:1",
+   "nerve": 0.7
+  },
+  {
+   "id": "zina-torque",
+   "name": "ZINA TORQUE",
+   "tagline": "STUNT MECHANIC",
+   "quote": "I fix what breaks. Then I break it again.",
+   "rarity": "rare",
+   "personality": "GREASE-STAINED AND GRINNING",
+   "description": "Nigerian stunt mechanic, 31. Blonde blowout, red racing crop top with checker trim, black denim cut-offs, fingerless gloves and red high-top sneakers. Red headphones hang round her neck, gold hoops swing, and her wrench is never far away.",
+   "gender": "female",
+   "gesture": "hips",
+   "voice": "wrench",
+   "model": "",
+   "price": 21600,
+   "pitch": 1.0,
+   "flight": {
+    "spread": 0.9,
+    "lift": 0.08,
+    "knee": 0.24,
+    "armSwing": 0.22,
+    "flutter": 0.8,
+    "sweep": 0.08,
+    "spin": 0.95,
+    "legSpread": 0.86
+   },
+   "impact": {
+    "curl": 0.95,
+    "arm": 1,
+    "leg": 0.9,
+    "head": 1,
+    "twist": 1.05,
+    "tumble": 1,
+    "bias": 0.22
+   },
+   "landing": {
+    "flop": 0.5,
+    "kick": 0.55,
+    "roll": 0.3
+   },
+   "face": "sig:1",
+   "nerve": 0.9
+  },
+  {
+   "id": "captain-catastrophe",
+   "name": "CAPTAIN CATASTROPHE",
+   "tagline": "ALL HANDS, NO HOPE",
+   "quote": "Rocks ahead? Good. That is where the treasure is.",
+   "rarity": "rare",
+   "personality": "CALM IN A CRISIS HE CAUSED",
+   "description": "A pirate captain who steers straight for the rocks and calls it a shortcut. Tricorn hat, brass-buttoned coat, one good eye and no working map.",
+   "gender": "male",
+   "gesture": "bow",
+   "voice": "pirate",
+   "model": "",
+   "price": 24000,
+   "pitch": 0.85,
+   "flight": {
+    "spread": 1.22,
+    "lift": 0.08,
+    "elbowBend": 0.12,
+    "knee": 0.06,
+    "flutter": 0.6,
+    "sweep": -0.1,
+    "legSpread": 0.86
+   },
+   "impact": {
+    "curl": 0.7,
+    "arm": 0.9,
+    "leg": 0.8,
+    "head": 0.85,
+    "twist": 0.65,
+    "tumble": 0.9,
+    "bias": -0.15
+   },
+   "landing": {
+    "flop": 0.5,
+    "kick": 0.2,
+    "roll": 0,
+    "brace": true
+   },
+   "face": "sig:1",
+   "nerve": 0.7
+  },
+  {
+   "id": "ines-mare",
+   "name": "INÊS MARÉ",
+   "tagline": "CLIFF DIVER",
+   "quote": "The fall is the easy part. Landing is negotiable.",
+   "rarity": "rare",
+   "personality": "SUN-BAKED AND FEARLESS",
+   "description": "Portuguese cliff diver, 29. Long dark ponytail with tortoiseshell sunglasses pushed up on her head, a blue patterned bikini with gold ring accents, tassel earrings and clear heeled sandals. She grins like the drop is already over.",
+   "gender": "female",
+   "gesture": "cheer",
+   "voice": "tide",
+   "model": "",
+   "price": 24000,
+   "pitch": 1.04,
+   "flight": {
+    "spread": 1.04,
+    "lift": 0.1,
+    "knee": 0.14,
+    "armSwing": 0.14,
+    "legKick": 0.3,
+    "flutter": 0.62,
+    "sweep": -0.04,
+    "spin": 1.1,
+    "legSpread": 1
+   },
+   "impact": {
+    "curl": 0.86,
+    "arm": 0.92,
+    "leg": 0.86,
+    "head": 1.05,
+    "twist": 1,
+    "tumble": 0.92,
+    "bias": 0.18
+   },
+   "landing": {
+    "flop": 0.42,
+    "kick": 0.5,
+    "roll": 0.35
+   },
+   "face": "sig:1",
+   "nerve": 0.85
+  },
+  {
+   "id": "viper-vale",
+   "name": "VIPER VALE",
+   "tagline": "ALWAYS HAS AN EXIT",
+   "quote": "Always know your exit. Ideally two.",
+   "rarity": "rare",
+   "personality": "COOL UNTIL IT ISN'T",
+   "description": "A parkour courier who treats rooftops as a suggestion. Teal top, thigh rig, zero patience. Checks every exit before she needs it.",
+   "gender": "female",
+   "gesture": "hips",
+   "voice": "action",
+   "model": "",
+   "price": 24000,
+   "pitch": 1.1,
+   "flight": {
+    "spread": 0.78,
+    "lift": 0.04,
+    "elbowBend": 0.5,
+    "knee": 0.62,
+    "armSwing": 0.14,
+    "flutter": 0.75,
+    "legSpread": 0.68
+   },
+   "impact": {
+    "curl": 1.25,
+    "arm": 1.1,
+    "leg": 1.15,
+    "head": 0.9,
+    "twist": 0.8,
+    "bias": 0
+   },
+   "landing": {
+    "flop": 0.35,
+    "kick": 0.95,
+    "roll": 0.25,
+    "tuck": true
+   },
+   "face": "sig:1",
+   "nerve": 0.65
+  },
+  {
+   "id": "jungle-jinx",
+   "name": "JUNGLE JINX",
+   "tagline": "LOST WITH CONFIDENCE",
+   "quote": "The jungle taught me everything. Except maps.",
+   "rarity": "epic",
+   "personality": "MISCHIEVOUS AT ALL TIMES",
+   "description": "Raised by a very organised jungle. Leaf skirt, lucky beads, and a map she drew herself and cannot read.",
+   "gender": "female",
+   "gesture": "rock",
+   "voice": "jungle",
+   "model": "",
+   "price": 28800,
+   "pitch": 1.15,
+   "flight": {
+    "spread": 1.26,
+    "lift": 0.1,
+    "knee": 0.32,
+    "armSwing": 0.3,
+    "legKick": 0.42,
+    "flutter": 1.15,
+    "spin": 1.32,
+    "legSpread": 0.92
+   },
+   "impact": {
+    "curl": 1.1,
+    "arm": 1.2,
+    "leg": 1.1,
+    "twist": 1.65,
+    "tumble": 1.25,
+    "bias": 0.7
+   },
+   "landing": {
+    "flop": 0.85,
+    "kick": 0.85,
+    "roll": 0.2
+   },
+   "face": "sig:1",
+   "nerve": 0.85
+  },
+  {
+   "id": "emerald-ace",
+   "name": "EMERALD ACE",
+   "tagline": "LEGEND IN HIS OWN LUNCHBREAK",
+   "quote": "My kingdom forgot me. The roof did not.",
+   "rarity": "epic",
+   "personality": "HEROIC. MOSTLY.",
+   "description": "Sworn protector of a kingdom that no longer returns his calls. Green tunic, long green cap, pointed ears, and a sword and shield on his back. He is not leaving without the princess.",
+   "gender": "male",
+   "gesture": "salute",
+   "voice": "fantasy",
+   "model": "",
+   "price": 30000,
+   "pitch": 1.05,
+   "flight": {
+    "spread": 0.94,
+    "lift": 0.14,
+    "knee": -0.16,
+    "flutter": 0.65,
+    "sweep": -0.12,
+    "legSpread": 0.78,
+    "headUp": 0.2
+   },
+   "impact": {
+    "curl": 0.75,
+    "head": 0.8,
+    "twist": 0.6,
+    "tumble": 0.8,
+    "bias": -0.2
+   },
+   "landing": {
+    "flop": 0.45,
+    "kick": 0.35,
+    "roll": 0.1
+   },
+   "face": "sig:1",
+   "nerve": 0.65
+  },
+  {
+   "id": "midnight-mercy",
+   "name": "MIDNIGHT MERCY",
+   "tagline": "DUE AFTER DARK",
+   "quote": "I only work Tuesdays. After midnight. Do not ask.",
+   "rarity": "epic",
+   "personality": "QUIETLY FURIOUS",
+   "description": "A gothic vigilante who only works after midnight, and only on Tuesdays. Black coat, blacker eyeliner, absolutely no explanation.",
+   "gender": "female",
+   "gesture": "bow",
+   "voice": "gothic",
+   "model": "",
+   "price": 31200,
+   "pitch": 0.9,
+   "flight": {
+    "spread": 0.86,
+    "lift": 0.22,
+    "knee": 0.3,
+    "flutter": 0.36,
+    "sweep": -0.14,
+    "spin": 0.8,
+    "asymR": 0.16,
+    "legSpread": 0.54
+   },
+   "impact": {
+    "curl": 0.55,
+    "arm": 0.6,
+    "leg": 0.65,
+    "head": 0.9,
+    "twist": 0.5,
+    "tumble": 0.65,
+    "bias": -0.3
+   },
+   "landing": {
+    "flop": 0.32,
+    "kick": 0.22,
+    "roll": 0.15,
+    "graceful": true
+   },
+   "face": "sig:1",
+   "nerve": 0.8
+  },
+  {
+   "id": "ruby-encore",
+   "name": "RUBY ENCORE",
+   "tagline": "STUNT SINGER",
+   "quote": "Give them a show. Then give them an encore.",
+   "rarity": "epic",
+   "personality": "LOUD, SPARKLY, UNSTOPPABLE",
+   "description": "Irish stunt singer, 33. Copper-auburn waves pinned with silver stars, a purple sequin stage dress with a star-studded belt, one white wrist cuff, star drop earrings and shimmering pink heels. She takes a bow like the encore was never in doubt.",
+   "gender": "female",
+   "gesture": "rock",
+   "voice": "encore",
+   "model": "",
+   "price": 31200,
+   "pitch": 1.06,
+   "flight": {
+    "spread": 0.88,
+    "lift": 0.07,
+    "knee": 0.2,
+    "armSwing": 0.2,
+    "flutter": 0.7,
+    "sweep": 0.06,
+    "spin": 1.08,
+    "legSpread": 0.82
+   },
+   "impact": {
+    "curl": 0.9,
+    "arm": 0.95,
+    "leg": 0.86,
+    "head": 1.02,
+    "twist": 1.1,
+    "tumble": 0.98,
+    "bias": 0.2
+   },
+   "landing": {
+    "flop": 0.42,
+    "kick": 0.48,
+    "roll": 0.4
+   },
+   "face": "sig:1",
+   "nerve": 0.9
+  },
+  {
+   "id": "riot-rex",
+   "name": "RIOT REX",
+   "tagline": "LOUDER THAN THE CRASH",
+   "quote": "They banned me from a library. I was only browsing.",
+   "rarity": "epic",
+   "personality": "NO INSIDE VOICE",
+   "description": "Banned from four venues, two buses and one library. Spiked mohawk, patched vest, more metal in his face than in his bike.",
+   "gender": "male",
+   "gesture": "rock",
+   "voice": "punk",
+   "model": "",
+   "price": 32400,
+   "pitch": 0.95,
+   "flight": {
+    "spread": 1.14,
+    "lift": -0.1,
+    "elbowBend": 0.38,
+    "knee": 0.1,
+    "flutter": 0.5,
+    "sweep": 0.3,
+    "legSpread": 1.32
+   },
+   "impact": {
+    "curl": 0.65,
+    "arm": 0.8,
+    "leg": 0.75,
+    "head": 0.65,
+    "twist": 0.7,
+    "tumble": 1.5,
+    "bias": 0.2
+   },
+   "landing": {
+    "flop": 0.8,
+    "kick": 0.25,
+    "roll": 0
+   },
+   "face": "sig:1",
+   "nerve": 0.95
+  },
+  {
+   "id": "throttle",
+   "name": "THROTTLE",
+   "tagline": "HELMET ON, FILTERS OFF",
+   "quote": "I never got off the bike. Problem solved.",
+   "rarity": "epic",
+   "personality": "TALKS VIA ENGINE NOISES",
+   "description": "A courier who never dismounted and now cannot. Orange racing suit, white stripes, race patches, full-face helmet, no visible face, extremely visible opinions.",
+   "gender": "male",
+   "gesture": "flex",
+   "voice": "racing",
+   "model": "",
+   "price": 33600,
+   "pitch": 0.9,
+   "flight": {
+    "spread": 0.7,
+    "lift": -0.04,
+    "elbowBend": 0.15,
+    "knee": -0.12,
+    "flutter": 0.55,
+    "sweep": 0.34,
+    "legSpread": 0.55
+   },
+   "impact": {
+    "curl": 1,
+    "arm": 0.8,
+    "leg": 1,
+    "head": 0.7,
+    "twist": 1.25,
+    "tumble": 1.3,
+    "bias": 0.35
+   },
+   "landing": {
+    "flop": 0.3,
+    "kick": 0.7,
+    "roll": 0.75,
+    "tuck": true
+   },
+   "face": "sig:1",
+   "nerve": 0.8
+  },
+  {
+   "id": "vesper-hex",
+   "name": "VESPER HEX",
+   "tagline": "NOW WATCH ME DISAPPEAR. EVENTUALLY.",
+   "quote": "Now watch me disappear. Eventually.",
+   "rarity": "epic",
+   "personality": "POISED. MOSTLY.",
+   "description": "Goth stage illusionist, 28, and the owner of every stage she stands on. Satin violet sweetheart corset crop top with silver piping, black high-waisted shorts, one asymmetric purple hip drape, opaque dark tights and tall glossy lace-up platform boots. Her showstopper is one violet card that vanishes, reappears on her forehead, and gets peeled off with a slow blink.",
+   "gender": "female",
+   "gesture": "bow",
+   "voice": "hex",
+   "model": "",
+   "price": 33600,
+   "pitch": 0.94,
+   "flight": {
+    "spread": 0.84,
+    "lift": 0.06,
+    "knee": 0.18,
+    "armSwing": 0.16,
+    "flutter": 0.68,
+    "sweep": 0.04,
+    "spin": 1.05,
+    "legSpread": 0.8
+   },
+   "impact": {
+    "curl": 0.9,
+    "arm": 0.9,
+    "leg": 0.85,
+    "head": 1,
+    "twist": 1,
+    "tumble": 0.95,
+    "bias": 0.2
+   },
+   "landing": {
+    "flop": 0.4,
+    "kick": 0.5,
+    "roll": 0.4
+   },
+   "face": "sig:1",
+   "nerve": 0.6
+  },
+  {
+   "id": "silent-mimi",
+   "name": "SILENT MIMI",
+   "tagline": "LOUDEST SILENCE IN TOWN",
+   "quote": "...",
+   "rarity": "epic",
+   "personality": "SAYS NOTHING. MEANS IT.",
+   "description": "A street mime who finally found an invisible wall that hits back. She has not made a sound since. The landing does it for her.",
+   "gender": "female",
+   "gesture": "wall",
+   "voice": "mime",
+   "model": "",
+   "price": 34800,
+   "pitch": 1.12,
+   "flight": {
+    "spread": 0.84,
+    "lift": 0.06,
+    "knee": 0.18,
+    "armSwing": 0.16,
+    "flutter": 0.6,
+    "sweep": 0.04,
+    "spin": 1.05,
+    "legSpread": 0.8
+   },
+   "impact": {
+    "curl": 0.9,
+    "arm": 0.9,
+    "leg": 0.85,
+    "head": 1,
+    "twist": 1,
+    "tumble": 0.95,
+    "bias": 0.2
+   },
+   "landing": {
+    "flop": 0.4,
+    "kick": 0.5,
+    "roll": 0.4,
+    "graceful": true
+   },
+   "face": "sig:1",
+   "nerve": 0.4
+  },
+  {
+   "id": "bonehead",
+   "name": "BONEHEAD",
+   "tagline": "NO ORGANS, NO FEAR",
+   "quote": "No organs, no fear. Sorry about your window.",
+   "rarity": "epic",
+   "personality": "SURPRISINGLY POLITE",
+   "description": "A full skeleton in a hurry, with one yellowed arm bone, a gold tooth and a bow tie nobody asked for. Rattles when nervous, which is always.",
+   "gender": "male",
+   "gesture": "bow",
+   "voice": "bone",
+   "model": "",
+   "price": 36000,
+   "pitch": 1.1,
+   "flight": {
+    "spread": 1.06,
+    "lift": 0.02,
+    "knee": 0.24,
+    "armSwing": 0.36,
+    "legKick": 0.4,
+    "flutter": 1.2,
+    "spin": 1.2,
+    "asymL": 0.1,
+    "asymR": -0.1,
+    "legSpread": 1.1
+   },
+   "impact": {
+    "curl": 1.45,
+    "arm": 1.5,
+    "leg": 1.4,
+    "head": 1.55,
+    "twist": 1.2,
+    "tumble": 1,
+    "bias": 0.35
+   },
+   "landing": {
+    "flop": 1.25,
+    "kick": 1.1,
+    "roll": 0.3,
+    "rattle": true
+   },
+   "face": "sig:1",
+   "nerve": 0.6
+  },
+  {
+   "id": "marisol-vega",
+   "name": "MARISOL VEGA",
+   "tagline": "MY GOOD SIDE? ALL OF THEM.",
+   "quote": "My good side? All of them.",
+   "rarity": "legendary",
+   "personality": "RED CARPET READY",
+   "description": "Latina commercial stunt driver, 29, and she always knows where the camera is. Glossy cherry halter crop top, high-rise racing shorts with one checker hip panel, red strappy heels and gold-framed shades on her crown. Two heel taps, a wink, and a second take where the glasses slip crooked.",
+   "gender": "female",
+   "gesture": "hips",
+   "voice": "glamour",
+   "model": "",
+   "price": 48000,
+   "pitch": 1.04,
+   "flight": {
+    "spread": 0.92,
+    "lift": 0.1,
+    "knee": 0.12,
+    "armSwing": 0.2,
+    "flutter": 0.72,
+    "sweep": 0.06,
+    "spin": 0.9,
+    "legSpread": 0.86
+   },
+   "impact": {
+    "curl": 0.85,
+    "arm": 0.95,
+    "leg": 0.82,
+    "head": 1.1,
+    "twist": 1.05,
+    "tumble": 0.9,
+    "bias": 0.25
+   },
+   "landing": {
+    "flop": 0.5,
+    "kick": 0.45,
+    "roll": 0.25
+   },
+   "face": "sig:1",
+   "nerve": 0.6
+  },
+  {
+   "id": "chrome-reaper",
+   "name": "CHROME REAPER",
+   "tagline": "STILL UNDER WARRANTY",
+   "quote": "I was built to lift crates. Now I lift the whole street.",
+   "rarity": "legendary",
+   "personality": "ZERO WARMTH, MAXIMUM TORQUE",
+   "description": "An industrial loader that kept walking after the factory closed. The plating is worn, the frame is exposed and the eyes have been on since 1998. It has one setting: through.",
+   "gender": "male",
+   "gesture": "robot",
+   "voice": "reaper",
+   "model": "",
+   "price": 54000,
+   "pitch": 1.0,
+   "flight": {
+    "spread": 0.68,
+    "lift": -0.08,
+    "elbowBend": -0.32,
+    "knee": -0.22,
+    "armSwing": 0,
+    "legKick": 0,
+    "flutter": 0.22,
+    "sweep": 0.12
+   },
+   "impact": {
+    "curl": 0.45,
+    "arm": 0.55,
+    "leg": 0.55,
+    "head": 0.7,
+    "twist": 0.3,
+    "tumble": 1.35,
+    "bias": 0
+   },
+   "landing": {
+    "flop": 0.15,
+    "kick": 0.1,
+    "roll": 0,
+    "stiff": true
+   },
+   "face": "sig:1",
+   "nerve": 1.0
+  }
+ ]
+}
