@@ -17,7 +17,7 @@ namespace Ouch
         // where the camera may stand when an arm or a leg is in front of the face (degrees: up or down, to the side; share of the distance)
         static readonly Vector3[] views =
         {
-            new Vector3(0f, 0f, 1f), new Vector3(0f, 22f, 1f), new Vector3(0f, -22f, 1f), new Vector3(-18f, 0f, 1f), new Vector3(15f, 0f, 1f), new Vector3(-16f, 28f, 1f), new Vector3(-16f, -28f, 1f), new Vector3(0f, 44f, 1f), new Vector3(0f, -44f, 1f), new Vector3(-30f, 0f, 1f),
+            new Vector3(-6f, 0f, 1f), new Vector3(-4f, 22f, 1f), new Vector3(-4f, -22f, 1f), new Vector3(-18f, 0f, 1f), new Vector3(15f, 0f, 1f), new Vector3(-16f, 28f, 1f), new Vector3(-16f, -28f, 1f), new Vector3(0f, 44f, 1f), new Vector3(0f, -44f, 1f), new Vector3(-30f, 0f, 1f),
             new Vector3(0f, 0f, 0.62f), new Vector3(0f, 24f, 0.62f), new Vector3(0f, -24f, 0.62f), new Vector3(-18f, 0f, 0.62f), new Vector3(15f, 0f, 0.62f), new Vector3(-10f, 46f, 0.62f), new Vector3(-10f, -46f, 0.62f)
         };
         OuchGame g; Camera cam; RenderTexture film; RectTransform box; Image line, dot; bool onPage; int view; float show, hit, placeY, reach = 1f; Quaternion turn = Quaternion.identity, aside = Quaternion.identity; Actor last;

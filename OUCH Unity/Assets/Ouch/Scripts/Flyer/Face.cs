@@ -38,6 +38,7 @@ namespace Ouch
         {
             var m = skin.sharedMaterial; if (m == null) return; if (m != marked) { marked = m; m.SetVector(IdEyeL, markL); m.SetVector(IdEyeR, markR); sentLines = sentMarks = new Vector4(-1f, 0f, 0f, 0f); }
             var l = new Vector4(Deep(Mathf.Max(now[Up], (now[UpL] + now[UpR]) * 0.5f) + now[Sad] * 0.55f), Deep(now[Angry] + now[Sneer] * 0.7f + hurt * 0.4f), Deep(now[Squint] * 0.7f + now[Grin] * 0.45f + now[Smile] * 0.3f + now[Grit] * 0.4f), Deep(now[Sneer] + now[Grit] * 0.4f));
+            if (info != null && info.Female) l = new Vector4(l.x * 0.18f, l.y * 0.40f, l.z * 0.22f, l.w * 0.45f); // smooth foreheads: the brows say it already
             var k = new Vector4(Mathf.Clamp01(bruise), blackEye, Mathf.Clamp01(scrape), Mathf.Clamp01(flush));
             if ((l - sentLines).sqrMagnitude > 0.0002f) { sentLines = l; m.SetVector(IdLines, l); } if ((k - sentMarks).sqrMagnitude > 0.0002f) { sentMarks = k; m.SetVector(IdMarks, k); }
         }

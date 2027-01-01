@@ -262,7 +262,7 @@ namespace Ouch
         /// <summary>Where the middle of the free part of the screen is, in shares of its height from the centre (right, up), and how many metres the screen has to show for a head to fill it.</summary>
         float Frame(float head, out Vector2 off)
         {
-            float w = Ui.Width, h = Ui.Height, sw = Screen.width / Ui.Unit, sh = Screen.height / Ui.Unit, x0 = Ui.Safe.anchorMin.x * sw, y0 = (1f - Ui.Safe.anchorMax.y) * sh; bool tall = Ui.Tall; float bw = tall ? 0f : w * 0.46f, top = 60f, bottom = tall ? h - 262f : h, rw = w - bw - (tall ? 0f : 96f), rh = bottom - top; off = new Vector2((x0 + (w - bw) * 0.5f - sw * 0.5f) / sh, (sh * 0.5f - y0 - (top + bottom) * 0.5f) / sh); return sh * Mathf.Max(head * 1.16f / rh, head * 0.98f / (rw * 0.9f));
+            float w = Ui.Width, h = Ui.Height, sw = Screen.width / Ui.Unit, sh = Screen.height / Ui.Unit, x0 = Ui.Safe.anchorMin.x * sw, y0 = (1f - Ui.Safe.anchorMax.y) * sh; bool tall = Ui.Tall; float bw = tall ? 0f : w * 0.46f, top = 60f, bottom = (tall ? h - 262f : h) - 36f /* the caption under the chin */, rw = w - bw - (tall ? 0f : 96f), rh = bottom - top; off = new Vector2((x0 + (w - bw) * 0.5f - sw * 0.5f) / sh, (sh * 0.5f - y0 - (top + bottom) * 0.5f) / sh); return sh * Mathf.Max(head * 1.06f / rh, head * 0.98f / (rw * 0.9f));
         } public void Turn(float dx) { spin = -dx * 0.9f; angle -= dx * 0.012f; }
         void LateUpdate()
         {
@@ -273,7 +273,7 @@ namespace Ouch
             Quaternion face = Quaternion.Euler(0f, 180f + (angle - Mathf.Atan2(Mathf.Lerp(side, cs, k), Mathf.Lerp(dist, cd, k))) * Mathf.Rad2Deg, 0f); Vector3 feet = at + face * new Vector3(stand.x, 0f, stand.z); actor.SetPose(feet + Vector3.up * stand.y, face, pose); float low0 = at.y - actor.SoleY(); if (low0 > 0f || stand.y == actor.Model.Bind[0].y) actor.SetPose(feet + Vector3.up * (stand.y + low0), face, pose);
             actor.Face.Gaze = g.Rig.Cam.transform.position; actor.Face.HasGaze = true; actor.Face.Eager = Zoom; actor.Face.Mood = gestureT > 0f && gestureT < 2.4f ? Mood.Win : Mood.Rest;
             Vector3 head = actor.Bones[Actor.Head].position + Vector3.up * (size * 0.40f); focus = focus == Vector3.zero ? head : M.Ease(focus, head, 6f, dt);
-            Vector3 p0 = at + new Vector3(side, h * 0.62f, -dist), l0 = at + new Vector3(side, low + h * 0.02f, 0f), l1 = focus + new Vector3(cs, cu, 0f), p1 = l1 + new Vector3(0f, 0.02f, -cd); g.Rig.Fixed(Vector3.Lerp(p0, p1, k), Vector3.Lerp(l0, l1, k), Mathf.Lerp(tall ? 50f : 36f, lens, k), 0f);
+            Vector3 p0 = at + new Vector3(side, h * 0.62f, -dist), l0 = at + new Vector3(side, low + h * 0.02f, 0f), l1 = focus + new Vector3(cs, cu, 0f), p1 = l1 + new Vector3(0f, 0.02f + cd * 0.10f, -cd); /* from a little above, the way portraits are taken */ g.Rig.Fixed(Vector3.Lerp(p0, p1, k), Vector3.Lerp(l0, l1, k), Mathf.Lerp(tall ? 50f : 36f, lens, k), 0f);
         }
         public void Close() { g.Rig.Cam.cullingMask = oldMask; Shader.SetGlobalVector("_OuchFog", oldFog); Shader.SetGlobalFloat("_OuchStudio", 0f); PostLook.Studio(false); Destroy(gameObject); }
     }

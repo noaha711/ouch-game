@@ -42,20 +42,20 @@ PUT IT ON AN IPHONE OR IPAD
 The project can be made on a Windows computer too. Then copy the folder Builds/iPhone to a Mac for steps 3 and 4.
 
 
-NEW IN THIS VERSION: FACES THAT ACT, FIGURES THAT SHOW
-- 24 expressions (grin, laugh, wink, kiss, smirk, eye roll, evil grin, shock, scared, crazy and more).
-  Every flyer has favourites that fit the character, and uses them on the title screen, in the
-  gallery, in the air and after the crash.
-- FACE CAM: a small window shows the flyer's face live while you aim and fly. It grins, screams,
-  flinches when something hits, and turns red on a knock. Options > FACE CAM switches it off.
-- The results page shows the face too: out cold first, then awake again with bruises and all.
-- Gallery: the FACE button brings the camera right in front of the face. Tap the flyer for the next
-  expression. BODY goes back to the whole figure.
-- Every flyer has a stance of their own: hands on the hips, a salute, a wave, a hand in the hair.
-- New figures. The women have clear curves: bust, waist, hips and legs, each with her own build.
-  The men have the shoulders, chest, arms or belly that fit them.
-- Faces up close: finer lashes, softer brows, real teeth, better make-up and combed hair.
-- Clothes and skin were cleaned of stray marks.
+NEW IN THIS VERSION: HUMAN FACES
+- All 12 women have new faces: fuller cheeks, round jaws and chins, faces that are no longer too long,
+  noses with a soft round tip, and eyes that do not look sunken any more.
+- Every face has clean skin and make-up, painted in the colours of your pictures. The grey and brown
+  patches and the dark hollows under the cheeks are gone.
+- Bigger irises with clear, softly shaded whites, real curved lashes, and the strong brows of your pictures.
+- Mouths have a natural width, and smiles curve up at the corners. All 24 expressions were fitted again.
+- Silent Mimi has the black diamond under her eye, like in her picture. Midnight Mercy shows her fangs.
+- The men got the clearer eyes too. Their faces are the same as before.
+- The close-up in the gallery and the FACE CAM look from slightly above, the way portraits are taken.
+- Necks stay inside collars, chokers and scarves.
+- Long hair, ponytails and coat tails hang the way they were styled when a flyer stands, and fall with
+  gravity when they tip over. Before, a ponytail could sink into the neck and poke out at the front.
+- All 24 small gallery pictures are new.
 - If you replace an older OUCH Unity folder: delete the old folder first, do not mix the two.
 
 To change it yourself, open Assets/Ouch/Resources/Ouch/Data/stances.json in a text editor:
@@ -65,6 +65,12 @@ To change it yourself, open Assets/Ouch/Resources/Ouch/Data/stances.json in a te
 
 
 FROM THE VERSIONS BEFORE
+- 24 expressions. Every flyer has favourites that fit the character, and uses them on the title screen,
+  in the gallery, in the air and after the crash.
+- FACE CAM: a small window shows the flyer's face live while you aim and fly, and again on the results
+  page. Options > FACE CAM switches it off.
+- Gallery: the FACE button brings the camera in front of the face. Tap the flyer for the next expression.
+- Every flyer has a stance and a figure of their own.
 - 20 flyers were built from the pictures you sent. Noah, Ruby Encore, Zina Torque and Ines Mare had no
   picture of their own, so they were drawn in the same style.
 - Mouths follow the real recording of every shout and scream (Data/lips.txt).

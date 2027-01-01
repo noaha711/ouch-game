@@ -32,4 +32,10 @@ All scripts are C#, in `OUCH Unity/Assets/Ouch/Scripts`.
 
 `Resources` is in `OUCH Unity/Assets/Ouch`. The `.bytes` files are 3D models and levels in the game's own format. `Flyer/FlyerData.cs`, `World/MeshPack.cs` and `Core/Blob.cs` show how they are read.
 
+## What changed last (31 December 2026)
+
+- New, fuller faces for the 12 women: models and skins in `Resources/Ouch/Flyers`, plus new small gallery pictures in `Resources/Ouch/Ui/faces`. All 24 expressions were fitted again. The men got clearer eyes.
+- `Flyer/Actor.cs` (`Jiggle`): hair, ponytails and coat tails keep their styled shape while a flyer stands, and fall with gravity when they tip over.
+- `Flyer/Face.cs`: fewer wrinkles on the women's faces. `Interface/FaceCam.cs` and `Interface/Menus.cs`: the close-ups look from slightly above.
+
 The music is used under Creative Commons Attribution 4.0. The credits are in `Resources/Ouch/Data/credits.txt` and on the game's Credits page.

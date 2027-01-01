@@ -212,7 +212,8 @@ namespace Ouch
             {
                 var b = a.Bones[idx[i]]; Vector3 rest = (a.Model.Tip[idx[i]] - a.Model.Bind[idx[i]]).normalized, root = b.position; Vector3 homeDir = b.parent.rotation * rest, home = root + homeDir * len[i];
                 if (!ready || (tip[i] - home).sqrMagnitude > 4f) { tip[i] = home; vel[i] = Vector3.zero; }
-                vel[i] += ((home - tip[i]) * 90f + Vector3.down * 5f) * dt; vel[i] *= Mathf.Exp(-6.5f * dt); tip[i] += vel[i] * dt;
+                // standing upright the hair hangs the way it was modelled; tilted, it falls towards the ground
+                vel[i] += ((home - tip[i]) * 90f + (Vector3.down + b.parent.rotation * Vector3.up) * (22f * len[i])) * dt; vel[i] *= Mathf.Exp(-6.5f * dt); tip[i] += vel[i] * dt;
                 Vector3 d = tip[i] - root; if (d.sqrMagnitude < 1e-6f) d = homeDir; d = Vector3.RotateTowards(homeDir, d.normalized, 0.95f, 0f); tip[i] = root + d * len[i];
                 for (int pass = 0; pass < 2; pass++)
                 {
