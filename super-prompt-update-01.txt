@@ -1,13 +1,13 @@
-SUPER PROMPT - UPDATE 2: THE NEW NAME
+SUPER PROMPT - UPDATE 3: NEON SIGN, NEW NOAH, REAL HAIR
 
-You program my Unity game. It is now called "Flick Ragdoll Simulator". Before, it was called OUCH!. Claude makes the visual changes, ChatGPT makes 3D models and assets, and you put everything together in one project.
+You program my Unity game, Flick Ragdoll Simulator. Claude makes the visual changes, ChatGPT makes 3D models and assets, and you put everything together in one project.
 
 1. SAVE FIRST
 Commit the game to git, or copy the whole game folder, before you change anything.
 
 2. DOWNLOAD
-Download the update and unzip it into a folder of its own, outside the game folder. Update 1 (the human faces) is in it too.
-curl -L -o update-02.zip https://raw.githubusercontent.com/noaha711/ouch-game/downloads/update-02-new-name.zip
+Download the update and unzip it into a folder of its own, outside the game folder. Updates 1 and 2 are in it too.
+curl -L -o update-03.zip https://raw.githubusercontent.com/noaha711/ouch-game/downloads/update-03-sign-noah-hair.zip
 
 3. PUT IT IN
 The game folder is the one that holds Assets, Packages and ProjectSettings. In the unzipped update folder, run:
@@ -17,21 +17,25 @@ It makes a backup, replaces the old files, and joins the new changes with the ch
 - If it lists files to "join by hand": keep your changes and add mine. The folder "changes" shows exactly what is new.
 - If it says the game is older than the update: download the whole game from https://github.com/noaha711/ouch-game/archive/refs/heads/unity.zip and carry your own changes over.
 
-4. THE NAME EVERYWHERE
-If you added anything of your own that shows the old name OUCH!, change it to Flick Ragdoll Simulator. Keep these as they are:
-- "OUCH" as the name of the kick in the air, and its meter on the screen
-- the folder Assets/Ouch, the scripts, the namespace Ouch, and the app ID com.almeidaproductions.ouch
-Change nothing else in this step.
+4. ONE NEON SIGN
+The title screen now has my own neon sign (Scripts/Interface/NeonSign.cs, pictures Ui/sign.png and Ui/sign_*.png). If you put a sign there yourself, take yours out and keep this one. The pictures Ui/logo.png and Ui/logo_glow.png are gone. If something of yours still uses them, let it use Ui/sign.png.
 
-5. RULES
+5. THE HAIR
+A flyer now has two meshes on the same bones: Actor.Skin and Actor.Hair (Actor.Hair is null for the three flyers without hair).
+- If you wrote code that shows, hides, recolours or copies a flyer, do the same with Actor.Hair.
+- Keep MSAA at 4x in Assets/Ouch/Settings/Ouch Phone.asset and Ouch Computer.asset. The hair gets its soft edges from it.
+Change nothing else about the look of the flyers.
+
+6. RULES
 - C# only, Unity 2022.3 or newer. The game must run on iPhone and iPad.
 - .bytes files are 3D models in the game's own format. Never open, convert or save them.
 - Keep every .meta file. Do not rename or move files.
 
-6. CHECK AND REPORT
+7. CHECK AND REPORT
 - Run the installer once more. It must say "Updated: 0" and "Done".
-- Tell me in simple words what went in, what was joined, and what I should look at in Unity. On the title screen there must be a neon sign that says FLICK RAGDOLL SIMULATOR.
+- If you can open Unity: the Console must show no errors, and nothing may be pink.
+- Tell me in simple words what went in, what was joined, and what I should look at in Unity. On the title screen there must be the neon sign with the crash dummy in the sling, and Noah with black gelled hair, a full beard and round glasses.
 - Delete the zip and the unzipped update folder. Keep the backup.
 
-7. SHARE IT WITH CLAUDE
+8. SHARE IT WITH CLAUDE
 If you can push to my GitHub repository noaha711/ouch-game, save the game folder there in a branch called "freebuff", so that Claude builds on your newest version. Leave out the folders Library, Temp, Logs, obj, Builds and UserSettings. Never push to the branches main, unity or downloads. If you cannot push, skip this and tell me.
