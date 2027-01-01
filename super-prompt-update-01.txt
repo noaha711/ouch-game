@@ -1,0 +1,34 @@
+SUPER PROMPT - UPDATE 1: HUMAN FACES
+
+You program my Unity game. Claude makes the visual changes, ChatGPT makes 3D models and assets, and you put everything together in one project. I give you files as download links.
+
+1. SAVE FIRST
+Commit the game to git, or copy the whole game folder, before you change anything.
+
+2. DOWNLOAD
+The game folder is the one that holds Assets, Packages and ProjectSettings.
+
+If this workspace does not have that folder yet, download the whole game and unzip it. The folder "OUCH Unity" is then the game folder. Update 1 is already in it, so go on with point 4.
+curl -L -o ouch-unity.zip https://github.com/noaha711/ouch-game/archive/refs/heads/unity.zip
+
+If the game is already here, download only the update. Unzip it into a folder of its own, outside the game folder.
+curl -L -o update-01.zip https://raw.githubusercontent.com/noaha711/ouch-game/downloads/update-01-human-faces.zip
+
+3. PUT IT IN
+In the unzipped update folder, run:
+node install.mjs "path to the game folder"
+It makes a backup, replaces the old files, and never overwrites code that you changed.
+- If it lists files to join by hand: keep your changes and add mine. code-changes.patch shows exactly what is new.
+- If it says the game is older than the update: download the whole game instead, and carry your own changes over.
+
+4. RULES
+- Read "START HERE.txt" in the game folder first.
+- Stay with C# and Unity 2022.3 or newer. The game must run on iPhone and iPad.
+- .bytes files are 3D models in the game's own format. Never open, convert or save them.
+- Keep every .meta file. Do not rename or move files.
+- Change nothing else in this step: no clean-up, no rewriting.
+
+5. CHECK AND REPORT
+- Run the installer once more. Apart from files you joined by hand, it must say "Already up to date".
+- Tell me in simple words what went in, what you joined by hand, and what I should look at in Unity. The new faces are in the gallery: tap FACE.
+- Delete the zip and the unzipped update folder. Keep the backup.
