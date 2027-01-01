@@ -28,17 +28,20 @@ All scripts are C#, in `Flick Ragdoll Simulator/Assets/Ouch/Scripts`.
 | Levels, props, people, explosions, water | `World/` |
 | Effects, picture look, sound | `Fx/` |
 | The painted look of the flyers | `Resources/Ouch/Shaders/Flyer.shader` |
+| Hair made of strands: look, wind and soft edges | `Resources/Ouch/Shaders/Hair.shader`, `Resources/Ouch/Fx/strands.png`, `Resources/Ouch/Flyers/<flyer>_hair.bytes` |
+| The neon sign on the title screen | `Interface/NeonSign.cs`, `Resources/Ouch/Ui/sign*.png` |
 | Flyers, missions, challenges, hints, trophies as plain text | `Resources/Ouch/Data/` |
 
 `Resources` is in `Flick Ragdoll Simulator/Assets/Ouch`. The `.bytes` files are 3D models and levels in the game's own format. `Flyer/FlyerData.cs`, `World/MeshPack.cs` and `Core/Blob.cs` show how they are read.
 
-## What changed last (1 January 2027)
+## What changed last (1 January 2027, update 3)
 
-- The new name: neon sign on the title screen (`Resources/Ouch/Ui/logo.png`), app icon (`Settings/App Icon.png`), name of the app, sling plate, park signs, radio, money, credits.
-- `Editor/OuchSetup.cs`: the menu in Unity is called Flick Ragdoll. The iPhone build gets the icon, and "Flick Ragdoll" as the name under it.
-- The folder `Assets/Ouch`, the scripts and the `Ouch` namespace keep their names on purpose, so that updates still fit.
+- The title screen has the game's own neon sign (`Interface/NeonSign.cs`): it lights up letter by letter, flickers, and the dummy swings in the sling.
+- Noah has a new look: gelled 1950s side part with faded sides, full beard, thin gold glasses.
+- All 21 flyers with hair have new hair made of strands. Every flyer has an extra model `<flyer>_hair.bytes`. `FlyerData.cs` reads it, `Actor.cs` puts it on the same bones, `Face.cs` moves the beards with the mouth, `Hair.shader` draws it. The old hair in the flyer's own model is only the filler below it and throws the shadow.
+- The hair gets its soft edges from MSAA (4x in both pipeline files in `Settings`).
 
-Before that: new, fuller faces for the 12 women, clearer eyes for the men, and hair that keeps its styled shape.
+Before that: the new name (update 2), and new, fuller faces for the 12 women (update 1).
 
 The downloads and the prompts for Freebuff are on the [`downloads` branch](https://github.com/noaha711/ouch-game/blob/downloads/README.md).
 

@@ -19,6 +19,8 @@ namespace Ouch
         public bool Limp { get; private set; }
         public bool HasRagdoll { get { return Bodies != null; } }
         public SkinnedMeshRenderer Skin { get; private set; }
+        /// <summary>The combed hair on top, where a flyer has any.</summary>
+        public SkinnedMeshRenderer Hair { get; private set; }
         /// <summary>Only the flyer has a face that moves; the crowd is too far away.</summary>
         public Face Face { get; private set; }
         public readonly Vector3[] Prev = new Vector3[Core];
@@ -35,12 +37,24 @@ namespace Ouch
                 var b = new GameObject(model.Names[i]) { layer = layer }.transform; bool nested = model.Parent[i] >= 0 && mass.Length > i && mass[i] <= 0f || i >= Core;
                 b.SetParent(nested ? a.Bones[model.Parent[i]] : go.transform, false); a.Bones[i] = b; b.localPosition = nested ? model.Bind[i] - model.Bind[model.Parent[i]] : model.Bind[i];
             }
-            var sk = new GameObject("skin") { layer = layer }; sk.transform.SetParent(go.transform, false); a.Skin = sk.AddComponent<SkinnedMeshRenderer>();
-            a.Skin.sharedMesh = model.Mesh; model.Users++; a.Skin.bones = a.Bones; a.Skin.rootBone = a.Bones[Pelvis]; a.Skin.sharedMaterial = model.Mat;
-            a.Skin.localBounds = new Bounds(Vector3.zero, new Vector3(3.2f, 3.4f, 3.2f)); a.Skin.quality = low ? SkinQuality.Bone2 : SkinQuality.Bone4; a.Skin.updateWhenOffscreen = false;
-            a.Skin.lightProbeUsage = LightProbeUsage.Off; a.Skin.reflectionProbeUsage = ReflectionProbeUsage.Off; a.Skin.shadowCastingMode = ShadowCastingMode.On;
+            model.Users++; a.Skin = a.Dress("skin", model.Mesh, model.Mat, low ? SkinQuality.Bone2 : SkinQuality.Bone4);
+            if (model.Hair != null) { a.Hair = a.Dress("hair", model.Hair, model.HairMat, SkinQuality.Bone4); a.Hair.shadowCastingMode = ShadowCastingMode.Off; } // the simple hair below it already throws the shadow
             if (hero) { a.Face = new Face(a); for (int i = Core; i < n; i++) if (!Face.IsEye(model.Names[i])) { a.jiggle = new Jiggle(a); break; } } return a;
         }
+
+        SkinnedMeshRenderer Dress(string label, Mesh mesh, Material mat, SkinQuality quality)
+        {
+            var go = new GameObject(label) { layer = layer }; go.transform.SetParent(transform, false); var r = go.AddComponent<SkinnedMeshRenderer>();
+            r.sharedMesh = mesh; r.bones = Bones; r.rootBone = Bones[Pelvis]; r.sharedMaterial = mat; r.localBounds = new Bounds(Vector3.zero, new Vector3(3.2f, 3.4f, 3.2f)); r.quality = quality; r.updateWhenOffscreen = false;
+            r.lightProbeUsage = LightProbeUsage.Off; r.reflectionProbeUsage = ReflectionProbeUsage.Off; r.shadowCastingMode = ShadowCastingMode.On; return r;
+        }
+        /// <summary>Materials of its own for the gallery and the title, where the lamp is fixed to the camera.</summary>
+        public void Studio()
+        {
+            studio = new Material(Model.Mat); studio.SetFloat("_Studio", 1f); Skin.sharedMaterial = studio; Skin.shadowCastingMode = ShadowCastingMode.Off;
+            if (Hair != null) { studioHair = new Material(Model.HairMat); studioHair.SetFloat("_Studio", 1f); Hair.sharedMaterial = studioHair; }
+        }
+        Material studio, studioHair;
 
         public void OnHit(System.Action<BodyPart, Collision> cb) { onHit = cb; foreach (var p in parts) p.Hit = cb; }
 
@@ -155,7 +169,7 @@ namespace Ouch
             Physics.SyncTransforms();
         }
         /// <summary>Out of sight and out of touch: inside a lift, a tunnel or a cannon.</summary>
-        public void Vanish(bool gone) { Skin.enabled = !gone; if (Bodies != null && gone != vanished) foreach (int i in bodyParts) if (Bodies[i] != null) Bodies[i].detectCollisions = !gone; vanished = gone; } bool vanished; public bool Gone { get { return vanished; } }
+        public void Vanish(bool gone) { Skin.enabled = !gone; if (Hair != null) Hair.enabled = !gone; if (Bodies != null && gone != vanished) foreach (int i in bodyParts) if (Bodies[i] != null) Bodies[i].detectCollisions = !gone; vanished = gone; } bool vanished; public bool Gone { get { return vanished; } }
         public static int[] BodyParts { get { return bodyParts; } }
         public static float PartMass(int i) { return mass[i]; }
 
@@ -168,8 +182,13 @@ namespace Ouch
             rb.AddTorque((w - rb.angularVelocity) * strength, ForceMode.VelocityChange);
         }
 
-        void LateUpdate() { if (jiggle != null) jiggle.Step(Time.deltaTime); if (Face != null) Face.Step(Time.timeScale > 0f ? Time.deltaTime : Time.unscaledDeltaTime); }
-        void OnDestroy() { if (Model != null) Model.Users--; if (Face != null) Face.Close(); }
+        void LateUpdate()
+        {
+            if (jiggle != null) jiggle.Step(Time.deltaTime); if (Face != null) Face.Step(Time.timeScale > 0f ? Time.deltaTime : Time.unscaledDeltaTime);
+            if (Hair != null) { float rush = Limp ? Velocity.magnitude : Face != null ? Face.Rush.magnitude : 0f; wind = Mathf.MoveTowards(wind, Mathf.Clamp01((rush - 2f) / 22f), Time.deltaTime * 3f); Hair.sharedMaterial.SetFloat(IdWind, wind); }
+        }
+        float wind; static readonly int IdWind = Shader.PropertyToID("_Wind");
+        void OnDestroy() { if (Model != null) Model.Users--; if (Face != null) Face.Close(); if (studio != null) Destroy(studio); if (studioHair != null) Destroy(studioHair); }
         public void ResetJiggle() { if (jiggle != null) jiggle.Reset(); }
     }
 

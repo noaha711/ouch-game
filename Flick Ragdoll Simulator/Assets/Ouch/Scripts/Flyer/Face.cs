@@ -18,12 +18,13 @@ namespace Ouch
         public Mood Mood; public float Effort, Grip = -1f; public Vector3 Gaze, Rush; public bool HasGaze;
         /// <summary>How far each hand is closed when nothing else says so (0..1, less than zero: as the moment asks).</summary>
         public float CurlL = -1f, CurlR = -1f;
-        readonly Actor a; readonly SkinnedMeshRenderer skin; readonly int[] at = new int[Count]; readonly float[] goal = new float[Count], now = new float[Count], sent = new float[Count], rest = new float[Count];
+        readonly Actor a; readonly SkinnedMeshRenderer skin, beard; readonly int[] at = new int[Count], atBeard = new int[Count]; readonly float[] goal = new float[Count], now = new float[Count], sent = new float[Count], rest = new float[Count];
         readonly Transform eyeL, eyeR; readonly FlyerInfo info; readonly float nerve; float t, blink = 1.5f, blinkT = 1f, dart, hurt, dizzy, talk, talkLen, talkWide, voiceT, voicePitch, bruise, scrape, flush, lidDown, lidUp, wink, turn, look1, look2, sweat; int mind, blackEye = 1; bool woke, loud; string voice; Vector4 sentLines, sentMarks; Vector2 eye, eyeTo;
 
         public Face(Actor actor)
         {
             a = actor; skin = a.Skin; info = Roster.Get(a.Model.Id); nerve = info != null ? info.nerve : 0.5f; for (int i = 0; i < Count; i++) { at[i] = skin.sharedMesh.GetBlendShapeIndex(names[i]); sent[i] = -1f; }
+            if (a.Hair != null && a.Hair.sharedMesh.blendShapeCount > 0) { beard = a.Hair; for (int i = 0; i < Count; i++) atBeard[i] = beard.sharedMesh.GetBlendShapeIndex(names[i]); } // whiskers go along with the face
             for (int i = Actor.Core; i < a.Bones.Length; i++) { if (a.Model.Names[i] == "EyeL") eyeL = a.Bones[i]; else if (a.Model.Names[i] == "EyeR") eyeR = a.Bones[i]; }
             foreach (string part in (info != null && !string.IsNullOrEmpty(info.face) ? info.face : "sig:1").Split(',')) { var kv = part.Split(':'); int i = System.Array.IndexOf(names, kv[0].Trim()); float v; if (i >= 0 && kv.Length == 2 && float.TryParse(kv[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v)) rest[i] = v; }
             var own = Stances.Get(a.Model.Id); if (own != null) { likes = own.Faces; air = own.Air; smiles = own.smile; } t = Random.value * 10f; all.Add(this);
@@ -172,7 +173,7 @@ namespace Ouch
             Set(BlinkL, lidDown * 0.30f); Set(BlinkR, lidDown * 0.30f); Set(Wide, lidUp * 0.35f);
             if (goal[BlinkL] > 0.3f) goal[Wide] *= 1f - goal[BlinkL];
             float e = 1f - Mathf.Exp(-rate * dt), quick = 1f - Mathf.Exp(-34f * dt);
-            for (int i = 0; i < Count; i++) { if (at[i] < 0) continue; if (i == MidL || i == MidR) { float b = Mathf.Clamp01(now[i - MidL]); now[i] = goal[i] = 4f * b * (1f - b); } else now[i] = woke ? Mathf.Lerp(now[i], goal[i], i <= BlinkR || i == Puff ? quick : e) : goal[i]; if (i == Tongue) now[i] = Mathf.Min(now[i], Mathf.Clamp01((now[Jaw] + now[Scream] - now[Grit] * 0.5f - 0.15f) * 4f)); /* never through closed lips */ float v = Mathf.Round(Mathf.Clamp(now[i], 0f, 1.1f) * 200f) * 0.5f; if (v != sent[i]) { sent[i] = v; skin.SetBlendShapeWeight(at[i], v); } } woke = true; flush = Mathf.Lerp(flush, Mathf.Max(hot, hurt * 0.5f), 1f - Mathf.Exp(-2.2f * dt)); Paint();
+            for (int i = 0; i < Count; i++) { if (at[i] < 0) continue; if (i == MidL || i == MidR) { float b = Mathf.Clamp01(now[i - MidL]); now[i] = goal[i] = 4f * b * (1f - b); } else now[i] = woke ? Mathf.Lerp(now[i], goal[i], i <= BlinkR || i == Puff ? quick : e) : goal[i]; if (i == Tongue) now[i] = Mathf.Min(now[i], Mathf.Clamp01((now[Jaw] + now[Scream] - now[Grit] * 0.5f - 0.15f) * 4f)); /* never through closed lips */ float v = Mathf.Round(Mathf.Clamp(now[i], 0f, 1.1f) * 200f) * 0.5f; if (v != sent[i]) { sent[i] = v; skin.SetBlendShapeWeight(at[i], v); if (beard != null && atBeard[i] >= 0) beard.SetBlendShapeWeight(atBeard[i], v); } } woke = true; flush = Mathf.Lerp(flush, Mathf.Max(hot, hurt * 0.5f), 1f - Mathf.Exp(-2.2f * dt)); Paint();
 
             // eyes: towards what matters, with little darts; round and round after a bad knock
             if (eyeL == null || eyeR == null) return;

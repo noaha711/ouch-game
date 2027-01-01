@@ -45,6 +45,8 @@ namespace Ouch
     public sealed class FlyerModel
     {
         public string Id; public string[] Names; public int[] Parent; public Vector3[] Bind; public Vector3[] Tip; public Mesh Mesh; public BodyShape[] Shapes; public float Height; public Material Mat; public bool IsLow; public int Users;
+        /// <summary>Combed hair: strips of strands on the same bones. Only the flyer wears it, the crowd keeps its simple hair.</summary>
+        public Mesh Hair; public Material HairMat;
         /// <summary>From the floor to the tip of the hat.</summary>
         public float Tall { get { return Mathf.Max(Height, Mesh != null ? Mesh.bounds.max.y : 0f); } }
         static readonly Dictionary<string, FlyerModel> cache = new Dictionary<string, FlyerModel>(); static readonly List<FlyerModel> recent = new List<FlyerModel>(); Texture2D map, relief;
@@ -59,14 +61,14 @@ namespace Ouch
             for (int i = 0; i < nb; i++) { m.Names[i] = d.Str(); m.Parent[i] = d.Int(); m.Bind[i] = d.Vec3(); m.Tip[i] = d.Vec3(); }
             m.Height = d.Float(); int ns = d.Int(); m.Shapes = new BodyShape[ns];
             for (int i = 0; i < ns; i++) { var s = new BodyShape { part = d.Int(), kind = d.Int(), centre = d.Vec3(), size = d.Vec3() }; s.rot = new Quaternion(d.Float(), d.Float(), d.Float(), d.Float()); m.Shapes[i] = s; }
-            m.Mesh = ReadSkin(d, id + (low ? "_low" : ""), m.Bind, low); m.MakeMat(id, low); cache[key] = m; if (!low) { recent.Add(m); Trim(); } return m;
+            m.Mesh = ReadSkin(d, id + (low ? "_low" : ""), m.Bind, low); m.MakeMat(id, low); cache[key] = m; if (!low) { m.ReadHair(); recent.Add(m); Trim(); } return m;
         }
         /// <summary>Full models are big, so only the last few stay in memory.</summary>
         static void Trim()
         {
             for (int i = 0; i < recent.Count - 1 && recent.Count > 4; i++)
             {
-                var m = recent[i]; if (m.Users > 0) continue; recent.RemoveAt(i--); cache.Remove(m.Id); UnityEngine.Object.Destroy(m.Mesh); UnityEngine.Object.Destroy(m.Mat); if (m.map != null) Resources.UnloadAsset(m.map); if (m.relief != null) Resources.UnloadAsset(m.relief);
+                var m = recent[i]; if (m.Users > 0) continue; recent.RemoveAt(i--); cache.Remove(m.Id); UnityEngine.Object.Destroy(m.Mesh); UnityEngine.Object.Destroy(m.Mat); if (m.Hair != null) { UnityEngine.Object.Destroy(m.Hair); UnityEngine.Object.Destroy(m.HairMat); } if (m.map != null) Resources.UnloadAsset(m.map); if (m.relief != null) Resources.UnloadAsset(m.relief);
             }
         }
 
@@ -74,6 +76,23 @@ namespace Ouch
         {
             Mat = new Material(Assets.Shader("Flyer")) { name = "Flyer " + skin }; string file = "Ouch/Flyers/" + skin + (low && skin == Id ? "_low" : ""); map = Resources.Load<Texture2D>(file); if (map == null && low) map = Resources.Load<Texture2D>("Ouch/Flyers/" + Id + "_low"); Mat.SetTexture("_MainTex", map);
             if (low) return; relief = Resources.Load<Texture2D>("Ouch/Flyers/" + Id + "_n"); if (relief != null) { Mat.SetTexture("_NormalTex", relief); Mat.SetFloat("_NormalStrength", 1f); } var s = Surfaces; if (s != null) { Mat.SetTexture("_Surfaces", s); Mat.SetFloat("_Close", 1f); }
+        }
+
+        void ReadHair()
+        {
+            var asset = Resources.Load<TextAsset>("Ouch/Flyers/" + Id + "_hair"); if (asset == null) return; var b = new Blob(asset.bytes); Resources.UnloadAsset(asset); if (!b.Magic("OUCHHAIR")) { Debug.LogError("[OUCH] Damaged hair file " + Id); return; }
+            Vector4 shine = new Vector4(b.Float(), b.Float(), b.Float(), b.Float()), body = new Vector4(b.Float(), b.Float(), b.Float(), b.Float()); int nv = b.Int(); Vector3 lo = b.Vec3(), hi = b.Vec3(), size = (hi - lo) / 65535f;
+            ushort[] p = b.UShorts(nv * 3); byte[] n = b.Bytes(nv * 3), t = b.Bytes(nv * 4); ushort[] u = b.UShorts(nv * 2); byte[] c = b.Bytes(nv * 4), h = b.Bytes(nv * 4), bi = b.Bytes(nv * 4), bw = b.Bytes(nv * 4); int ni = b.Int(); int[] idx;
+            if (nv < 65536) { ushort[] x = b.UShorts(ni); idx = new int[ni]; for (int i = 0; i < ni; i++) idx[i] = x[i]; } else idx = b.Ints(ni);
+            var P = new Vector3[nv]; var N = new Vector3[nv]; var T = new Vector4[nv]; var U = new Vector2[nv]; var W = new BoneWeight[nv]; var C = new List<Vector4>(nv); var H = new List<Vector4>(nv);
+            for (int i = 0; i < nv; i++)
+            {
+                int k = i * 4, a = i * 3; P[i] = new Vector3(lo.x + p[a] * size.x, lo.y + p[a + 1] * size.y, lo.z + p[a + 2] * size.z); N[i] = new Vector3((sbyte)n[a], (sbyte)n[a + 1], (sbyte)n[a + 2]).normalized; T[i] = new Vector4((sbyte)t[k] / 127f, (sbyte)t[k + 1] / 127f, (sbyte)t[k + 2] / 127f, (sbyte)t[k + 3] < 0 ? -1f : 1f); U[i] = new Vector2(u[i * 2] / 65535f, u[i * 2 + 1] / 65535f);
+                float r = c[k] / 255f, g = c[k + 1] / 255f, q = c[k + 2] / 255f; C.Add(new Vector4(r * r, g * g, q * q, c[k + 3] / 255f)); H.Add(new Vector4(h[k] / 255f, h[k + 1] / 255f, h[k + 2] / 255f, h[k + 3] / 127f)); // colours are kept as square roots, eight bits go further that way
+                W[i] = new BoneWeight { boneIndex0 = bi[k], boneIndex1 = bi[k + 1], boneIndex2 = bi[k + 2], boneIndex3 = bi[k + 3], weight0 = bw[k] / 255f, weight1 = bw[k + 1] / 255f, weight2 = bw[k + 2] / 255f, weight3 = bw[k + 3] / 255f };
+            }
+            Hair = new Mesh { name = Id + "_hair" }; if (nv > 65535) Hair.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32; Hair.vertices = P; Hair.normals = N; Hair.tangents = T; Hair.uv = U; Hair.boneWeights = W; Hair.SetUVs(1, C); Hair.SetUVs(2, H); Hair.triangles = idx; ReadShapes(b, Hair, nv); Hair.bindposes = Mesh.bindposes; Hair.RecalculateBounds();
+            HairMat = new Material(Assets.Shader("Hair")) { name = "Hair " + Id }; HairMat.SetTexture("_MainTex", Assets.Tex("Fx/strands")); HairMat.SetVector("_Shine", shine); HairMat.SetVector("_Body", body);
         }
 
         // The close-up tiles: skin, cotton, denim, leather, fleece, knit, rubber, web, gauze, satin, hair, bone. Metres covered by one tile.
@@ -84,6 +103,21 @@ namespace Ouch
             {
                 if (surfaces != null) return surfaces; var sheet = Resources.Load<Texture2D>("Ouch/Fx/surfaces"); if (sheet == null || !sheet.isReadable) return null; int s = sheet.width / 4; surfaces = new Texture2DArray(s, s, tile.Length, TextureFormat.RGBA32, true, true) { name = "OuchSurfaces", wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Trilinear, anisoLevel = 2 };
                 Color32[] all = sheet.GetPixels32(), one = new Color32[s * s]; for (int i = 0; i < tile.Length; i++) { int x = i % 4 * s, y = (2 - i / 4) * s; for (int r = 0; r < s; r++) Array.Copy(all, (y + r) * sheet.width + x, one, r * s, s); surfaces.SetPixels32(one, i); } surfaces.Apply(true, true); return surfaces;
+            }
+        }
+
+        /// <summary>Expressions: how far each point moves, and how its surface turns.</summary>
+        static void ReadShapes(Blob b, Mesh mesh, int nv)
+        {
+            int shapes = b.Int(); if (shapes > 0)
+            {
+                Vector3[] dv = new Vector3[nv], dn = new Vector3[nv];
+                for (int k = 0; k < shapes; k++)
+                {
+                    string label = b.Str(); int c = b.Int(); float s = b.Float() / 32767f; int[] at = b.Ints(c); byte[] d = b.Bytes(c * 6), g = b.Bytes(c * 3); Array.Clear(dv, 0, nv); Array.Clear(dn, 0, nv);
+                    for (int i = 0; i < c; i++) { int q = i * 6; dv[at[i]] = new Vector3(BitConverter.ToInt16(d, q) * s, BitConverter.ToInt16(d, q + 2) * s, BitConverter.ToInt16(d, q + 4) * s); dn[at[i]] = new Vector3((sbyte)g[i * 3] / 63f, (sbyte)g[i * 3 + 1] / 63f, (sbyte)g[i * 3 + 2] / 63f); }
+                    mesh.AddBlendShapeFrame(label, 100f, dv, dn, null);
+                }
             }
         }
 
@@ -100,16 +134,7 @@ namespace Ouch
             int ni = b.Int(); int[] idx = b.Ints(ni);
             var mesh = new Mesh { name = name }; if (nv > 65535) mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
             mesh.vertices = P; mesh.normals = N; mesh.tangents = T; mesh.uv = U; mesh.boneWeights = W; if (!low) { mesh.SetUVs(1, R); mesh.SetUVs(2, Q); } mesh.triangles = idx;
-            int shapes = b.Int(); if (shapes > 0)
-            {
-                Vector3[] dv = new Vector3[nv], dn = new Vector3[nv];
-                for (int k = 0; k < shapes; k++)
-                {
-                    string label = b.Str(); int c = b.Int(); float s = b.Float() / 32767f; int[] at = b.Ints(c); byte[] d = b.Bytes(c * 6), g = b.Bytes(c * 3); Array.Clear(dv, 0, nv); Array.Clear(dn, 0, nv);
-                    for (int i = 0; i < c; i++) { int q = i * 6; dv[at[i]] = new Vector3(BitConverter.ToInt16(d, q) * s, BitConverter.ToInt16(d, q + 2) * s, BitConverter.ToInt16(d, q + 4) * s); dn[at[i]] = new Vector3((sbyte)g[i * 3] / 63f, (sbyte)g[i * 3 + 1] / 63f, (sbyte)g[i * 3 + 2] / 63f); }
-                    mesh.AddBlendShapeFrame(label, 100f, dv, dn, null);
-                }
-            }
+            ReadShapes(b, mesh, nv);
             var poses = new Matrix4x4[bind.Length]; for (int i = 0; i < bind.Length; i++) poses[i] = Matrix4x4.Translate(-bind[i]); mesh.bindposes = poses;
             mesh.RecalculateBounds(); return mesh;
         }

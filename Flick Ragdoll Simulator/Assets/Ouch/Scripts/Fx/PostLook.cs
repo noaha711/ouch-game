@@ -21,6 +21,7 @@ namespace Ouch
         {
 #if OUCH_URP
             var data = cam.GetUniversalAdditionalCameraData(); data.renderPostProcessing = true; data.renderShadows = true; data.antialiasing = AntialiasingMode.None; data.dithering = true; graded = true;
+            var pipe = UniversalRenderPipeline.asset; Shader.SetGlobalFloat("_OuchHard", pipe != null && pipe.msaaSampleCount < 2 ? 1f : 0f); // hair: soft edges need MSAA
             var go = new GameObject("Look"); go.transform.SetParent(cam.transform.parent, false); var v = go.AddComponent<Volume>(); v.isGlobal = true; v.priority = 10f; var p = ScriptableObject.CreateInstance<VolumeProfile>(); v.sharedProfile = p;
             bloom = p.Add<Bloom>(true); bloom.threshold.Override(1.05f); bloom.intensity.Override(0.55f); bloom.scatter.Override(0.62f);
             var tone = p.Add<Tonemapping>(true); tone.mode.Override(TonemappingMode.Neutral);
