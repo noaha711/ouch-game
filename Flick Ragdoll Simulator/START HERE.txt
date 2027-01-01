@@ -1,5 +1,6 @@
-OUCH! - the Unity version
-=========================
+FLICK RAGDOLL SIMULATOR - the Unity version
+===========================================
+(It was called OUCH! before.)
 
 WHAT YOU NEED
 - Unity 2022.3 LTS or any newer version (Unity 6 is fine).
@@ -8,14 +9,15 @@ WHAT YOU NEED
 
 OPEN AND PLAY IT ON THE COMPUTER
 1. Unzip the folder somewhere with 3 GB of free space.
-2. Unity Hub > Projects > Add > Add project from disk > pick the unzipped "OUCH Unity" folder.
+2. Unity Hub > Projects > Add > Add project from disk > pick the unzipped folder
+   "Flick Ragdoll Simulator".
 3. The Hub may say that version 2022.3.62f1 is not installed. Click the version, pick the one you have,
    and accept the upgrade.
 4. The first opening takes 5 to 20 minutes, because Unity prepares every picture, sound and model.
    After that it opens quickly.
 5. The game scene opens by itself. Press Play at the top.
-   If you see an empty scene instead: menu Ouch > Open the game.
-   If something is pink or grey: menu Ouch > Check the project.
+   If you see an empty scene instead: menu Flick Ragdoll > Open the game.
+   If something is pink or grey: menu Flick Ragdoll > Check the project.
 
 To see it the way a phone shows it, open the size list at the top left of the Game window and pick
 an iPhone, or switch the Game window to "Simulator".
@@ -33,7 +35,7 @@ On the phone everything is done with your fingers and the buttons on the screen.
 
 PUT IT ON AN IPHONE OR IPAD
 1. In Unity Hub > Installs > the gear next to your Unity version > Add modules > tick "iOS Build Support".
-2. In Unity: menu Ouch > Make the iPhone and iPad app (Xcode project).
+2. In Unity: menu Flick Ragdoll > Make the iPhone and iPad app (Xcode project).
    The first time takes a while. The result is in the folder Builds/iPhone.
 3. On a Mac, open Builds/iPhone/Unity-iPhone.xcodeproj.
    Click "Unity-iPhone" at the top left, then "Signing & Capabilities", and choose your Apple ID as the team.
@@ -42,7 +44,21 @@ PUT IT ON AN IPHONE OR IPAD
 The project can be made on a Windows computer too. Then copy the folder Builds/iPhone to a Mac for steps 3 and 4.
 
 
-NEW IN THIS VERSION: HUMAN FACES
+NEW IN THIS VERSION: THE NEW NAME
+- The game is called FLICK RAGDOLL SIMULATOR now.
+- A new neon sign hangs on the title screen, in the style of the old one, with a ragdoll flying off.
+- The app has its own icon: Noah, thrown at you out of the burst on his shirt. Under the icon the phone
+  shows "Flick Ragdoll", because the full name would be cut off there.
+- The plate on the sling says FLICK, and the theme park is called FLICK PARK.
+- The radio is FLICK RADIO, and the money is called Flick Bucks.
+- OUCH stays where it is a move or a joke: the OUCH kick in the air, and a few signs in the streets.
+- The folder Assets/Ouch and the scripts keep their names on purpose, so that updates still fit.
+- In the Unity editor your practice scores start from zero again, because Unity stores them under the
+  name of the game. On a phone nothing is lost.
+- If you replace an older copy by hand: delete the old folder first, do not mix the two.
+
+
+THE VERSION BEFORE: HUMAN FACES
 - All 12 women have new faces: fuller cheeks, round jaws and chins, faces that are no longer too long,
   noses with a soft round tip, and eyes that do not look sunken any more.
 - Every face has clean skin and make-up, painted in the colours of your pictures. The grey and brown
@@ -56,7 +72,6 @@ NEW IN THIS VERSION: HUMAN FACES
 - Long hair, ponytails and coat tails hang the way they were styled when a flyer stands, and fall with
   gravity when they tip over. Before, a ponytail could sink into the neck and poke out at the front.
 - All 24 small gallery pictures are new.
-- If you replace an older OUCH Unity folder: delete the old folder first, do not mix the two.
 
 To change it yourself, open Assets/Ouch/Resources/Ouch/Data/stances.json in a text editor:
   "faces" are the flyer's favourite expressions (the first one is used most), "air" the ones in flight.
@@ -64,7 +79,7 @@ To change it yourself, open Assets/Ouch/Resources/Ouch/Data/stances.json in a te
   tongue shock scared nervous gulp crazy side pout proud flirt.
 
 
-FROM THE VERSIONS BEFORE
+FROM EARLIER VERSIONS
 - 24 expressions. Every flyer has favourites that fit the character, and uses them on the title screen,
   in the gallery, in the air and after the crash.
 - FACE CAM: a small window shows the flyer's face live while you aim and fly, and again on the results

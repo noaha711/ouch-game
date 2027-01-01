@@ -1,14 +1,14 @@
-# OUCH! - the Unity version
+# Flick Ragdoll Simulator - the Unity version
 
-This branch holds the Unity version of OUCH!. The web game (Three.js and Rapier) is on the `main` branch. The two are separate: nothing here changes the web game.
+This branch holds the Unity version of Flick Ragdoll Simulator, which was called OUCH! before. The web game (Three.js and Rapier) is on the `main` branch. The two are separate: nothing here changes the web game.
 
 ## Open it
 
-Download this branch as a zip, unzip it, then in Unity Hub choose Add > Add project from disk and pick the folder `OUCH Unity`. It needs Unity 2022.3 or newer. Everything else is in `OUCH Unity/START HERE.txt`.
+Download this branch as a zip, unzip it, then in Unity Hub choose Add > Add project from disk and pick the folder `Flick Ragdoll Simulator`. It needs Unity 2022.3 or newer. Everything else is in `Flick Ragdoll Simulator/START HERE.txt`.
 
 ## Where things are
 
-All scripts are C#, in `OUCH Unity/Assets/Ouch/Scripts`.
+All scripts are C#, in `Flick Ragdoll Simulator/Assets/Ouch/Scripts`.
 
 | What | File |
 | --- | --- |
@@ -30,12 +30,16 @@ All scripts are C#, in `OUCH Unity/Assets/Ouch/Scripts`.
 | The painted look of the flyers | `Resources/Ouch/Shaders/Flyer.shader` |
 | Flyers, missions, challenges, hints, trophies as plain text | `Resources/Ouch/Data/` |
 
-`Resources` is in `OUCH Unity/Assets/Ouch`. The `.bytes` files are 3D models and levels in the game's own format. `Flyer/FlyerData.cs`, `World/MeshPack.cs` and `Core/Blob.cs` show how they are read.
+`Resources` is in `Flick Ragdoll Simulator/Assets/Ouch`. The `.bytes` files are 3D models and levels in the game's own format. `Flyer/FlyerData.cs`, `World/MeshPack.cs` and `Core/Blob.cs` show how they are read.
 
-## What changed last (31 December 2026)
+## What changed last (1 January 2027)
 
-- New, fuller faces for the 12 women: models and skins in `Resources/Ouch/Flyers`, plus new small gallery pictures in `Resources/Ouch/Ui/faces`. All 24 expressions were fitted again. The men got clearer eyes.
-- `Flyer/Actor.cs` (`Jiggle`): hair, ponytails and coat tails keep their styled shape while a flyer stands, and fall with gravity when they tip over.
-- `Flyer/Face.cs`: fewer wrinkles on the women's faces. `Interface/FaceCam.cs` and `Interface/Menus.cs`: the close-ups look from slightly above.
+- The new name: neon sign on the title screen (`Resources/Ouch/Ui/logo.png`), app icon (`Settings/App Icon.png`), name of the app, sling plate, park signs, radio, money, credits.
+- `Editor/OuchSetup.cs`: the menu in Unity is called Flick Ragdoll. The iPhone build gets the icon, and "Flick Ragdoll" as the name under it.
+- The folder `Assets/Ouch`, the scripts and the `Ouch` namespace keep their names on purpose, so that updates still fit.
+
+Before that: new, fuller faces for the 12 women, clearer eyes for the men, and hair that keeps its styled shape.
+
+The downloads and the prompts for Freebuff are on the [`downloads` branch](https://github.com/noaha711/ouch-game/blob/downloads/README.md).
 
 The music is used under Creative Commons Attribution 4.0. The credits are in `Resources/Ouch/Data/credits.txt` and on the game's Credits page.
