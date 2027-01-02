@@ -34,7 +34,13 @@ All scripts are C#, in `Flick Ragdoll Simulator/Assets/Ouch/Scripts`.
 
 `Resources` is in `Flick Ragdoll Simulator/Assets/Ouch`. The `.bytes` files are 3D models and levels in the game's own format. `Flyer/FlyerData.cs`, `World/MeshPack.cs` and `Core/Blob.cs` show how they are read.
 
-## What changed last (2 January 2027, updates 4 and 5)
+## What changed last (2 January 2027, update 6)
+
+- Urban Jungle: the houses at both sides are solid. 92 boxes in `Levels/downtown.json` (`cols`) stand exactly where the fronts and roofs are that you see, and the invisible walls moved behind them (`field` = the limits).
+- At the end of every level the air slows a flyer down softly. The invisible walls give no points and no dust any more, and nobody can hold on to them (`World/LevelWorld.cs`: `IsEdge`, `Cushion`; `Game/HeroRun.cs`).
+- The writing on the news helicopter can be read from both sides.
+
+## Updates 4 and 5
 
 - Noah was made again from head to toe: natural dark hair with a soft parting, a short full beard along a sharp jaw (real short hairs in `noah_hair.bytes` that move with the mouth), round silver glasses, diamond studs, black fleece-lined jacket, shirt with a plaid tie.
 - All flyers have new faces: lively eyes that sit further forward, clear profiles, and a large picture for face and eyes of their own. A point of a flyer model with 32 added to its layer number lies on `<flyer>_face.jpg` (`FlyerData.cs` loads it, `Flyer.shader` draws it).

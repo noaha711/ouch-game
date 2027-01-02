@@ -73,7 +73,7 @@ namespace Ouch
             progress(0.68f); yield return null;
             // solid world
             var solid = new GameObject("Colliders").transform; solid.SetParent(transform, false); int k = 0;
-            foreach (var c in data.cols) { Fixed.Add(AddCollider(solid, c, Layers.World, false)); if ((++k & 1023) == 0) yield return null; }
+            Edges.Clear(); foreach (var c in data.cols) { var made = AddCollider(solid, c, Layers.World, false); Fixed.Add(made); if (c.s[1] > 300f) Edges.Add(new Edge { col = made, c = c }); if ((++k & 1023) == 0) yield return null; } SetEdges();
             Lens = data.lens ?? new float[0];
             var hide = Resources.Load<TextAsset>("Ouch/Levels/" + Id + "_veil"); if (hide != null) { veil = hide.bytes; for (int i = 0; i < 4; i++) veilAt[i] = BitConverter.ToSingle(veil, i * 4); for (int i = 0; i < 3; i++) veilN[i] = BitConverter.ToInt32(veil, 16 + i * 4); Resources.UnloadAsset(hide); }
             progress(0.76f); yield return null;
@@ -124,6 +124,29 @@ namespace Ouch
             Shader.SetGlobalVector("_OuchFog", new Vector4(e.fogN, 1f / Mathf.Max(1f, e.fogF - e.fogN), 0f, 0f)); Shader.SetGlobalVector("_OuchFogCol", M.C(e.fog));
             Shader.SetGlobalFloat("_OuchNight", e.night); Shader.SetGlobalFloat("_OuchExpo", e.expo); Shader.SetGlobalFloat("_OuchBounce", e.night != 0 ? 1.15f : 1.3f); Shader.SetGlobalFloat("_OuchStudio", 0f);
             Shader.SetGlobalTexture("_OuchDetail", Assets.Tex("Fx/detail")); Shader.SetGlobalTexture("_OuchRipple", Assets.Tex("Fx/ripple"));
+        }
+
+        // The level ends at invisible walls, 400 m high. A flyer may not crash into them or hold on to them: the air
+        // in front of them slows him down softly, so that he never seems to hit something that nobody can see.
+        sealed class Edge { public Collider col; public ColData c; public Vector3 at, n, along; public float half; }
+        readonly List<Edge> Edges = new List<Edge>();
+        void SetEdges()
+        {
+            Vector3 mid = Vector3.zero; foreach (var e in Edges) mid += new Vector3(e.c.p[0], 0f, e.c.p[2]) / Edges.Count;
+            foreach (var e in Edges) { Quaternion q = M.Q(e.c.q); bool thinX = e.c.s[0] < e.c.s[2]; e.n = q * (thinX ? Vector3.right : Vector3.forward); e.along = q * (thinX ? Vector3.forward : Vector3.right); e.half = (thinX ? e.c.s[2] : e.c.s[0]) * 0.5f; Vector3 c = new Vector3(e.c.p[0], 0f, e.c.p[2]); if (Vector3.Dot(mid - c, e.n) < 0f) e.n = -e.n; e.at = c + e.n * ((thinX ? e.c.s[0] : e.c.s[2]) * 0.5f); }
+        }
+        /// <summary>Is this one of the invisible walls around the level?</summary>
+        public bool IsEdge(Collider c) { for (int i = 0; i < Edges.Count; i++) if (Edges[i].col == c) return true; return false; }
+        /// <summary>The push (per second) that stops a flyer softly before the end of the level.</summary>
+        public Vector3 Cushion(Vector3 p, Vector3 v)
+        {
+            Vector3 push = Vector3.zero;
+            for (int i = 0; i < Edges.Count; i++)
+            {
+                var e = Edges[i]; Vector3 d = new Vector3(p.x - e.at.x, 0f, p.z - e.at.z); float away = Vector3.Dot(d, e.n), toward = -Vector3.Dot(v, e.n); if (toward <= 0f || away > 14f || away < -1f || Mathf.Abs(Vector3.Dot(d, e.along)) > e.half + 1.5f) continue;
+                float need = toward * toward / (2f * Mathf.Max(away - 0.9f, 0.3f)); if (need > 14f) push += e.n * Mathf.Min(need, 400f);
+            }
+            return push;
         }
 
         public static Collider AddCollider(Transform parent, ColData c, int layer, bool lowFriction)

@@ -44,7 +44,15 @@ PUT IT ON AN IPHONE OR IPAD
 The project can be made on a Windows computer too. Then copy the folder Builds/iPhone to a Mac for steps 3 and 4.
 
 
-NEW IN THIS VERSION (UPDATES 4 AND 5): THE FINAL NOAH, NEW FACES, REAL HAIR, LIVE CAM
+NEW IN THIS VERSION (UPDATE 6): SOLID HOUSES, NO MORE WALLS OF AIR
+- The houses at both sides of URBAN JUNGLE are solid now. You crash into the front you see, land on
+  those roofs and can hang on to them. Before, an invisible wall stood in front of them.
+- At the end of a level the air slows a flyer down softly. He no longer hits something that nobody can
+  see, and can no longer hold on to it for 600 points.
+- The writing on the news helicopter can be read from both sides. It was mirrored.
+
+
+UPDATES 4 AND 5: THE FINAL NOAH, NEW FACES, REAL HAIR, LIVE CAM
 - Noah was made again from head to toe: natural dark hair with a soft parting, a short full beard along
   a sharp jaw, round silver glasses, diamond studs, a black jacket with a fleece lining, a shirt with a
   plaid tie, black trousers and shoes. His beard is made of real short hairs that move with the mouth.

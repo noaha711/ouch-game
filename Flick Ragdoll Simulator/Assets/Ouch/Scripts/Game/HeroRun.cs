@@ -35,6 +35,7 @@ namespace Ouch
             RaycastHit h; Gap = Physics.Raycast(p + Vector3.down * 0.02f, Vector3.down, out h, 3.4f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.distance : 99f; Wet = G.World.Zones.Swim(A, dt, Steer.x * G.Rig.Right + Steer.y * G.Rig.Forward, this);
             Hop(dt); Airborne = Gap > 1.9f && !Wet; groundTime = Airborne ? 0f : groundTime + dt; if (Airborne) { Score.AirTime += dt; Spins += A.Bodies[Actor.Pelvis].angularVelocity.magnitude * dt / 6.2832f; } Score.TopSpeed = Mathf.Max(Score.TopSpeed, speed); Score.MaxHeight = Mathf.Max(Score.MaxHeight, p.y);
             if (Airborne && Steer.sqrMagnitude > 0.003f && M.Flat(v).magnitude < T.steerMaxSpeed) A.Push((G.Rig.Right * (Steer.x * T.steerAccel) + Vector3.up * (Steer.y * T.liftAccel) + G.Rig.Forward * (Mathf.Max(0f, Steer.y) * 1.2f)) * dt);
+            if (Airborne) { Vector3 cushion = G.World.Cushion(p, v); if (cushion.sqrMagnitude > 0f) A.Push(cushion * dt); } // the soft end of the level
             if (Airborne) Air.Step(A, G.Flyer, dt, Steer, G.Rig.Right, T); else { Air.SetTrick(Trick.None); if (!Wet) floor.Step(A, dt, Hurt.Pain, Gap <= 1.85f, FloorVoice); }
             TrickScore(dt); Grip(dt); G.World.Zones.Rides(this, A, dt); if (!G.World.Zones.Busy) G.World.Pieces.Step(this, A, dt); Add(Score.Distance(p), false); Score.Tick(Now);
             while (chain.Count > 0 && chain[0].at <= Now) { var b = chain[0]; chain.RemoveAt(0); Explode(b.prop, b.depth); }
@@ -82,7 +83,7 @@ namespace Ouch
             for (int s = 0; s < 2; s++)
             {
                 if (grip[s] != null) continue; int arm = s == 0 ? Actor.ArmLL : Actor.ArmLR; var hand = A.Bones[s == 0 ? Actor.HandL : Actor.HandR]; int n = Physics.OverlapSphereNonAlloc(hand.position, 0.24f, near, Layers.SolidMask | Layers.PeopleMask, QueryTriggerInteraction.Ignore); Collider best = null; float bd = 9f;
-                for (int i = 0; i < n; i++) { var c = near[i]; if (c is MeshCollider && !((MeshCollider)c).convex) continue; float d = (c.ClosestPoint(hand.position) - hand.position).sqrMagnitude; if (d < bd) { bd = d; best = c; } }
+                for (int i = 0; i < n; i++) { var c = near[i]; if (c is MeshCollider && !((MeshCollider)c).convex) continue; if (G.World.IsEdge(c)) continue; float d = (c.ClosestPoint(hand.position) - hand.position).sqrMagnitude; if (d < bd) { bd = d; best = c; } }
                 if (best == null) continue; var rb = best.attachedRigidbody; var j = A.Bones[arm].gameObject.AddComponent<ConfigurableJoint>(); j.autoConfigureConnectedAnchor = true; j.anchor = A.Bones[arm].InverseTransformPoint(hand.position); if (rb != null) j.connectedBody = rb; j.xMotion = j.yMotion = j.zMotion = ConfigurableJointMotion.Locked; j.breakForce = T.grabForce * 3f; j.enableCollision = true; grip[s] = j;
                 var pr = Prop.Of(best); var npc = Npc.Of(best); if (npc != null) npc.KnockDown(A.Velocity * 0.4f, this); string key = pr != null ? pr.D.id : npc != null ? npc.name : "wall"; if (holding != key) { holding = key; if (Score.Once("g" + key)) { int pts = pr != null && pr.IsCar ? 2500 : 600; Add(pts); Hud.Pop("GOT IT! +" + M.Num(pts), hand.position, M.Hex(0x7dd3ff), 1f); } Sound.Any("impacts/impactPunch_medium_", 2, hand.position, 0.6f, 1.2f, 0.1f, "000", 0); }
             }
@@ -97,7 +98,7 @@ namespace Ouch
         public void OnHit(BodyPart part, Collision c)
         {
             if (G.Phase != Phase.Live || c.contactCount == 0) return; var cp = c.GetContact(0); Vector3 at = cp.point, pv = A.Prev[part.Index]; if (G.Arena != null && G.Arena.Touch(c.collider, pv, at)) { Active(); Sound.Thump(1, at); return; } Prop prop = Prop.Of(c.collider); if (prop != null) { HitProp(prop, part.Index, pv, at, cp.normal); return; }
-            Extra extra = Extras.Of(c.collider); if (extra != null) { extra.Struck(this, part.Index, pv, at); Sound.Thump(1, at); Active(); return; } Npc npc = Npc.Of(c.collider); if (npc != null) { HitNpc(npc, part.Index, pv, at); return; } if (c.collider.gameObject.layer == Layers.Debris) return;
+            Extra extra = Extras.Of(c.collider); if (extra != null) { extra.Struck(this, part.Index, pv, at); Sound.Thump(1, at); Active(); return; } Npc npc = Npc.Of(c.collider); if (npc != null) { HitNpc(npc, part.Index, pv, at); return; } if (c.collider.gameObject.layer == Layers.Debris || G.World.IsEdge(c.collider)) return;
             Vector3 other = c.rigidbody != null ? c.rigidbody.Vel() : Vector3.zero; var mover = c.rigidbody != null ? c.rigidbody.GetComponent<Mover>() : null; if (mover != null) other = mover.Velocity; float closing = -Vector3.Dot(pv - other, cp.normal); if (mover != null && closing > 3f) RideHit(mover, closing, at); Land(part, Mathf.Max(0f, closing), at, cp.normal);
         }
         void RideHit(Mover m, float closing, Vector3 at) { if (Now - rideAt < 1.2f) return; rideAt = Now; Beat("ride", 1500, "RIDE CRASH", at, M.Hex(0xffb02e)); Refund(2, at); if (closing > 17f && m.D.path == "Group") { m.Derail(A.Velocity * 0.12f + Vector3.up * 2f); Hud.Banner("DERAILED!", M.Hex(0xff8a5c)); G.Rig.Shake(0.9f); Sound.Play("breaks/crash_metal_05", at); } }
