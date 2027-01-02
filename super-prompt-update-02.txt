@@ -5,7 +5,7 @@ You program my Unity game, Flick Ragdoll Simulator. Claude makes the visual chan
 ALL FILES
 - Update, part 1 (86 MB): https://raw.githubusercontent.com/noaha711/ouch-game/downloads/update-04-part-1.zip
 - Update, part 2 (26 MB): https://raw.githubusercontent.com/noaha711/ouch-game/downloads/update-04-part-2.zip
-- Whole game, newest version (272 MB, only if step 3 tells you to): https://github.com/noaha711/ouch-game/archive/refs/heads/unity.zip
+- Whole game, newest version (266 MB, only if step 3 tells you to): https://github.com/noaha711/ouch-game/archive/refs/heads/unity.zip
 - Code only, for reading (0.3 MB): https://raw.githubusercontent.com/noaha711/ouch-game/downloads/code-only.zip
 Pictures of how it has to look:
 - Title screen: https://raw.githubusercontent.com/noaha711/ouch-game/downloads/title.jpg

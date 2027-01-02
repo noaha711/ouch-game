@@ -6,7 +6,7 @@ Everything for Freebuff and ChatGPT in one place. Every link downloads right awa
 | --- | --- | --- |
 | [**Update 4, part 1**](https://raw.githubusercontent.com/noaha711/ouch-game/downloads/update-04-part-1.zip) | For the game that is already in Freebuff: the final Noah, new faces, real hair, live cam. Updates 1, 2 and 3 are in it too. Its installer joins the changes with yours. | 86 MB |
 | [**Update 4, part 2**](https://raw.githubusercontent.com/noaha711/ouch-game/downloads/update-04-part-2.zip) | The rest of the flyers. Unzip it into the same folder as part 1. | 26 MB |
-| [**Whole Unity game**](https://github.com/noaha711/ouch-game/archive/refs/heads/unity.zip) | The newest version, complete, for a fresh start. | 272 MB |
+| [**Whole Unity game**](https://github.com/noaha711/ouch-game/archive/refs/heads/unity.zip) | The newest version, complete, for a fresh start. | 266 MB |
 | [**Code only**](https://raw.githubusercontent.com/noaha711/ouch-game/downloads/code-only.zip) | Scripts, shaders and data of the newest version, without models, pictures and sound. Small enough for ChatGPT. For reading only. | 0.3 MB |
 
 ![The title screen with the neon sign and the final Noah](title.jpg)
@@ -23,7 +23,7 @@ You program my Unity game, Flick Ragdoll Simulator. Claude makes the visual chan
 ALL FILES
 - Update, part 1 (86 MB): https://raw.githubusercontent.com/noaha711/ouch-game/downloads/update-04-part-1.zip
 - Update, part 2 (26 MB): https://raw.githubusercontent.com/noaha711/ouch-game/downloads/update-04-part-2.zip
-- Whole game, newest version (272 MB, only if step 3 tells you to): https://github.com/noaha711/ouch-game/archive/refs/heads/unity.zip
+- Whole game, newest version (266 MB, only if step 3 tells you to): https://github.com/noaha711/ouch-game/archive/refs/heads/unity.zip
 - Code only, for reading (0.3 MB): https://raw.githubusercontent.com/noaha711/ouch-game/downloads/code-only.zip
 Pictures of how it has to look:
 - Title screen: https://raw.githubusercontent.com/noaha711/ouch-game/downloads/title.jpg
