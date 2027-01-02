@@ -44,10 +44,10 @@ PUT IT ON AN IPHONE OR IPAD
 The project can be made on a Windows computer too. Then copy the folder Builds/iPhone to a Mac for steps 3 and 4.
 
 
-NEW IN THIS VERSION (UPDATE 4): THE FINAL NOAH, NEW FACES, REAL HAIR, LIVE CAM
-- Noah was made again from head to toe: natural dark hair with a soft parting, light stubble on a sharp
-  jaw, round silver glasses, diamond studs, a black jacket with a fleece lining, a shirt with a plaid tie,
-  black trousers and shoes.
+NEW IN THIS VERSION (UPDATES 4 AND 5): THE FINAL NOAH, NEW FACES, REAL HAIR, LIVE CAM
+- Noah was made again from head to toe: natural dark hair with a soft parting, a short full beard along
+  a sharp jaw, round silver glasses, diamond studs, a black jacket with a fleece lining, a shirt with a
+  plaid tie, black trousers and shoes. His beard is made of real short hairs that move with the mouth.
 - New faces for everybody: big, clear, lively eyes that sit further forward, and stronger noses, lips,
   brows and chins. From the side the men have a clear jaw and the women an elegant line. Face and eyes
   have a large picture of their own now (Flyers/<flyer>_face.jpg).

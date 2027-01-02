@@ -34,9 +34,9 @@ All scripts are C#, in `Flick Ragdoll Simulator/Assets/Ouch/Scripts`.
 
 `Resources` is in `Flick Ragdoll Simulator/Assets/Ouch`. The `.bytes` files are 3D models and levels in the game's own format. `Flyer/FlyerData.cs`, `World/MeshPack.cs` and `Core/Blob.cs` show how they are read.
 
-## What changed last (2 January 2027, update 4)
+## What changed last (2 January 2027, updates 4 and 5)
 
-- Noah was made again from head to toe: natural dark hair with a soft parting, light stubble on a sharp jaw, round silver glasses, diamond studs, black fleece-lined jacket, shirt with a plaid tie.
+- Noah was made again from head to toe: natural dark hair with a soft parting, a short full beard along a sharp jaw (real short hairs in `noah_hair.bytes` that move with the mouth), round silver glasses, diamond studs, black fleece-lined jacket, shirt with a plaid tie.
 - All flyers have new faces: lively eyes that sit further forward, clear profiles, and a large picture for face and eyes of their own. A point of a flyer model with 32 added to its layer number lies on `<flyer>_face.jpg` (`FlyerData.cs` loads it, `Flyer.shader` draws it).
 - The women's hair is made of real strands with a clean parting, in really different styles. The men's hair is combed and natural. Dusty Drifter has brown hair.
 - The face cam is the live cam now (`Interface/FaceCam.cs`): a second camera in front of the flyer's head with a wide lens. It draws the real level behind the face, in every other frame only. Options > LIVE CAM switches it off. `_OuchFill` in `OuchCommon.hlsl` is the little light on it.
