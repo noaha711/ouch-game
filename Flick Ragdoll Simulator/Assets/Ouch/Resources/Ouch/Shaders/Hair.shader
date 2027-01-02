@@ -38,7 +38,9 @@ Shader "Ouch/Hair"
         float Cover(float a, float2 uv)
         {
             float2 x = ddx(uv) * 1024.0, y = ddy(uv) * 1024.0; float lod = max(0.0, 0.5 * log2(max(dot(x, x), dot(y, y)) + 1e-6));
-            a *= 1.0 + lod * 0.28; return saturate((a - 0.42) / max(fwidth(a), 0.08) + 0.5);
+            float hard = saturate((a * (1.0 + lod * 0.28) - 0.42) / max(fwidth(a), 0.08) + 0.5);
+            // The single hairs of a short beard (seventh column) stay single: further away they turn into a thin veil, not into patches.
+            float single = step(abs(uv.x * 8.0 - 6.5), 0.5); return lerp(hard, saturate(a * 1.2), single * saturate(lod * 1.5 - 0.5));
         }
         ENDHLSL
         Pass
@@ -106,6 +108,8 @@ Shader "Ouch/Hair"
                 c += albedo * (bounce + OuchFlash(i.world, n)) * lerp(0.55, 1.0, open);
                 c += OuchSky(reflect(-v, n)) * (albedo + 0.01) * (0.10 * gloss);
                 c += (OuchSky(n) * 0.6 + _OuchSunCol.rgb * 0.10) * rim * (0.34 + 0.2 * _OuchNight) * (0.55 + 0.45 * n.y) * (albedo * 2.2 + 0.03);
+                c *= lerp(0.64, 0.86, _OuchNight); // full sun would bleach it: brown stays brown
+                c += albedo * (_OuchFill * (0.30 + 0.70 * nv) * lerp(0.5, 1.0, open));
                 float grey = dot(c, float3(0.2126729, 0.7151522, 0.0721750)); c = max(grey + (c - grey) * 0.90, 0.0) * lerp(0.80, 1.0, _OuchNight);
                 float peak = max(c.r, max(c.g, c.b)), top = 1.5 * _GradeFit.x;
                 if (_GradeFit.y > 0.5 && peak > top * 0.5) c *= top * (1.0 - 0.5 * exp(1.0 - peak / (top * 0.5))) / peak;

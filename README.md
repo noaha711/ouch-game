@@ -12,7 +12,7 @@ All scripts are C#, in `Flick Ragdoll Simulator/Assets/Ouch/Scripts`.
 
 | What | File |
 | --- | --- |
-| Face cam: the small window that shows the flyer's face live | `Interface/FaceCam.cs` |
+| Live cam: the small window that films the flyer's face from a camera on his head | `Interface/FaceCam.cs` |
 | 24 expressions, blinking, eyes, talking, bruises | `Flyer/Face.cs` |
 | Each flyer's stance, and favourite expressions | `Flyer/Stance.cs`, `Resources/Ouch/Data/stances.json` |
 | Ragdoll: bodies, joints, muscles | `Flyer/Actor.cs` |
@@ -27,21 +27,21 @@ All scripts are C#, in `Flick Ragdoll Simulator/Assets/Ouch/Scripts`.
 | All the numbers: sling, gravity, grab, steering | `Core/Tuning.cs` |
 | Levels, props, people, explosions, water | `World/` |
 | Effects, picture look, sound | `Fx/` |
-| The painted look of the flyers | `Resources/Ouch/Shaders/Flyer.shader` |
+| The painted look of the flyers | `Resources/Ouch/Shaders/Flyer.shader`, `Resources/Ouch/Flyers/<flyer>.jpg` (body) and `<flyer>_face.jpg` (face and eyes) |
 | Hair made of strands: look, wind and soft edges | `Resources/Ouch/Shaders/Hair.shader`, `Resources/Ouch/Fx/strands.png`, `Resources/Ouch/Flyers/<flyer>_hair.bytes` |
 | The neon sign on the title screen | `Interface/NeonSign.cs`, `Resources/Ouch/Ui/sign*.png` |
 | Flyers, missions, challenges, hints, trophies as plain text | `Resources/Ouch/Data/` |
 
 `Resources` is in `Flick Ragdoll Simulator/Assets/Ouch`. The `.bytes` files are 3D models and levels in the game's own format. `Flyer/FlyerData.cs`, `World/MeshPack.cs` and `Core/Blob.cs` show how they are read.
 
-## What changed last (1 January 2027, update 3)
+## What changed last (2 January 2027, update 4)
 
-- The title screen has the game's own neon sign (`Interface/NeonSign.cs`): it lights up letter by letter, flickers, and the dummy swings in the sling.
-- Noah has a new look: gelled 1950s side part with faded sides, full beard, thin gold glasses.
-- All 21 flyers with hair have new hair made of strands. Every flyer has an extra model `<flyer>_hair.bytes`. `FlyerData.cs` reads it, `Actor.cs` puts it on the same bones, `Face.cs` moves the beards with the mouth, `Hair.shader` draws it. The old hair in the flyer's own model is only the filler below it and throws the shadow.
-- The hair gets its soft edges from MSAA (4x in both pipeline files in `Settings`).
+- Noah was made again from head to toe: natural dark hair with a soft parting, light stubble on a sharp jaw, round silver glasses, diamond studs, black fleece-lined jacket, shirt with a plaid tie.
+- All flyers have new faces: lively eyes that sit further forward, clear profiles, and a large picture for face and eyes of their own. A point of a flyer model with 32 added to its layer number lies on `<flyer>_face.jpg` (`FlyerData.cs` loads it, `Flyer.shader` draws it).
+- The women's hair is made of real strands with a clean parting, in really different styles. The men's hair is combed and natural. Dusty Drifter has brown hair.
+- The face cam is the live cam now (`Interface/FaceCam.cs`): a second camera in front of the flyer's head with a wide lens. It draws the real level behind the face, in every other frame only. Options > LIVE CAM switches it off. `_OuchFill` in `OuchCommon.hlsl` is the little light on it.
 
-Before that: the new name (update 2), and new, fuller faces for the 12 women (update 1).
+Before that: the neon sign and hair made of strands (update 3), the new name (update 2), and new, fuller faces for the 12 women (update 1).
 
 The downloads and the prompts for Freebuff are on the [`downloads` branch](https://github.com/noaha711/ouch-game/blob/downloads/README.md).
 

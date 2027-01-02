@@ -20,6 +20,7 @@ float4 _OuchWave;      // wave pool: x0, x1, z0, z1
 float4 _OuchWaveTime;  // x clock, y height
 float _OuchNight, _OuchStudio, _OuchBounce;
 float4 _GradeFit;      // the grade at the end of the frame: 1 / exposure, is it on, 1 / saturation
+float _OuchFill;       // the little lamp on the live cam, only while that camera draws
 
 // Light stored as sqrt(value / 4), so eight bits cover sunlight and moonlight alike.
 float3 OuchUnpack(float3 c) { return c * c * (4.0 * _OuchBounce); }

@@ -49,7 +49,7 @@ namespace Ouch
         public Mesh Hair; public Material HairMat;
         /// <summary>From the floor to the tip of the hat.</summary>
         public float Tall { get { return Mathf.Max(Height, Mesh != null ? Mesh.bounds.max.y : 0f); } }
-        static readonly Dictionary<string, FlyerModel> cache = new Dictionary<string, FlyerModel>(); static readonly List<FlyerModel> recent = new List<FlyerModel>(); Texture2D map, relief;
+        static readonly Dictionary<string, FlyerModel> cache = new Dictionary<string, FlyerModel>(); static readonly List<FlyerModel> recent = new List<FlyerModel>(); Texture2D map, relief, face;
 
         public static FlyerModel Load(string id, string skin = null, bool low = false)
         {
@@ -68,14 +68,16 @@ namespace Ouch
         {
             for (int i = 0; i < recent.Count - 1 && recent.Count > 4; i++)
             {
-                var m = recent[i]; if (m.Users > 0) continue; recent.RemoveAt(i--); cache.Remove(m.Id); UnityEngine.Object.Destroy(m.Mesh); UnityEngine.Object.Destroy(m.Mat); if (m.Hair != null) { UnityEngine.Object.Destroy(m.Hair); UnityEngine.Object.Destroy(m.HairMat); } if (m.map != null) Resources.UnloadAsset(m.map); if (m.relief != null) Resources.UnloadAsset(m.relief);
+                var m = recent[i]; if (m.Users > 0) continue; recent.RemoveAt(i--); cache.Remove(m.Id); UnityEngine.Object.Destroy(m.Mesh); UnityEngine.Object.Destroy(m.Mat); if (m.Hair != null) { UnityEngine.Object.Destroy(m.Hair); UnityEngine.Object.Destroy(m.HairMat); } if (m.map != null) Resources.UnloadAsset(m.map); if (m.relief != null) Resources.UnloadAsset(m.relief); if (m.face != null) Resources.UnloadAsset(m.face);
             }
         }
 
         void MakeMat(string skin, bool low)
         {
             Mat = new Material(Assets.Shader("Flyer")) { name = "Flyer " + skin }; string file = "Ouch/Flyers/" + skin + (low && skin == Id ? "_low" : ""); map = Resources.Load<Texture2D>(file); if (map == null && low) map = Resources.Load<Texture2D>("Ouch/Flyers/" + Id + "_low"); Mat.SetTexture("_MainTex", map);
-            if (low) return; relief = Resources.Load<Texture2D>("Ouch/Flyers/" + Id + "_n"); if (relief != null) { Mat.SetTexture("_NormalTex", relief); Mat.SetFloat("_NormalStrength", 1f); } var s = Surfaces; if (s != null) { Mat.SetTexture("_Surfaces", s); Mat.SetFloat("_Close", 1f); }
+            if (low) return; relief = Resources.Load<Texture2D>("Ouch/Flyers/" + Id + "_n"); if (relief != null) { Mat.SetTexture("_NormalTex", relief); Mat.SetFloat("_NormalStrength", 1f); }
+            face = Resources.Load<Texture2D>("Ouch/Flyers/" + Id + "_face"); if (face != null) Mat.SetTexture("_FaceTex", face); // face and eyes have a large picture of their own
+            var s = Surfaces; if (s != null) { Mat.SetTexture("_Surfaces", s); Mat.SetFloat("_Close", 1f); }
         }
 
         void ReadHair()
@@ -129,7 +131,8 @@ namespace Ouch
             {
                 int k = i * 4, a = i * 3; P[i] = new Vector3(lo.x + p[a] * size.x, lo.y + p[a + 1] * size.y, lo.z + p[a + 2] * size.z); N[i] = new Vector3((sbyte)n[a], (sbyte)n[a + 1], (sbyte)n[a + 2]).normalized; T[i] = new Vector4((sbyte)t[k] / 127f, (sbyte)t[k + 1] / 127f, (sbyte)t[k + 2] / 127f, (sbyte)t[k + 3] < 0 ? -1f : 1f); U[i] = new Vector2(u[i * 2] / 65535f, u[i * 2 + 1] / 65535f);
                 float s = Mathf.Max(1f, bw[k] + bw[k + 1] + bw[k + 2] + bw[k + 3]); W[i] = new BoneWeight { boneIndex0 = bi[k], boneIndex1 = bi[k + 1], boneIndex2 = bi[k + 2], boneIndex3 = bi[k + 3], weight0 = bw[k] / s, weight1 = bw[k + 1] / s, weight2 = bw[k + 2] / s, weight3 = bw[k + 3] / s };
-                if (low) continue; int l = layer[i]; float m = l > 0 ? 1f / tile[(l > 16 ? l - 16 : l) - 1] : 1f; R.Add(new Vector4(P[i].x * m, P[i].y * m, P[i].z * m, l)); Q.Add(new Vector4(N[i].x, N[i].y, N[i].z, ao[i] / 255f));
+                if (low) continue; int l = layer[i] & 31; // +32 = this point lies on the face picture
+                 float m = l > 0 ? 1f / tile[(l > 16 ? l - 16 : l) - 1] : 1f; R.Add(new Vector4(P[i].x * m, P[i].y * m, P[i].z * m, layer[i])); Q.Add(new Vector4(N[i].x, N[i].y, N[i].z, ao[i] / 255f));
             }
             int ni = b.Int(); int[] idx = b.Ints(ni);
             var mesh = new Mesh { name = name }; if (nv > 65535) mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;

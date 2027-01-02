@@ -6,6 +6,7 @@ Shader "Ouch/Flyer"
     {
         _MainTex ("Colour", 2D) = "white" {}
         _NormalTex ("Normal xy, gloss, metal", 2D) = "gray" {}
+        _FaceTex ("Face and eyes", 2D) = "white" {}
         _NormalStrength ("Detail strength", Float) = 0
         _Tint ("Tint", Color) = (1,1,1,1)
         _Studio ("Studio light", Float) = 0
@@ -24,6 +25,7 @@ Shader "Ouch/Flyer"
         #include "OuchCommon.hlsl"
         TEXTURE2D(_MainTex);   SAMPLER(sampler_MainTex);
         TEXTURE2D(_NormalTex); SAMPLER(sampler_NormalTex);
+        TEXTURE2D(_FaceTex);
         TEXTURE2D_ARRAY(_Surfaces); SAMPLER(sampler_Surfaces);
         CBUFFER_START(UnityPerMaterial)
             float4 _MainTex_ST;
@@ -92,25 +94,43 @@ Shader "Ouch/Flyer"
                 albedo = lerp(albedo, float3(0.34, 0.035, 0.03), saturate(cut * (0.55 + 0.6 * grain)) * _Marks.z * 0.9); albedo *= lerp(float3(1.0, 1.0, 1.0), float3(1.05, 0.70, 0.66), Bump(length(s * float2(1.0, 1.6)), 0.17) * _Marks.z * 0.7);
                 return lines;
             }
+            // How much the face shines: eyes most, then lips and the tip of the nose. The face picture is laid out the same for everyone.
+            float FaceGloss(float2 uv, float layer)
+            {
+                float2 lip = (uv - float2(0.3838, 0.3770)) / float2(0.128, 0.047), nose = (uv - float2(0.3838, 0.5319)) / float2(0.060, 0.050);
+                return lerp(0.92, 0.30 + 0.34 * smoothstep(1.0, 0.75, length(lip)) + 0.12 * smoothstep(1.0, 0.2, length(nose)), step(0.5, layer));
+            }
+            // Long hair is a solid with every hair painted on it. It takes the light the way the single strands of Hair.shader do.
+            float Glance(float3 t, float3 h, float power) { float c = dot(t, h), s = sqrt(saturate(1.0 - c * c)); return smoothstep(-1.0, 0.0, c) * pow(s, power); }
+            float3 Combed(float3 n, float3 t, float3 v, float3 l, float3 albedo, float streak, float open, float lit, float low)
+            {
+                float d = saturate((dot(n, l) + 0.55) / 1.55); d = d * d * (3.0 - 2.0 * d) * lit;
+                float3 h = normalize(l + v), c = albedo * lerp(float3(0.38, 0.31, 0.40) * low, float3(1.06, 1.06, 1.06), d);
+                float j = (streak - 0.5) * 0.15, fair = saturate(dot(albedo, float3(0.2126729, 0.7151522, 0.0721750)) * 1.7); // fair hair shines less: its colour stays
+                float face = saturate(dot(n, l) * 1.4 + 0.35) * lit * open * (0.45 + 1.1 * streak * streak) * (1.0 - 0.68 * fair);
+                float a = Glance(normalize(t + n * (0.05 + j)), h, 60.0), b = Glance(normalize(t + n * (j * 1.5 - 0.11)), h, 13.0);
+                return c + (a * 0.9 * (albedo * 1.9 + 0.15) + b * 1.05 * (albedo * 2.9 + 0.012)) * face;
+            }
             float4 Frag(V2F i) : SV_Target
             {
-                float3 albedo = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).rgb * _Tint.rgb;
+                float layer = floor(i.rest.w + 0.5), sheet = step(31.5, layer); layer -= sheet * 32.0; // the face and the eyes have a picture of their own
+                float3 albedo = lerp(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).rgb, SAMPLE_TEXTURE2D(_FaceTex, sampler_MainTex, i.uv).rgb, sheet) * _Tint.rgb;
                 float3 n = normalize(i.normal), along = float3(0.0, 1.0, 0.0); float gloss = 0.3, metal = 0.0, skin = 0.0, hair = 0.0, fuzz = 0.0;
                 float3 v = normalize(_WorldSpaceCameraPos.xyz - i.world); if (dot(n, v) < -0.25) n = -n; // the inside of hair and cloth is lit too
                 if (_NormalStrength > 0.0)
                 {
-                    float4 m = SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, i.uv); float2 xy = (m.xy * 2.0 - 1.0) * (_NormalStrength * 0.6);
+                    float4 m = SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, i.uv); m = lerp(m, float4(0.5, 0.5, FaceGloss(i.uv, layer), 0.0), sheet); float2 xy = (m.xy * 2.0 - 1.0) * (_NormalStrength * 0.6);
                     float3 t = normalize(i.tangent.xyz - n * dot(i.tangent.xyz, n)), b = cross(n, t) * i.tangent.w; along = b;
                     n = normalize(n * sqrt(saturate(1.0 - dot(xy, xy))) + t * xy.x + b * xy.y); gloss = m.z; metal = m.w;
-                    float layer = floor(i.rest.w + 0.5); skin = step(0.5, layer) * step(layer, 1.5); hair = step(10.5, layer) * step(layer, 11.5); fuzz = step(1.5, layer) * step(layer, 3.5) + step(4.5, layer) * step(layer, 6.5) + step(8.5, layer) * step(layer, 9.5);
+                    skin = step(0.5, layer) * step(layer, 1.5); hair = step(10.5, layer) * step(layer, 11.5); fuzz = step(1.5, layer) * step(layer, 3.5) + step(4.5, layer) * step(layer, 6.5) + step(8.5, layer) * step(layer, 9.5);
                     float3 rx = ddx(i.rest.xyz), ry = ddy(i.rest.xyz); float wide = max(dot(rx, rx), dot(ry, ry));
                     if (layer > 16.5) layer -= 16.0;
-                    if (_Close > 0.0 && layer > 0.5 && wide < 0.09 && skin + hair < 0.5) // skin and hair are painted, nothing is laid over them
+                    if (_Close > 0.0 && layer > 0.5 && wide < 0.09 && skin * (1.0 - sheet) + hair < 0.5) // pores on the face picture; other skin and hair are painted
                     {
                         // cloth weave, leather grain, pores: laid on in the rest pose, so they never swim
                         float3 rn = normalize(i.restn.xyz), a = rn * rn; a = a * a * a; a /= a.x + a.y + a.z; float k = layer - 1.0;
                         float4 sx = SAMPLE_TEXTURE2D_ARRAY(_Surfaces, sampler_Surfaces, i.rest.zy, k), sy = SAMPLE_TEXTURE2D_ARRAY(_Surfaces, sampler_Surfaces, i.rest.xz, k), sz = SAMPLE_TEXTURE2D_ARRAY(_Surfaces, sampler_Surfaces, i.rest.xy, k);
-                        float4 s = sx * a.x + sy * a.y + sz * a.z; float fade = _Close * (1.0 - smoothstep(0.02, 0.09, wide)) * 0.38;
+                        float4 s = sx * a.x + sy * a.y + sz * a.z; float fade = _Close * (1.0 - smoothstep(0.02, 0.09, wide)) * lerp(0.38, 0.16, skin);
                         float3 g = float3(0.0, sx.g - 0.5, sx.r - 0.5) * a.x + float3(sy.r - 0.5, 0.0, sy.g - 0.5) * a.y + float3(sz.r - 0.5, sz.g - 0.5, 0.0) * a.z;
                         float3 wx = ddx(i.world), wy = ddy(i.world); float det = dot(rx, cross(ry, rn));
                         float3 w = (wx * dot(g, cross(ry, rn)) + wy * dot(g, cross(rn, rx))) * (det < 0.0 ? -1.0 : 1.0);
@@ -127,6 +147,9 @@ Shader "Ouch/Flyer"
                         n = normalize(n * abs(det) + (a * dx + b * dy) * (gap * 0.007 * (det < 0.0 ? -1.0 : 1.0)));
                     }
                 }
+                float combed = hair * sheet, open = i.restn.w, streak = i.uv.x * 640.0; // long hair: neighbouring hairs catch the light at slightly different places
+                float2 hash = frac(sin(float2(floor(streak), floor(streak) + 1.0) * 12.9898) * 43758.5453); float calm = saturate(fwidth(i.uv.x) * 900.0 - 0.3); streak = lerp(lerp(hash.x, hash.y, smoothstep(0.0, 1.0, frac(streak))), 0.5, calm); // too fine to see: no flicker
+                if (combed > 0.5) albedo *= lerp(float3(0.34, 0.24, 0.26), float3(1.0, 1.0, 1.0), open);
                 float ao = lerp(1.0, i.restn.w, _Close * (1.0 - hair * 0.45)), warm = max(skin, hair * 0.5), nv = saturate(dot(n, v)), rim = (1.0 - nv) * (1.0 - nv) * (1.0 - nv) * ao * ao;
                 float3 deep = ao + (1.0 - ao) * float3(0.30, 0.16, 0.16) * (0.4 + 0.6 * warm); // creases go warm, not black. Hair has its shadows painted in, so it takes less of the lamp's
                 if (_OuchStudio + _Studio > 0.5)
@@ -139,6 +162,14 @@ Shader "Ouch/Flyer"
                     c += rim * saturate(dot(n, normalize(right * -0.80 + up * 0.35 - near * 0.45)) * 0.6 + 0.55) * lerp(albedo * 0.9 + 0.10, albedo * 2.3 + 0.012, hair) * float3(0.78, 0.70, 0.78);
                     c += rim * saturate(dot(n, normalize(right * 0.85 + up * 0.25 - near * 0.45)) * 0.6 + 0.40) * lerp(albedo * 0.8 + 0.05, albedo * 1.8 + 0.012, hair) * float3(0.40, 0.46, 0.55);
                     c += albedo * metal * ao * gloss * gloss * (0.25 + 0.7 * saturate(reflect(-v, n).y));
+                    if (combed > 0.5)
+                    {
+                        float edge = (1.0 - nv) * (1.0 - nv) * (1.0 - nv) * open;
+                        c = Combed(n, along, v, normalize(right * -0.42 + up * 0.62 + near * 0.66), albedo, streak, open, 1.0, 0.95) * float3(1.0, 0.98, 0.96);
+                        c += albedo * lerp(float3(0.06, 0.05, 0.07), float3(0.15, 0.16, 0.21), n.y * 0.5 + 0.5);
+                        c += edge * saturate(dot(n, normalize(right * -0.80 + up * 0.35 - near * 0.45)) * 0.6 + 0.55) * (albedo * 2.6 + 0.02) * float3(0.80, 0.72, 0.78);
+                        c += edge * saturate(dot(n, normalize(right * 0.85 + up * 0.25 - near * 0.45)) * 0.6 + 0.40) * (albedo * 2.0 + 0.02) * float3(0.42, 0.50, 0.62);
+                    }
                     return float4(Undo(c), 1.0);
                 }
                 float shadow = OuchShadow(i.world, 1.0);
@@ -147,6 +178,15 @@ Shader "Ouch/Flyer"
                 c += albedo * (bounce + OuchFlash(i.world, n)); c *= deep;
                 c += OuchSky(reflect(-v, n)) * lerp(float3(0.03, 0.03, 0.03), albedo, metal) * gloss * gloss * ao * lerp(0.4, 1.0, i.light.a);
                 c += (OuchSky(n) * 0.6 + _OuchSunCol.rgb * 0.08) * rim * (0.30 + 0.2 * _OuchNight + 0.15 * fuzz) * (0.55 + 0.45 * n.y) * lerp(albedo * 0.8 + 0.2, albedo * 2.0 + 0.03, hair);
+                if (combed > 0.5)
+                {
+                    float edge = (1.0 - nv) * (1.0 - nv) * (1.0 - nv) * open;
+                    c = Combed(n, along, v, _OuchSunDir.xyz, albedo, streak, open, lerp(0.12, 1.0, shadow), 0.46) * _OuchSunCol.rgb;
+                    c += albedo * (bounce + OuchFlash(i.world, n)) * lerp(0.55, 1.0, open) + OuchSky(reflect(-v, n)) * (albedo + 0.01) * (0.08 * open);
+                    c += (OuchSky(n) * 0.6 + _OuchSunCol.rgb * 0.10) * edge * (0.34 + 0.2 * _OuchNight) * (0.55 + 0.45 * n.y) * (albedo * 2.2 + 0.03);
+                    c *= lerp(0.64, 0.86, _OuchNight); // full sun would bleach it: brown stays brown
+                }
+                c += albedo * (_OuchFill * (0.30 + 0.70 * nv) * lerp(0.5, 1.0, ao));
                 float grey = dot(c, float3(0.2126729, 0.7151522, 0.0721750)); c = max(grey + (c - grey) * 0.90, 0.0) * lerp(0.80, 1.0, _OuchNight); // the grade brings the rest back
                 float peak = max(c.r, max(c.g, c.b)), top = 1.5 * _GradeFit.x; // full sun: skin stays skin and does not bleach
                 if (_GradeFit.y > 0.5 && peak > top * 0.5) c *= top * (1.0 - 0.5 * exp(1.0 - peak / (top * 0.5))) / peak;

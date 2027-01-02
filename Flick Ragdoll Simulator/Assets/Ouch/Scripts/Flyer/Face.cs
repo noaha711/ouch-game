@@ -75,7 +75,7 @@ namespace Ouch
         sealed class Look { public readonly float[] w = new float[Count]; public Vector3 head; public Vector2 eyes; public bool away; public string life = ""; }
         static readonly string[] book =
         {
-            "grin|grin:1,squint:.3,up:.35|-3,0,4||", "smile|smile:1,squint:.35,up:.25,blinkL:.08,blinkR:.08|2,-3,5||", "laugh|grin:1,jaw:.46,squint:1,blinkL:.62,blinkR:.62,up:.6|-10,0,4||laugh", "cheer|grin:1,jaw:.50,up:1,wide:.55|-7,0,-5||laugh",
+            "grin|grin:1,squint:.3,up:.35|-3,0,4||", "smile|smile:1,squint:.35,up:.25,blinkL:.08,blinkR:.08|2,-3,5||", "laugh|grin:1,jaw:.46,squint:1,blinkL:.85,blinkR:.85,up:.6|-10,0,4||laugh", "cheer|grin:1,jaw:.50,up:1,wide:.55|-7,0,-5||laugh",
             "wink|blinkR:1,smile:.55,smirk:.9,upL:1,squint:.35|3,-5,9||", "kiss|kiss:1,blinkL:.42,blinkR:.42,up:.5,upL:.3|5,0,8||", "smolder|squint:.60,angry:.30,upL:.75,smirk:.55,press:.12,blinkL:.20,blinkR:.20|8,7,-5||", "smirk|smirk:1,upL:1,squint:.45,angry:.15|3,6,6||",
             "brow|upL:1,squint:.30,angry:.25,smirk:.7|4,-7,4||", "skeptic|upR:1,squint:.55,frown:.55,press:.45,angry:.2|5,9,-8||", "cold|angry:.45,blinkL:.36,blinkR:.36,frown:.45,press:.25,upR:.4|-9,-9,0||", "roll|up:.55,press:.55,frown:.35,blinkL:.12,blinkR:.12|-5,11,7|0,1|roll",
             "evil|angry:1,grin:1,squint:.6,sneer:.25|11,-6,-6||", "snarl|sneer:1,grit:.95,angry:1,squint:.5|7,0,4||shiver", "tongue|tongue:1,jaw:.40,grin:.45,blinkL:1,upR:.9,squint:.4|0,3,-9||", "shock|wide:1,up:1,ooh:.75,jaw:.55|-8,0,0||",
@@ -181,8 +181,9 @@ namespace Ouch
             else if (speed > 3f) { Vector3 d = Quaternion.Inverse(head) * (going / speed); if (d.z > -0.2f) want = new Vector2(Mathf.Atan2(d.x, Mathf.Max(0.3f, d.z)), Mathf.Atan2(d.y, Mathf.Max(0.3f, d.z))) * Mathf.Rad2Deg; }
             if (away) eyeTo = Vector2.zero; else if ((dart -= dt) <= 0f) { dart = Random.Range(0.35f, 1.9f); eyeTo = Random.value < 0.45f ? Vector2.zero : new Vector2(Random.Range(-11f, 11f), Random.Range(-5f, 5f)) * dartSize; }
             want += eyeTo; want.x = Mathf.Clamp(want.x, -21f, 21f); want.y = Mathf.Clamp(want.y, -12f, 12f); eye = Vector2.Lerp(eye, want, 1f - Mathf.Exp(-22f * dt)); float daze = Mathf.Clamp01(dizzy * 0.7f) * (hurt > 0.5f ? 0f : 1f), r = 15f * daze; Vector2 keep = eye * (1f - daze); lidDown = Mathf.Clamp01(-keep.y / 12f); lidUp = Mathf.Clamp01(keep.y / 12f);
-            Turn(eyeL, keep.x + Mathf.Cos(t * 7.5f) * r, keep.y + Mathf.Sin(t * 7.5f) * r * 0.8f); Turn(eyeR, keep.x - Mathf.Cos(t * 7.5f + 0.9f) * r, keep.y + Mathf.Sin(t * 7.5f + 0.9f) * r * 0.8f);
+            Turn(eyeL, keep.x + Mathf.Cos(t * 7.5f) * r, keep.y + Mathf.Sin(t * 7.5f) * r * 0.8f, now[BlinkL] + now[Squint] * 0.2f); Turn(eyeR, keep.x - Mathf.Cos(t * 7.5f + 0.9f) * r, keep.y + Mathf.Sin(t * 7.5f + 0.9f) * r * 0.8f, now[BlinkR] + now[Squint] * 0.2f);
         }
-        static void Turn(Transform eye, float yaw, float pitch) { eye.localRotation = Quaternion.Euler(-pitch, yaw, 0f); }
+        /// <summary>The eyes stand well forward; while the lids close they give way a little, so that round eyes never show through.</summary>
+        static void Turn(Transform eye, float yaw, float pitch, float shut) { eye.localRotation = Quaternion.Euler(-pitch, yaw, 0f); eye.localScale = Vector3.one * (1f - 0.14f * Mathf.Clamp01(shut * 1.15f)); }
     }
 }

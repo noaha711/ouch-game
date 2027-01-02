@@ -44,25 +44,35 @@ PUT IT ON AN IPHONE OR IPAD
 The project can be made on a Windows computer too. Then copy the folder Builds/iPhone to a Mac for steps 3 and 4.
 
 
-NEW IN THIS VERSION: YOUR NEON SIGN, THE NEW NOAH, REAL HAIR
+NEW IN THIS VERSION (UPDATE 4): THE FINAL NOAH, NEW FACES, REAL HAIR, LIVE CAM
+- Noah was made again from head to toe: natural dark hair with a soft parting, light stubble on a sharp
+  jaw, round silver glasses, diamond studs, a black jacket with a fleece lining, a shirt with a plaid tie,
+  black trousers and shoes.
+- New faces for everybody: big, clear, lively eyes that sit further forward, and stronger noses, lips,
+  brows and chins. From the side the men have a clear jaw and the women an elegant line. Face and eyes
+  have a large picture of their own now (Flyers/<flyer>_face.jpg).
+- The women's hair is made of real strands with a clean parting, and the styles are really different:
+  long and straight, wavy, curly, braided, short, a fringe, a ponytail.
+- The men's hair looks combed and natural. Nobody has wet or plastic hair any more. Riot Rex keeps his
+  mohawk. Dusty Drifter has brown hair, brown brows and a brown beard.
+- The FACE CAM is the LIVE CAM now. It films the flyer like a small action camera on his head: a wide
+  lens, and the real level racing past behind his face. Options > LIVE CAM switches it off.
+- A new app icon and 24 new gallery pictures.
+
+
+UPDATE 3: YOUR NEON SIGN AND HAIR MADE OF STRANDS
 - The title screen has your own neon sign. The letters light up one after another, a tube flickers now
   and then, and the crash dummy swings in the sling. Tap the sign and he gets pulled back.
-- Noah has a new look: black 1950s hair, gelled and combed to his right, with a parting and faded sides,
-  a full beard, thin round gold glasses and a gold stud in his left ear.
-- All 21 flyers with hair have new hair. It is made of thousands of strands now, with loose ends and a
-  shine that moves when the head turns. Long hair falls in locks and waves, swings with the body and
-  flutters in the wind of a flight.
-- The beards of Noah, Dusty Drifter and Captain Catastrophe are made of strands too. They move with the
-  mouth in all 24 expressions.
-- The app icon and the small gallery pictures show the new hair.
-- Cloth colours that had run onto a few necks are gone.
+- All 21 flyers with hair have hair made of thousands of strands, with loose ends and a shine that moves
+  when the head turns. Long hair swings with the body and flutters in the wind of a flight.
+- The beards are made of strands too. They move with the mouth in all 24 expressions.
 - The soft edges of the hair need MSAA. It is switched on in this project (Assets/Ouch/Settings: Ouch
   Phone and Ouch Computer, Anti Aliasing 4x). Without it the hair still works, with harder edges.
 
 
 UPDATE 2: THE NEW NAME
 - The game is called FLICK RAGDOLL SIMULATOR now.
-- The app has its own icon: Noah, thrown at you out of the burst on his shirt. Under the icon the phone
+- The app has its own icon: Noah, thrown at you out of a comic burst. Under the icon the phone
   shows "Flick Ragdoll", because the full name would be cut off there.
 - The plate on the sling says FLICK, and the theme park is called FLICK PARK.
 - The radio is FLICK RADIO, and the money is called Flick Bucks.
@@ -81,8 +91,7 @@ UPDATE 1: HUMAN FACES
 - Bigger irises with clear, softly shaded whites, real curved lashes, and the strong brows of your pictures.
 - Mouths have a natural width, and smiles curve up at the corners. All 24 expressions were fitted again.
 - Silent Mimi has the black diamond under her eye, like in her picture. Midnight Mercy shows her fangs.
-- The men got the clearer eyes too. Their faces are the same as before.
-- The close-up in the gallery and the FACE CAM look from slightly above, the way portraits are taken.
+- The close-up in the gallery looks from slightly above, the way portraits are taken.
 - Necks stay inside collars, chokers and scarves.
 - Long hair, ponytails and coat tails hang the way they were styled when a flyer stands, and fall with
   gravity when they tip over. Before, a ponytail could sink into the neck and poke out at the front.
@@ -97,8 +106,8 @@ To change it yourself, open Assets/Ouch/Resources/Ouch/Data/stances.json in a te
 FROM EARLIER VERSIONS
 - 24 expressions. Every flyer has favourites that fit the character, and uses them on the title screen,
   in the gallery, in the air and after the crash.
-- FACE CAM: a small window shows the flyer's face live while you aim and fly, and again on the results
-  page. Options > FACE CAM switches it off.
+- A small window shows the flyer's face live while you aim and fly, and again on the results page
+  (the LIVE CAM of today).
 - Gallery: the FACE button brings the camera in front of the face. Tap the flyer for the next expression.
 - Every flyer has a stance and a figure of their own.
 - 20 flyers were built from the pictures you sent. Ruby Encore, Zina Torque and Ines Mare had no
@@ -111,7 +120,7 @@ FROM EARLIER VERSIONS
 GOOD TO KNOW
 - Every level, flyer and challenge is open, like the test setting in your web version.
   Options > TEST ACCESS turns the locks and prices back on.
-- Options > BATTERY SAVER helps older phones: a smaller crowd and fewer bits flying around.
+- Options > BATTERY SAVER helps older phones: a smaller crowd, fewer bits flying around and no live cam.
 - Names, prices, stats and voices of the flyers: Assets/Ouch/Resources/Ouch/Data/flyers.json
   Missions, challenges, hints and trophies are in the same folder. They are plain text.
 - How hard the sling throws, gravity, grab time and so on: Assets/Ouch/Scripts/Core/Tuning.cs
