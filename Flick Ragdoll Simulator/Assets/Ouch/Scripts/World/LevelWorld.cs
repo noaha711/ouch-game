@@ -73,7 +73,7 @@ namespace Ouch
             progress(0.68f); yield return null;
             // solid world
             var solid = new GameObject("Colliders").transform; solid.SetParent(transform, false); int k = 0;
-            Edges.Clear(); foreach (var c in data.cols) { var made = AddCollider(solid, c, Layers.World, false); Fixed.Add(made); if (c.s[1] > 300f) Edges.Add(new Edge { col = made, c = c }); if ((++k & 1023) == 0) yield return null; } SetEdges();
+            Edges.Clear(); foreach (var c in Solid(data.cols)) { var made = AddCollider(solid, c, Layers.World, false); Fixed.Add(made); if (c.s[1] > 300f) Edges.Add(new Edge { col = made, c = c }); if ((++k & 1023) == 0) yield return null; } SetEdges();
             Lens = data.lens ?? new float[0];
             var hide = Resources.Load<TextAsset>("Ouch/Levels/" + Id + "_veil"); if (hide != null) { veil = hide.bytes; for (int i = 0; i < 4; i++) veilAt[i] = BitConverter.ToSingle(veil, i * 4); for (int i = 0; i < 3; i++) veilN[i] = BitConverter.ToInt32(veil, 16 + i * 4); Resources.UnloadAsset(hide); }
             progress(0.76f); yield return null;
@@ -124,6 +124,14 @@ namespace Ouch
             Shader.SetGlobalVector("_OuchFog", new Vector4(e.fogN, 1f / Mathf.Max(1f, e.fogF - e.fogN), 0f, 0f)); Shader.SetGlobalVector("_OuchFogCol", M.C(e.fog));
             Shader.SetGlobalFloat("_OuchNight", e.night); Shader.SetGlobalFloat("_OuchExpo", e.expo); Shader.SetGlobalFloat("_OuchBounce", e.night != 0 ? 1.15f : 1.3f); Shader.SetGlobalFloat("_OuchStudio", 0f);
             Shader.SetGlobalTexture("_OuchDetail", Assets.Tex("Fx/detail")); Shader.SetGlobalTexture("_OuchRipple", Assets.Tex("Fx/ripple"));
+        }
+
+        /// <summary>All solid boxes of the level. A file "<level>_fronts" adds the houses along its edge, moves the invisible walls behind them and sets the new limits.</summary>
+        IEnumerable<ColData> Solid(ColData[] own)
+        {
+            var file = Resources.Load<TextAsset>("Ouch/Levels/" + Id + "_fronts"); var more = file != null ? JsonUtility.FromJson<FrontData>(file.text) : null; if (file != null) Resources.UnloadAsset(file);
+            if (more == null || more.cols == null || more.cols.Length == 0) return own;
+            if (more.field != null && more.field.Length == 4) Env.field = more.field; var all = new List<ColData>(own.Length + more.cols.Length); foreach (var c in own) if (c.s[1] <= 300f) all.Add(c); all.AddRange(more.cols); return all;
         }
 
         // The level ends at invisible walls, 400 m high. A flyer may not crash into them or hold on to them: the air

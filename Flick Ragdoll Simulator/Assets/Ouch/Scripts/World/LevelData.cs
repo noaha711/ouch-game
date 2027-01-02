@@ -6,6 +6,7 @@ namespace Ouch
     [Serializable] public class EnvData { public float[] field, sun, sunCol, zen, hor, gnd, fog, sky; public float fogN, fogF, expo; public int night; }
     [Serializable] public class StaticData { public int mesh, far, op; }
     [Serializable] public class ColData { public int t; public float[] p, q, s; public float fr, re; public int sensor; }
+    [Serializable] public class FrontData { public float[] field; public ColData[] cols; } // Levels/<level>_fronts.json
     [Serializable] public class MoverData { public string name, path, visTrack; public int mesh, track, vis; public float[] scale; public ColData[] cols; }
     [Serializable] public class SpriteData { public float[] p, col; public float w, h, op; public int tex, add; }
     [Serializable] public class NpcData { public string id, look, act, gear, mascot, pool; public int sit, female, track; public float[] p, q, walk, stopT, stopW; public float pace; }

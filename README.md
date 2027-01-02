@@ -36,7 +36,7 @@ All scripts are C#, in `Flick Ragdoll Simulator/Assets/Ouch/Scripts`.
 
 ## What changed last (2 January 2027, update 6)
 
-- Urban Jungle: the houses at both sides are solid. 92 boxes in `Levels/downtown.json` (`cols`) stand exactly where the fronts and roofs are that you see, and the invisible walls moved behind them (`field` = the limits).
+- Urban Jungle: the houses at both sides are solid. 92 boxes in the new file `Levels/downtown_fronts.json` stand exactly where the fronts and roofs are that you see, and the invisible walls moved behind them (`field` = the limits).
 - At the end of every level the air slows a flyer down softly. The invisible walls give no points and no dust any more, and nobody can hold on to them (`World/LevelWorld.cs`: `IsEdge`, `Cushion`; `Game/HeroRun.cs`).
 - The writing on the news helicopter can be read from both sides.
 
